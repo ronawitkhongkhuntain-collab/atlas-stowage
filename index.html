@@ -288,7 +288,7 @@ function loginUI(){
  (document.body||document.documentElement).appendChild(L);
  var cv=L.querySelector('canvas'),cx=cv.getContext('2d'),run=1,last=0;
  function fit(){cv.width=Math.max(320,innerWidth*.5|0);cv.height=Math.max(240,innerHeight*.5|0)}fit();addEventListener('resize',fit);
- (function lp(ts){if(!run)return;requestAnimationFrame(lp);if(ts-last<70||document.hidden)return;last=ts;waves(cx,cv.width,cv.height,ts/1000,1)})(0);
+ (function lp(ts){if(!run)return;requestAnimationFrame(lp);if(ts-last<70||document.hidden)return;if(last&&document.documentElement.classList.contains('atl-eco'))return;last=ts;waves(cx,cv.width,cv.height,ts/1000,1)})(0);
  var F=$('atF'),M=$('atMsg');var msg=function(t,ok){M.textContent=t||'';M.className='atMsg'+(ok?' ok':'')};
  var busy=function(b){var g=$('atGo');if(g)g.disabled=!!b};
  var enter=function(m){if(!m){msg('ไม่พบข้อมูลสมาชิกของบัญชีนี้ · ลองใหม่อีกครั้ง');return showLogin()}
@@ -512,7 +512,7 @@ function waves(x,w,h,t){x.clearRect(0,0,w,h);var g=x.createLinearGradient(0,0,0,
  var B=[{y:.22,a:.08,c:[40,200,255],n:22,sp:.5,f:1.5},{y:.86,a:.07,c:[190,90,255],n:22,sp:.45,f:1.3}];x.lineWidth=1;
  for(var b=0;b<B.length;b++){var o=B[b];for(var i=0;i<o.n;i++){var k=i/o.n,al=(.04+.22*Math.sin(Math.PI*k));x.strokeStyle='rgba('+o.c.join(',')+','+al.toFixed(3)+')';x.beginPath();
   for(var px=0;px<=w;px+=10){var u=px/w,yv=h*(o.y+o.a*Math.sin(u*Math.PI*o.f+t*o.sp+k*2.2)+(k-.5)*.06*Math.cos(u*3+t*.25));if(px)x.lineTo(px,yv);else x.moveTo(px,yv)}x.stroke()}}}
-function loop(ts){if(!run)return;if(document.documentElement.classList.contains('atl-eco')){run=0;return}requestAnimationFrame(loop);if(document.hidden||ts-last<50)return;last=ts;waves(cx,cv.width,cv.height,ts/1000)}
+function loop(ts){if(!run)return;requestAnimationFrame(loop);if(document.hidden||ts-last<50)return;if(last&&document.documentElement.classList.contains('atl-eco'))return;last=ts;waves(cx,cv.width,cv.height,ts/1000)}
 function fit(){if(!cv)return;cv.width=Math.max(320,innerWidth*.6|0);cv.height=Math.max(240,innerHeight*.6|0)}
 function clk(sel){var e=document.querySelector(sel);if(e){e.click();return true}return false}
 function keySheet(){var K=$('atKs');if(!K){K=document.createElement('div');K.id='atKs';document.body.appendChild(K);K.onclick=function(e){if(e.target===K)K.classList.remove('on')}}
@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v370</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v371</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -552,37 +552,41 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  $('atHo').onclick=function(){if(confirm('ออกจากระบบ?')&&window.ATL)ATL.logout()};
  var net=function(){var e=$('atHn');if(!e)return;var on=navigator.onLine;var sm=innerWidth<560;e.textContent=on?(sm?'● ออนไลน์':'● Online · ออนไลน์'):(sm?'● ออฟไลน์':'● Offline · ออฟไลน์');e.classList.toggle('off',!on)};net();addEventListener('online',net);addEventListener('offline',net);
  return H}
-function show(v){build();document.body.classList.toggle('ath-on',!!v);if(v){if(!run&&!document.documentElement.classList.contains('atl-eco')){run=1;requestAnimationFrame(loop)}}else run=0}
-window.__homeRun=function(){if(H&&document.body.classList.contains('ath-on')&&!run&&!document.documentElement.classList.contains('atl-eco')){run=1;requestAnimationFrame(loop)}};
+function show(v){build();document.body.classList.toggle('ath-on',!!v);if(v){if(!run){run=1;requestAnimationFrame(loop)}}else run=0}
 window.ATLHOME={show:show,key:function(){keySheet()}};
 }catch(e){console.warn('ATL home',e)}})();
-/* v370: ⚡ ECO — โหมดประหยัด กดปุ่มเดียว (มุมขวาบนของหน้าเมนู) · ใช้ทั้งแอป + หน้าคีย์ + แปลน 2D + คีย์ · กดอีกครั้ง = กลับค่าเดิม */
+/* v371: ⚡ ECO — โหมดประหยัดทั้งแอป (ทุกโหมด): ไม่ปิดฟังก์ชัน · ภาพ/เอฟเฟกต์ที่เคลื่อนไหว → นิ่ง · 3D → ลดความละเอียดภาพ
+   ❗ แปลน 2D (กระพริบ / สัญลักษณ์ / จาง ฯลฯ) ไม่ยุ่งเลย คงไว้ตามเดิมทุกอย่าง */
 (function(){try{
- var K='atl_eco',KP='atl_eco_prev',EK=['ecoBg','ecoShip','ecoBk','ecoFx','ecoCr','ecoTip'];
+ var K='atl_eco',KP='atl_eco_prev',EK=['ecoBg','ecoShip','ecoBk','ecoFx','ecoCr','ecoTip'],PR=.75;
  var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},st=function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
  var on=function(){return g(K)==='1'};
+ /* แปลน 2D + ส่วนที่เป็นของแปลน + ไฟเตือนในหน้าคีย์ (ปุ่ม Save กระพริบ / ช่อง Remark กระพริบ): ยกเว้นทั้งหมด */
+ var X=':not(#p2d):not(#p2d *):not(#p2z):not(#p2z *):not(#kb2d):not(#kb2d *):not(#kb2pl):not(#kb2pl *):not(#kb2mini):not(#kb2mini *):not(.cl):not(.cl *):not(#ksv):not(.kglow):not(.krmf):not(.krmf *)';
  var css=document.createElement('style');css.textContent=
   '#atHome .hb .ateco{flex:0 0 auto;width:auto;min-width:0;height:34px;margin:0 0 0 2px;padding:0 12px;border-radius:10px;border:1px solid #2a3f60;background:#0d1a30;color:#9fb6d8;font:800 13px system-ui,"Noto Sans Thai",sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}'
-  +'#atHome .hb .ateco.on{background:#0f3d24;border-color:#3ddc84;color:#3ddc84;box-shadow:0 0 10px rgba(61,220,132,.45)}'
-  +'html.atl-eco #atHome>canvas{display:none!important}'
-  +'html.atl-eco *,html.atl-eco *::before,html.atl-eco *::after{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;scroll-behavior:auto!important}'
-  +'html.atl-eco #atHome .atT,html.atl-eco #atHome .atT *{transition:none!important;animation:none!important}'
-  +'html.atl-eco #atHome .atT .fr{transform:none!important;box-shadow:none!important}'
-  +'html.atl-eco #atHome .atT .gl,html.atl-eco #atHome .atT .sh{display:none!important}';
+  +'#atHome .hb .ateco.on{background:#0f3d24;border-color:#3ddc84;color:#3ddc84}'
+  /* เคลื่อนไหว → นิ่ง (ข้ามไปเฟรมสุดท้ายทันที) · เปลี่ยนสถานะทันที ไม่ค่อยๆ เลื่อน */
+  +'html.atl-eco body *'+X+',html.atl-eco body *'+X+'::before,html.atl-eco body *'+X+'::after{animation-duration:0s!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:0s!important;transition-delay:0s!important}'
+  /* เบลอพื้นหลัง (กินเครื่องมาก) → ภาพเดิมแต่ไม่เบลอ */
+  +'html.atl-eco body *'+X+'{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}'
+  +'html.atl-eco{scroll-behavior:auto!important}';
  (document.head||document.documentElement).appendChild(css);
- var cls=function(){document.documentElement.classList.toggle('atl-eco',on());var b=document.getElementById('atEco');if(b)b.classList.toggle('on',on());try{window.__homeRun&&__homeRun()}catch(e){}};
- var pset=function(v,ns){try{var k=window.__shK;if(!k||!k.P)return false;var P=k.P;
-   if(v){if(!ns){var pv={};EK.forEach(function(x){pv[x]=P[x]?1:0});st(KP,JSON.stringify(pv))}EK.forEach(function(x){P[x]=1})}
-   else{var o=null;try{o=JSON.parse(g(KP)||'null')}catch(e){}EK.forEach(function(x){P[x]=o?(o[x]?1:0):0})}
-   k.apply();try{render2D()}catch(e){}return true}catch(e){return false}};
+ /* 3D: ลดความละเอียดภาพตอน ECO (ทุกหน้าต่าง 3D) · ปิด ECO = กลับความคมชัดเดิม */
+ var hk=function(){try{var T=window.THREE;if(!T||!T.WebGLRenderer)return false;var P=T.WebGLRenderer.prototype;if(P.__ecoHk)return true;P.__ecoHk=1;
+   var sp=P.setPixelRatio,rd=P.render;
+   P.setPixelRatio=function(v){this.__pr0=v;this.__eco=on();return sp.call(this,this.__eco?Math.min(v,PR):v)};
+   P.render=function(){var e=on();if(this.__eco!==e){this.__eco=e;var v=this.__pr0!=null?this.__pr0:this.getPixelRatio();this.__pr0=v;try{sp.call(this,e?Math.min(v,PR):v)}catch(x){}}return rd.apply(this,arguments)};
+   return true}catch(e){return true}};
+ (function w(){if(!hk())setTimeout(w,1000)})();
+ var cls=function(){document.documentElement.classList.toggle('atl-eco',on());var b=document.getElementById('atEco');if(b)b.classList.toggle('on',on())};
+ /* v370 เคยตั้งค่าในแปลน 2D ไว้ → คืนค่าเดิมของแปลน 2D ให้ครั้งเดียว (v371 ไม่แตะแปลน 2D แล้ว) */
+ if(g(KP)!=null&&!window.KEYMODE){var n=0;(function rs(){try{var k=window.__shK;if(k&&k.P){var o=null;try{o=JSON.parse(g(KP)||'null')}catch(e){}if(o&&on())EK.forEach(function(x){k.P[x]=o[x]?1:0});k.apply();try{render2D()}catch(e){}st(KP,null);return}}catch(e){}if(++n<40)setTimeout(rs,500)})()}
  var tst=function(t){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483000;padding:10px 18px;border-radius:12px;background:#0f3d24;border:1px solid #3ddc84;color:#eafff2;font:700 14px system-ui,"Noto Sans Thai",sans-serif;box-shadow:0 8px 24px rgba(0,0,0,.5);pointer-events:none';document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}catch(e){}};
- var set=function(v){var was=on();if(!!v===was)return;st(K,v?'1':'0');pset(!!v,false);cls();tst(v?'⚡ ECO เปิด · โหมดประหยัด ทุกอย่างเบาและลื่นขึ้น':'ECO ปิด · กลับเป็นโหมดปกติ')};
+ var set=function(v){if(!!v===on())return;st(K,v?'1':'0');cls();tst(v?'⚡ ECO เปิด · ภาพเคลื่อนไหวนิ่ง · 3D ลดความละเอียด · แปลน 2D คงเดิม':'ECO ปิด · กลับเป็นโหมดปกติ')};
  window.__eco={on:on,set:set,toggle:function(){set(!on())}};
  cls();
- /* หน้าอื่น / หน้าคีย์ในกรอบ ที่เปิดอยู่ → ตามทันที */
- addEventListener('storage',function(e){if(e.key===K){cls();if(window.KEYMODE)setTimeout(function(){pset(on(),true)},50)}});
- /* เปิดแอปมาตอน ECO ค้างไว้ → ให้ค่าแปลน 2D ประหยัดด้วย (รอแปลนพร้อม) */
- if(on()){var n=0;(function w(){if(pset(true,true)||++n>40)return;setTimeout(w,500)})()}
+ addEventListener('storage',function(e){if(e.key===K)cls()});
 }catch(e){console.warn('eco',e)}})();
 </script>
 
