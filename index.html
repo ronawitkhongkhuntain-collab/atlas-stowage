@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v371</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v372</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -7155,7 +7155,7 @@ if(!window.KEYMODE){(function(){
 // ===== v84: 2D plan — layout 6 bays/row + summary + ship at the end, themes, label colours/toggles, A4 landscape print =====
 if(!window.KEYMODE){(function(){
  const $1=s=>document.querySelector(s),LSr=k=>{try{return localStorage.getItem(k)}catch(e){return null}},LSw=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
- const DEF={tcS:1,tcHl:1,tcC1:'#38d6ff',tcC2:'#ffd24a',cvT:5,cvG:6,tierL:1,tierR:1,axS:1,tlS:1,cvX1:0,cvX2:0,cvX3:0,cvX4:0,cvY1:0,cvY2:0,cvY3:0,cvY4:0,cvC1:'#1e3cff',cvC2:'#e91e63',cvC3:'#00bcd4',cvC4:'#ff9800',shFS:1,flOn:0,fl:[],flS:.9,flW:3,flG:1,flT:'blink',vLkOn:0,vLk:null,sumLk:0,shLk:0,pn:{},cp:[],pcBy:'POD',hideDn:1,srPan:1,srTop:1,tipC:1,shCr:1,shCrC:'auto',ecoCr:0,ecoTip:0,ecoSim:0,shCl:1,shBn:1,shBnS:1,shS:.75,shCm:'auto',shBw:'h',shGc:'#666666',shx:null,shy:null,shfx:null,shfy:null,prAuto:0,cnSgl:1,cnLay:'lr',cnBw:0,cnTC:'',cnGC:'',wkTot:1,ohT:'dome',ohC:'',ohS:1,ohW:1.2,pmS:null,pmT:null,pmB:null,cnTot:1,ntA:'auto',ntPos:{},cnShow:1,cnS:1,cnC:'',wkOn:1,wkBox:1,wkBay:1,wkTy:'neon',wkSp:'mid',wkC1:'#19e34a',wkC2:'#ffe600',clPos:'bl',unPos:'br',ntOn:0,ntSel:0,ntS:1,ntC:'#e11',nt:[{k:'dg',on:1,t:'DG {cls} / {un}'},{k:'e',on:1,t:'EMPTY'},{k:'rf',on:0,t:'REEFER {tmp}'},{k:'oog',on:0,t:'OOG OH {oh}'},{k:'ot',on:0,t:'OPEN TOP'},{k:'fr',on:0,t:'FLAT RACK'},{k:'tk',on:0,t:'TANK'},{k:'hc',on:0,t:'HIGH CUBE'}],th:'neon',cell:'color',bayC:'',rowC:'',tierC:'',rowAx:1,tierAx:1,rowIn:1,tierIn:1,ship:1,sum:1,per:6,prTh:'paper',xs:1,ff:'',cw:'600',frC:'',frW:2,hdS:1,shS:1,toS:1,sumT:'both',sx:null,sy:null,fx:null,fy:null,ss:1,mn:0,pm:3,mth:'glow',cT:['wg','pod'],pc:{SHA:'#ffc2dc',NGB:'#ffd2a1'},dt:1,ds:1,dc1:1,dc2:1,du:1,dTy:1,dHc:1,dBump:1,dUn:1,dCl:1,dgS:1,dgW:1.2,rfS:1,rfW:1.2,hcS:1,hcF:1,tip:0,bkDg:0,bkRf:0,bkOh:0,bkSp:'mid',bkTy:'neon',bkC1:'#ff1a1a',bkC2:'#2a6bff',bkDgC1:'#ff1a1a',bkDgC2:'#2a6bff',bkDgTy:'neon',bkDgSp:'mid',bkRfC1:'#1d6bff',bkRfC2:'#00d4ff',bkRfTy:'neon',bkRfSp:'mid',bkOhC1:'#ff8a00',bkOhC2:'#ffe14a',bkOhTy:'neon',bkOhSp:'mid',gd:0,bhS:1,ln:'def',lnC:'',lnW:1.2,pa:{},ecoBg:0,ecoShip:0,ecoBk:0,ecoFx:0,ecoAuto:0};
+ const DEF={tcS:1,tcHl:1,tcC1:'#38d6ff',tcC2:'#ffd24a',cvT:5,cvG:6,tierL:1,tierR:1,axS:1,tlS:1,cvX1:0,cvX2:0,cvX3:0,cvX4:0,cvY1:0,cvY2:0,cvY3:0,cvY4:0,cvC1:'#1e3cff',cvC2:'#e91e63',cvC3:'#00bcd4',cvC4:'#ff9800',shFS:1,flOn:0,fl:[],flS:.9,flW:3,flG:1,flT:'blink',vLkOn:0,vLk:null,sumLk:0,shLk:0,pn:{},cp:[],pcBy:'POD',hideDn:1,srPan:1,srTop:1,tipC:1,shCr:1,shCrC:'auto',ecoCr:0,ecoTip:0,ecoSim:0,shCl:1,shBn:1,shBnS:1,shS:.75,shCm:'auto',shBw:'h',shGc:'#666666',shx:null,shy:null,shfx:null,shfy:null,prAuto:0,cnSgl:1,cnLay:'lr',cnBw:0,cnTC:'',cnGC:'',wkTot:1,ohT:'dome',ohC:'',ohS:1,ohW:1.2,pmS:null,pmT:null,pmB:null,cnTot:1,ntA:'auto',ntPos:{},ntNo:{},cnShow:1,cnS:1,cnC:'',wkOn:1,wkBox:1,wkBay:1,wkTy:'neon',wkSp:'mid',wkC1:'#19e34a',wkC2:'#ffe600',clPos:'bl',unPos:'br',ntOn:0,ntSel:0,ntS:1,ntC:'#e11',nt:[{k:'dg',on:1,t:'DG {cls} / {un}'},{k:'e',on:1,t:'EMPTY'},{k:'rf',on:0,t:'REEFER {tmp}'},{k:'oog',on:0,t:'OOG OH {oh}'},{k:'ot',on:0,t:'OPEN TOP'},{k:'fr',on:0,t:'FLAT RACK'},{k:'tk',on:0,t:'TANK'},{k:'hc',on:0,t:'HIGH CUBE'}],th:'neon',cell:'color',bayC:'',rowC:'',tierC:'',rowAx:1,tierAx:1,rowIn:1,tierIn:1,ship:1,sum:1,per:6,prTh:'paper',xs:1,ff:'',cw:'600',frC:'',frW:2,hdS:1,shS:1,toS:1,sumT:'both',sx:null,sy:null,fx:null,fy:null,ss:1,mn:0,pm:3,mth:'glow',cT:['wg','pod'],pc:{SHA:'#ffc2dc',NGB:'#ffd2a1'},dt:1,ds:1,dc1:1,dc2:1,du:1,dTy:1,dHc:1,dBump:1,dUn:1,dCl:1,dgS:1,dgW:1.2,rfS:1,rfW:1.2,hcS:1,hcF:1,tip:0,bkDg:0,bkRf:0,bkOh:0,bkSp:'mid',bkTy:'neon',bkC1:'#ff1a1a',bkC2:'#2a6bff',bkDgC1:'#ff1a1a',bkDgC2:'#2a6bff',bkDgTy:'neon',bkDgSp:'mid',bkRfC1:'#1d6bff',bkRfC2:'#00d4ff',bkRfTy:'neon',bkRfSp:'mid',bkOhC1:'#ff8a00',bkOhC2:'#ffe14a',bkOhTy:'neon',bkOhSp:'mid',gd:0,bhS:1,ln:'def',lnC:'',lnW:1.2,pa:{},ecoBg:0,ecoShip:0,ecoBk:0,ecoFx:0,ecoAuto:0};
  let P=JSON.parse(JSON.stringify(DEF));let _sv={};try{_sv=JSON.parse(LSr('stow_p2s')||'{}');Object.assign(P,_sv)}catch(e){}if(_sv&&_sv.shFS==null&&_sv.shS!=null)P.shS=.75;
  P.nt=P.nt||[];P.nt.forEach((r,i)=>{if(!r.id)r.id='r'+i});P.ntPos=P.ntPos||{};
  const save=()=>LSw('stow_p2s',JSON.stringify(P));
@@ -7191,6 +7191,13 @@ if(!window.KEYMODE){(function(){
   case'ot':return ds.ty==='OT';case'fr':return ds.ty==='FR';case'tk':return ds.ty==='TK';case'hc':return ds.hc==='1';case'any':return true}return false}
  function ntAnchor(k,c){const q=s=>c.querySelector(s);switch(k){case'dg':return q('.dzk')||q('.dzu')||c;case'e':return q('.dzr')||c;case'ot':case'fr':case'tk':return q('.dzt')||c;
   case'rf':case'oog':case'hc':return q('.dzv')||c}return c}
+ function ntNk(k,ds){return k==='dg'?'dg:'+(String(ds.cls||'').trim()||'UN'):k}
+ function ntNm(key){if(/^dg:/.test(key)){const c=key.slice(3);return c==='UN'?'DG (มีแค่ UN)':'DG Class '+c}return({e:'EMPTY',rf:'REEFER',oog:'OOG ตู้สูง / กว้าง',ot:'OPEN TOP',fr:'FLAT RACK',tk:'TANK',hc:'HIGH CUBE',any:'ป้ายทุกตู้'})[key]||key}
+ function ntFull(rl,ds){let tx=ntText(rl.t,ds);if(!tx)return tx;
+  if(rl.k==='oog'){const L=+ds.owl>0?String(ds.owl).trim():'',R=+ds.owr>0?String(ds.owr).trim():'';if(L||R){if(!(+ds.oh>0))tx=tx.replace(/\s*\bOH\b\s*$/i,'');tx+=(L?' / OW(L) '+L:'')+(R?' / OW(R) '+R:'')+' CM'}}
+  const nn=P.ntNo||{};if(ds.no&&nn[ntNk(rl.k,ds)]&&tx.indexOf(ds.no)<0)tx=ds.no+' · '+tx;return tx}
+ function ntKinds(){const o={},rs=(P.nt||[]).filter(r=>r&&r.on);if(!rs.length)return[];document.querySelectorAll('#p2in .cl.dz[data-nt]').forEach(c=>{const ds=c.dataset;rs.forEach(r=>{if(!ntHit(r.k,ds))return;const k=ntNk(r.k,ds);o[k]=o[k]||{key:k,n:0,s:{}};if(!o[k].s[ds.no]){o[k].s[ds.no]=1;o[k].n++}})});
+  return Object.values(o).sort((a,b)=>(/^dg:/.test(a.key)?0:1)-(/^dg:/.test(b.key)?0:1)||a.key.localeCompare(b.key))}
  window.__drawNotes=()=>drawNotes();
  function drawNotes(){
   const inn=document.getElementById('p2in');if(!inn)return;
@@ -7206,7 +7213,7 @@ if(!window.KEYMODE){(function(){
   const col=P.ntC||DEF.ntC,fs=9*(P.ntS||1),placed=[],NTI=[];const hit=(a,b)=>a.x<b.x+b.w+2&&a.x+a.w+2>b.x&&a.y<b.y+b.h+2&&a.y+a.h+2>b.y;
   const HX={l:0,c:.5,r:1},HY={t:0,c:.5,b:1};
   cells.forEach(c=>{const ds=c.dataset,cr=rel(c);
-   rules.forEach(o=>{const rl=o.r;if(!ntHit(rl.k,ds))return;const tx=ntText(rl.t,ds);if(!tx)return;
+   rules.forEach(o=>{const rl=o.r;if(!ntHit(rl.k,ds))return;const tx=ntFull(rl,ds);if(!tx)return;
     const tr=[...c.querySelectorAll('.dz1,.dz2')].map(rel).filter(r=>r.w>0&&r.h>0);let sy;
     if(tr.length){const x0=Math.min(...tr.map(r=>r.x)),y0=Math.min(...tr.map(r=>r.y)),x1=Math.max(...tr.map(r=>r.x+r.w)),y1=Math.max(...tr.map(r=>r.y+r.h));sy={x:x0,y:y0,w:x1-x0,h:y1-y0}}else sy={x:cr.x+cr.w/2-2,y:cr.y+cr.h/2-2,w:4,h:4};
     let hv,vv;const m=P.ntA||'auto';
@@ -7234,7 +7241,8 @@ if(!window.KEYMODE){(function(){
      const mv=ev=>{bx.style.left=Math.max(0,x0+(ev.clientX-cx)/sc)+'px';bx.style.top=Math.max(0,y0+(ev.clientY-cy)/sc)+'px';upd();ev.preventDefault()};
      const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);
       const _np={fx:(parseFloat(bx.style.left)-cr.x)/(cr.w/kx),fy:(parseFloat(bx.style.top)-cr.y)/(cr.h/ky)};if(window.__ntpSet)window.__ntpSet(key,_np);else{P.ntPos[key]=_np;save()}};
-     addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)})})});try{window.__ntLay&&window.__ntLay(NTI,inn,rel)}catch(e){console.warn('ntLay',e)}}
+     addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up)})})});try{window.__ntLay&&window.__ntLay(NTI,inn,rel)}catch(e){console.warn('ntLay',e)}
+  window.__ntFreeze=()=>{try{NTI.forEach(i=>{if(!i.bx.isConnected)return;const v={fx:(parseFloat(i.bx.style.left)-i.cr.x)/(i.cr.w/kx),fy:(parseFloat(i.bx.style.top)-i.cr.y)/(i.cr.h/ky)};if(isFinite(v.fx)&&isFinite(v.fy)){if(window.__ntpSet)window.__ntpSet(i.key,v);else{P.ntPos[i.key]=v}}});if(!window.__ntpSet)save()}catch(e){}}}
  // ---- themes ----
  const dk=(pg,k,o)=>Object.assign({pg:pg,pf:'#e8ecff',psub:'#b5c2ea',pcard:'rgba(8,12,26,.78)',pbd:'rgba(255,255,255,.2)',pcell:'rgba(255,255,255,.07)',pcellbd:'rgba(255,255,255,.22)',pcellfb:'rgba(255,255,255,.6)',pcellx:'rgba(255,255,255,.04)',pxc:'#9aa6b8',pax:k[1],ptl:k[0],pbay:'#fff',pbs:'#aab6d6',prr:'#ffcf5a',ptt:'#7dff9c',k0:k[0],k1:k[1],k2:k[2],k3:k[3],pstar:1,pwave:1,psh:'0 0 18px '+k[1]+'55'},o||{});
  const lt0=(pg,pf,k,o)=>Object.assign({pg:pg,pf:pf,psub:pf,pcard:pg,pbd:'#666',pcell:'#fff',pcellbd:'#8a8a8a',pcellfb:'#333',pcellx:'#e4e4e4',pxc:'#555',pax:pf,ptl:pf,pbay:pf,pbs:pf,prr:'#7a4a00',ptt:'#006b2b',k0:k[0],k1:k[1],k2:k[2],k3:k[3],pstar:0,pwave:0,psh:'none',lgt:1},o||{});
@@ -7395,12 +7403,13 @@ if(!window.KEYMODE){(function(){
   rows.forEach(r=>old[0].parentNode.insertBefore(r,old[0]));old.forEach(o=>o.remove());
   const w=rows[0].offsetWidth;rows.forEach(r=>r.style.width=w+'px');
   SUMB=0;const ob=document.getElementById('p2sum');if(ob)ob.remove();
-  if(sum&&P.sum){const bx=document.createElement('div');bx.id='p2sum';bx.className=P.sumT==='1'?'t1':P.sumT==='2'?'t2':'';const ss=P.ss||1;bx.dataset.ss=ss;
+  if(sum&&P.sum){const bx=document.createElement('div');bx.id='p2sum';bx.className=P.sumT==='1'?'t1':P.sumT==='2'?'t2':P.sumT==='3'?'t3':'';const ss=P.ss||1;bx.dataset.ss=ss;
    bx.innerHTML='<div class="sh nop"><span class="gr" title="ลากเพื่อย้าย">⠿ Summary</span><button data-sa="sm" title="ย่อ">A−</button><button data-sa="sp" title="ขยาย">A+</button><button data-sa="sv" title="สลับตาราง: ทั้งคู่ / ตาราง 1 / ตาราง 2">'+(P.sumT==='1'?'ตาราง 1':P.sumT==='2'?'ตาราง 2':'ทั้งคู่')+'</button><button data-sa="sr" title="กลับตำแหน่งเดิม">↺</button></div>';
    bx.appendChild(sum);e.appendChild(bx);bx.style.transform='scale('+ss+')';
-   const last=rows[rows.length-1],bw=bx.offsetWidth*ss,bh=bx.offsetHeight*ss;let x=P.sx,y=P.sy;const _kon=document.body.classList.contains('kon'),_W0=rows[0].offsetWidth||1,_H0=(last.offsetTop+last.offsetHeight)||1;if(PR&&P.fx!=null&&P.sx!=null){x=P.fx*rows[0].offsetWidth;y=P.fy*(last.offsetTop+last.offsetHeight)}else if(_kon&&P.sfx!=null&&P.sx!=null){x=P.sfx*_W0;y=P.sfy*_H0}else if(!_kon&&P.sx!=null&&P.sy!=null&&(P.sfx==null||Math.abs(P.sfx-P.sx/_W0)>.002||Math.abs(P.sfy-P.sy/_H0)>.002)){P.sfx=P.sx/_W0;P.sfy=P.sy/_H0;try{save()}catch(e){}}
-   if(x==null||y==null){let used=0;[...last.children].forEach(c=>used+=c.offsetWidth);const free=last.offsetWidth-used-8;
-    if(free>=bw+12){x=last.offsetLeft+8;y=last.offsetTop+8}else{x=last.offsetLeft;y=last.offsetTop+last.offsetHeight+8;SUMB=bh+8}}
+   const last=rows[rows.length-1],bw=bx.offsetWidth*ss,bh=bx.offsetHeight*ss;
+   /* v372: ตำแหน่ง Summary ล็อกตายตัว = ชิดซ้ายของแปลน · บนสุดของแถวระวางแถวที่ 2 (เรือทุกลำเหมือนกัน ไม่ขยับตามจำนวนระวาง) + ระยะที่ผู้ใช้ลากไว้ */
+   const AX=rows[0].offsetLeft,AY=rows.length>1?rows[1].offsetTop:(last.offsetTop+last.offsetHeight+8),kx2=PR?(PR.kw||1):1,ky2=PR?(PR.kh||1):1;
+   const x=AX+(P.sdx!=null?+P.sdx:8)*kx2,y=AY+(P.sdy!=null?+P.sdy:8)*ky2,bot=last.offsetTop+last.offsetHeight;if(y+bh>bot)SUMB=y+bh-bot+8;
    bx.style.left=Math.max(0,x)+'px';bx.style.top=Math.max(0,y)+'px'}}
  let SUMB=0,PR=null;window.__shCl=()=>P.shCl!==0&&P.shCl!==false;window.__shP=()=>P;window.__shK={P:P,TH:TH,apply:()=>{save();cssApply()},open:()=>{ui();m.classList.add('on')}};
  const _se=window.shipEmbed;
@@ -7433,9 +7442,9 @@ if(!window.KEYMODE){(function(){
   if(P.prAuto){for(let per=3;per<=10;per++){PR={per:per,kw:1,kh:1,tz:1};const X=layoutPR(),sc=Math.min(pg.W/X.w,pg.H/X.h),asp=Math.abs(Math.log((X.w/X.h)/T));
    if(!best||sc>best.sc*1.02||(sc>best.sc*.98&&asp<best.asp))best={per:per,sc:sc,asp:asp}}}else best={per:Math.max(3,Math.min(10,+P.per||6))};
   PR={per:best.per,kw:1,kh:1,tz:1};let X=layoutPR();const a0=X.w/X.h;
-  if(Math.abs(Math.log(a0/T))>.003){const wide=a0>T;let lo=1,hi=3.2;
-   for(let it=0;it<16;it++){const mid=(lo+hi)/2;if(wide)PR.kh=mid;else PR.kw=mid;PR.tz=Math.sqrt(PR.kw*PR.kh);X=layoutPR();const a=X.w/X.h;if(wide){if(a>T)lo=mid;else hi=mid}else{if(a<T)lo=mid;else hi=mid}}
-   if(wide)PR.kh=(lo+hi)/2;else PR.kw=(lo+hi)/2;PR.tz=Math.sqrt(PR.kw*PR.kh);X=layoutPR()}
+  if(Math.abs(Math.log(a0/T))>.003){const wide=a0>T;let lo=1,hi=1.25;
+   for(let it=0;it<16;it++){const mid=(lo+hi)/2;if(wide)PR.kh=mid;else PR.kw=mid;PR.tz=1;X=layoutPR();const a=X.w/X.h;if(wide){if(a>T)lo=mid;else hi=mid}else{if(a<T)lo=mid;else hi=mid}}
+   if(wide)PR.kh=(lo+hi)/2;else PR.kw=(lo+hi)/2;PR.tz=1;X=layoutPR()}
   const s=Math.min(pg.W/X.w,pg.H/X.h);PR.s=s;PR.X=X;PR.ox=pg.mxpx+(pg.W-X.w*s)/2;PR.oy=pg.mtpx+(pg.H-X.h*s)/2;
   d.style.setProperty('--ps',s);d.style.setProperty('--px',PR.ox+'px');d.style.setProperty('--py',PR.oy+'px');try{drawNotes()}catch(x){}return PR}
  function prvFit(){
@@ -7474,7 +7483,7 @@ if(!window.KEYMODE){(function(){
    if(isDg){const hx=cl(14*P.dgS,3,16.5),hy=cl(13*P.dgS,3,14.5);put(P.bkDg,'<polygon points="17,'+(15.5-hy)+' '+(17+hx)+',15.5 17,'+(15.5+hy)+' '+(17-hx)+',15.5" fill="none" stroke-linejoin="miter" stroke-width="'+P.dgW+'" stroke="'+(P.bkDg?'currentColor':(col?(P.bkDgC1||DEF.bkDgC1):'#000'))+'"/>','Dg')}
    if(P.dHc&&ct.hc){const r=cl(11*P.hcS,3,17);st+=P.hcF?'<path d="M34 0H'+(34-r)+'A'+r+' '+r+' 0 0 0 34 '+r+'Z" fill="#000"/>':'<path d="M'+(34-r)+' 0A'+r+' '+r+' 0 0 0 34 '+r+'" fill="none" stroke="#000" stroke-width="1.4"/>'}
    if(P.dBump&&(ex.oh>0||ex.op>0||ex.os>0)){
-    const bc=col?(P.ohC||TYC[ty]||'#ff6a00'):'#000',f=P.bkOh?'currentColor':bc,T=P.ohT||'dome',lw=P.ohW||1.2,S=P.ohS||1,fr=v=>cl(.12+(+v)/160,.12,1)*S;
+    const bc=col?(P.ohC||TYC[ty]||'#ff6a00'):'#000',f=P.bkOh?'currentColor':bc,T=P.ohT||'dome',lw=P.ohW||1.2,S=P.ohS||1,fr=v=>.38*S;
     const sh=(side,v)=>{const k=fr(v);let p,o=T==='rect'?'':'';
      if(side==='t'){const h=30*k;p=T==='dome'?'M4 0A13 '+h+' 0 0 1 30 0Z':T==='tri'?'M4 0L17 '+(-h)+'L30 0Z':'M7 '+(-h)+'H27V5H7Z'}
      else if(side==='l'){const w=34*k;p=T==='dome'?'M0 4A'+w+' 11 0 0 0 0 26Z':T==='tri'?'M0 4L'+(-w)+' 15L0 26Z':'M'+(-w)+' 7H6V24H'+(-w)+'Z'}
@@ -7483,7 +7492,7 @@ if(!window.KEYMODE){(function(){
      return '<path d="'+p+'" fill="'+fl+'" stroke="'+(P.bkOh?'currentColor':sk)+'" stroke-width="'+(T==='rect'?lw*1.6:lw)+'" stroke-linejoin="round"/>'};
     if(ex.oh>0)put(P.bkOh,sh('t',ex.oh),'Oh');if(ex.op>0)put(P.bkOh,sh('l',ex.op),'Oh');if(ex.os>0)put(P.bkOh,sh('r',ex.os),'Oh')}
    const c1=dzf(d,P.cT[0]),c2=dzf(d,P.cT[1]),ks=dgc.length<=1?13:dgc.length==3?8:7,V='viewBox="0 0 34 30" preserveAspectRatio="none"';
-   const ntA=P.ntOn?' data-nt="1" data-no="'+xe(d.no)+'" data-cls="'+xe(dgc)+'" data-un="'+xe(un)+'" data-e="'+(isE?1:0)+'" data-rf="'+(isRf?1:0)+'" data-tmp="'+xe(ex.reefer?(ex.tempS||''):'')+'" data-oog="'+((ex.oh>0||ex.op>0||ex.os>0)?1:0)+'" data-oh="'+xe(ex.oh||'')+'" data-ty="'+ty+'" data-hc="'+(ct.hc?1:0)+'" data-pod="'+xe(d.POD||'')+'" data-opr="'+xe(d.OPR||'')+'" data-wg="'+xe(d.WG||'')+'" data-sz="'+xe(d.SZTY||'')+'"':'';
+   const ntA=P.ntOn?' data-nt="1" data-no="'+xe(d.no)+'" data-cls="'+xe(dgc)+'" data-un="'+xe(un)+'" data-e="'+(isE?1:0)+'" data-rf="'+(isRf?1:0)+'" data-tmp="'+xe(ex.reefer?(ex.tempS||''):'')+'" data-oog="'+((ex.oh>0||ex.op>0||ex.os>0)?1:0)+'" data-oh="'+xe(ex.oh||'')+'" data-owl="'+xe(ex.op||'')+'" data-owr="'+xe(ex.os||'')+'" data-ty="'+ty+'" data-hc="'+(ct.hc?1:0)+'" data-pod="'+xe(d.POD||'')+'" data-opr="'+xe(d.OPR||'')+'" data-wg="'+xe(d.WG||'')+'" data-sz="'+xe(d.SZTY||'')+'"':'';
    const cp=P.clPos||'bl',up=P.unPos||'br';
    return '<div class="cl f dz'+(col?' dzc':'')+(o.f?' dn':'')+(o.hl?' hl':'')+(ty&&P.dTy?' ht':'')+(isE?' he':'')+((ex.oh>0||ex.op>0||ex.os>0)&&P.dBump?' oo':'')+'" data-no="'+xe(d.no)+'" style="background:'+bg+'"'+ntA+((P.tip||P.tipC)?' data-tip="'+xe(o.tip)+'"':'')+'><svg class="dzv" '+V+'>'+st+'</svg>'+['Dg','Rf','Oh'].map(k=>bvs[k]?'<svg class="dzv bkv bk-'+P['bk'+k+'Ty']+'" style="--bk1:'+(col?(P['bk'+k+'C1']||DEF['bk'+k+'C1']):'#000')+';--bk2:'+(col?(P['bk'+k+'C2']||DEF['bk'+k+'C2']):'#000')+';--bks:'+({fast:'.45s',mid:'1s',slow:'2s'})[P['bk'+k+'Sp']]+'" '+V+'>'+bvs[k]+'</svg>':'').join('')
     +(ty&&P.dTy?'<b class="dzt" style="color:'+tcol+'">'+ty+'</b>':'')+(isE?'<b class="dzr" style="color:'+(col?'#12a150':'#000')+'">E</b>':'')
@@ -7566,7 +7575,7 @@ if(!window.KEYMODE){(function(){
    +'<h5>เลือกสิ่งที่จะให้กระพริบ</h5>'+FL().map((r,i)=>{const f=FLD.find(x=>x.k===r.k)||{t:r.k};return '<div class="ch" style="align-items:center;gap:6px"><button data-flk="'+i+'" class="'+(r.on?'on':'')+'" style="min-width:170px">'+(r.on?'✓ ':'')+f.t+'</button>'+((r.k==='pod'||r.k==='pol')?'<select data-flv="'+i+'" style="padding:3px;font-size:12px"><option value="">— เลือกท่าเรือ —</option>'+ports().map(p=>'<option'+(r.v===p?' selected':'')+'>'+xe(p)+'</option>').join('')+'</select>':'')+'<input type="color" data-flc="'+i+':c1" value="'+r.c1+'" title="สี 1" style="width:34px;height:24px;padding:0;border:0;background:none"><input type="color" data-flc="'+i+':c2" value="'+(r.c2||r.c1)+'" title="สี 2" style="width:34px;height:24px;padding:0;border:0;background:none"></div>'}).join('')
    +okrs('fl'));
   const g17=grp('g17','⑰ 🪪 การ์ดข้อมูลตู้ (ขนาด / กรอบไฮไลต์ช่องที่ชี้)',hint('การ์ดที่ขึ้นตอนชี้/คลิกตู้ — ขยาย/ย่อได้ (ตอนคลิกค้างมีปุ่ม A− A+ บนการ์ดด้วย) · ช่องที่ชี้จะมีกรอบสี+แสง จะได้รู้ว่ากำลังชี้ตู้ไหน')
-   +'<div class="ch">'+stp('tcS','ขนาดการ์ด',.1,.5,2.5)+tgl('tcHl','กรอบไฮไลต์ช่องที่ชี้/คลิก')+'</div>'
+   +'<div class="ch">'+stp('tcS','ขนาดการ์ด',.1,.5,2.5)+tgl('tcHl','กรอบไฮไลต์ช่องที่ชี้/คลิก')+'</div>'+'<h5>🏷 เบอร์ตู้บนป้ายโน้ต — ติ๊กเฉพาะชนิดที่ต้องการให้ป้ายแสดงเบอร์ตู้ด้วย (ตามป้ายที่มีในเรือลำนี้)</h5>'+(()=>{if(!P.ntOn)return hint('ยังไม่ได้เปิดป้ายโน้ต — เปิดที่ ⑫ ตำแหน่ง DG / UN & ป้ายโน้ต ก่อน แล้วรายการชนิดตู้จะขึ้นที่นี่');const K=ntKinds(),nn=P.ntNo||{};if(!K.length)return hint('เรือลำนี้ยังไม่มีป้ายโน้ตที่เปิดอยู่');return '<div class="ch">'+K.map(o=>'<button data-ntno="'+xe(o.key)+'" class="'+(nn[o.key]?'on':'')+'">'+(nn[o.key]?'✓ ':'')+xe(ntNm(o.key))+' · '+o.n+' ตู้</button>').join('')+'</div><div class="ch"><button data-ntnoall="1">✓ เลือกทั้งหมด</button><button data-ntnoall="0">✕ ไม่แสดงเบอร์เลย</button></div>'})()
    +'<div class="ch" style="align-items:center;gap:8px">ตอนชี้ <input type="color" data-ci="tcC1" value="'+(P.tcC1||'#38d6ff')+'" style="width:36px;height:24px;padding:0;border:0;background:none"> ตอนคลิกค้าง <input type="color" data-ci="tcC2" value="'+(P.tcC2||'#ffd24a')+'" style="width:36px;height:24px;padding:0;border:0;background:none"></div>'+okrs('tc'));
   const g18=grp('g18','⑱ ▬ ฝาระวาง (แถบใต้ Deck — ตามแปลนที่ออกแบบ)',hint('แสดงเมื่อเรือ JARU ที่ออกแบบไว้กำหนดฝาระวาง · ฝาที่ซ้อน row เดียวกัน (เช่น 00) แบ่งครึ่งต่อฝา · ไม่ลากเกินแถวปลายซ้าย/ขวาของฝา')
    +'<div class="ch">'+stp('cvT','ความหนาแถบ (px)',1,2,24)+stp('cvG','ระยะห่างระหว่างฝา (px)',1,0,30)+'</div>'
@@ -7616,7 +7625,9 @@ if(!window.KEYMODE){(function(){
   if(t.id=='wkclr'){ACT=[];LSw('stow_act','[]');return redo()}
   if(t.dataset.nta){P.ntA=t.dataset.nta;return redo()}
   if(t.id=='ntclr'){P.ntPos={};try{window.__ntpClr&&window.__ntpClr()}catch(e){}return redo()}
-  if(t.dataset.ntk!=null){const r=P.nt[+t.dataset.ntk];if(r)r.on=r.on?0:1;return redo()}
+  if(t.dataset.ntno!=null){const k=t.dataset.ntno,o=Object.assign({},P.ntNo||{});if(o[k])delete o[k];else o[k]=1;P.ntNo=o;return redo()}
+   if(t.dataset.ntnoall!=null){const o={};if(t.dataset.ntnoall==='1')ntKinds().forEach(x=>o[x.key]=1);P.ntNo=o;return redo()}
+   if(t.dataset.ntk!=null){const r=P.nt[+t.dataset.ntk];if(r)r.on=r.on?0:1;return redo()}
   if(t.dataset.ntdel!=null){P.nt.splice(+t.dataset.ntdel,1);return redo()}
   if(t.dataset.ntadd){const k=(m.querySelector('#ntkind')||{}).value||'any';P.nt.push({id:'n'+Date.now(),k:k,on:1,t:({dg:'DG {cls} / {un}',e:'EMPTY',rf:'REEFER {tmp}',oog:'OOG OH {oh}',ot:'OPEN TOP',fr:'FLAT RACK',tk:'TANK',hc:'HIGH CUBE',any:'{no}'})[k]||'{no}'});return redo()}
   if(t.dataset.sm){const k=t.dataset.sm;if(t.dataset.r)P[k]=null;else{const b=P[k]==null?(+P.pm||0):+P[k];P[k]=Math.max(0,Math.min(15,b+(+t.dataset.d)))}return redo(1)}
@@ -7685,11 +7696,11 @@ if(!window.KEYMODE){(function(){
   if(t==='pointerdown'&&e.target.closest('.gr')&&!P.sumLk){const x0=parseFloat(bx.style.left)||0,y0=parseFloat(bx.style.top)||0,cx=e.clientX,cy=e.clientY;
    const mv=ev=>{const b=document.getElementById('p2sum');if(!b)return;const sc=P2.s||1,X=extent(),ss=+b.dataset.ss||1;
     let nx=x0+(ev.clientX-cx)/sc,ny=y0+(ev.clientY-cy)/sc;nx=Math.max(0,Math.min(Math.max(0,X.w-b.offsetWidth*ss),nx));ny=Math.max(0,ny);P.sx=Math.round(nx);P.sy=Math.round(ny);b.style.left=P.sx+'px';b.style.top=P.sy+'px';ev.preventDefault()};
-   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{const rg=[...document.querySelectorAll('#p2in .rowg')],f0=rg[0],l=rg[rg.length-1];if(f0&&l&&P.sx!=null){P.fx=P.sx/f0.offsetWidth;P.fy=P.sy/(l.offsetTop+l.offsetHeight)}}catch(e){}save()};
+   const up=()=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);removeEventListener('pointercancel',up);try{const rg=[...document.querySelectorAll('#p2in .rowg')],f0=rg[0],l=rg[rg.length-1];if(f0&&l&&P.sx!=null){P.fx=P.sx/f0.offsetWidth;P.fy=P.sy/(l.offsetTop+l.offsetHeight);const AY=rg.length>1?rg[1].offsetTop:(f0.offsetTop+f0.offsetHeight+8);P.sdx=Math.round(P.sx-f0.offsetLeft);P.sdy=Math.round(P.sy-AY)}}catch(e){}save()};
    addEventListener('pointermove',mv,{passive:false});addEventListener('pointerup',up);addEventListener('pointercancel',up);e.preventDefault()}},true));
  document.addEventListener('click',e=>{const t=e.target.closest&&e.target.closest('#p2sum [data-sa]');if(!t)return;e.stopPropagation();const a=t.dataset.sa;if(P.sumLk&&a!=='sv'){toast('🔒 Summary ถูกล็อกอยู่');return}
   if(a==='sm')P.ss=Math.max(.4,Math.round(((P.ss||1)-.1)*100)/100);else if(a==='sp')P.ss=Math.min(3,Math.round(((P.ss||1)+.1)*100)/100);
-  else if(a==='sv')P.sumT=P.sumT==='both'?'1':P.sumT==='1'?'2':'both';else if(a==='sr'){P.sx=P.sy=P.fx=P.fy=null;P.ss=1}
+  else if(a==='sv')P.sumT=P.sumT==='both'?'1':P.sumT==='1'?'2':'both';else if(a==='sr'){P.sx=P.sy=P.fx=P.fy=P.sdx=P.sdy=null;P.ss=1}
   save();P2.f84=0;try{render2D()}catch(x){}},true);
  // ---- hover / pinned info card: SAME card + rotating container picture as the ship-plan (แปลนเรือ) mode ----
  (function(){let el=null,cur=null,pinD=null,raf=0,dd=null,hx0=0x2f6fb0,lastF=0;
@@ -19261,6 +19272,8 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
    return Promise.all([pg(),C.from('calls').select('info').eq('id',id).single()]).then(function(T){var info=(T[1]&&T[1].data&&T[1].data.info)||{},rb=info.rob||{};X.pm=pm;X.rob={DISCH:rb.DISCH||[],LOAD:rb.LOAD||[]};X.onb=ob;X.id=id;X.at=Date.now();X.busy=0;try{render2D()}catch(e){}})})
   .catch(function(e){X.busy=0;X.at=Date.now();console.warn('pf',e)})};
  window.__pfReload=function(){load(true)};
+ /* v372: ตู้ในแปลนที่ถูกซ่อน (ตู้ท่าอื่นสีเทา + ตั้งซ่อนไว้) → Summary ไม่นับ */
+ window.__pfVis=function(d){try{var M=MD(),act=active(M);if(!(HIDE()&&!!act))return true;return hit(portsOf(d,M),act,M)}catch(e){return true}};
  var portsOf=function(d,M){var k=X.pm[M+'|'+U(d.no)]||{};return{POL:k.POL||p3(d.POL),POD:k.POD||p3(d.POD)}};
  /* ---- which ports are coloured ---- */
  var selOf=function(M){var s=LS('atl_pf',{});return s[M]===undefined?'my':s[M]}; // 'my' | 'all' | [ports]
@@ -19293,7 +19306,7 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
  var big=function(z){try{return!!SZL(z)}catch(e){return/^(4|L)/.test(String(z))}};
  var blank=function(c){var rr=c.querySelector('.rr'),tt=c.querySelector('.tt');c.className='cl';[].slice.call(c.attributes).forEach(function(a){if(a.name!=='class')c.removeAttribute(a.name)});c.innerHTML=(rr?rr.outerHTML:'')+(tt?tt.outerHTML:'')};
  var gtx=function(x){try{if(window.__dzf&&window.__dzK){var K=__dzK(),d={no:x[1],SZTY:x[2],POL:x[3],POD:x[4],OPR:x[5],WG:x[6]};return'<span class="dz1">'+esc(__dzf(d,K[0]))+'</span><span class="dz2">'+esc(K[1]?__dzf(d,K[1]):'')+'</span>'}}catch(e){}return'<span class="dz1">'+esc(ab(x[4]))+'</span><span class="dz2"></span>'};
- var paint=function(){var el=document.getElementById('p2d');if(!el||el.hidden)return;var M=MD(),act=active(M),gc=GC(),hd=HIDE()&&!!act,byNo={};
+ var paint=function(){var el=document.getElementById('p2d');if(!el||el.hidden)return;for(var _k in REG)delete REG[_k];/* v372: ทะเบียนตู้สีเทา = เฉพาะที่แสดงอยู่ตอนนี้ */var M=MD(),act=active(M),gc=GC(),hd=HIDE()&&!!act,byNo={};
   boxes().forEach(function(d){var n=U(d.no);if(n&&!byNo[n])byNo[n]=d});var B={};[].forEach.call(el.querySelectorAll('.blk[data-b]'),function(k){B[k.dataset.b]=k});
   [].forEach.call(el.querySelectorAll('.cl.f[data-no]'),function(c){var d=byNo[U(c.dataset.no)];if(!d)return;if(hit(portsOf(d,M),act,M)){if(M==='DISCH'){var pd=String(d.POD||'').toUpperCase().trim();pd=pd.length>3?pd.slice(-3):pd;if(pd&&pd!=='BKK'&&pd!=='PAT'){c.classList.add('pfn');c.style.setProperty('background',gc,'important');c.style.color='#fff'}}return}
    if(!hd){c.classList.add('pfg');c.style.setProperty('background',gc,'important');return}
@@ -20120,14 +20133,14 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
 
 /* v313: Summary ในแปลน 2D — ปุ่ม "ทั้งคู่ / ตาราง 1 / ตาราง 2" กดต่อได้ "ตาราง 3" = Summary แบบใหม่ (POD × 20′/40′/45′/รวม/น้ำหนัก + DG / REEFER / OOG) */
 ;(function(){try{
- if(window.KEYMODE||window.__SUM3)return;window.__SUM3=1;
+ if(window.__SUM3)return;window.__SUM3=1;/* v372: ทำงานในแปลน 2D + คีย์ ด้วย */
  var U=function(v){return String(v==null?'':v).toUpperCase().trim()},esc=function(s){return String(s==null?'':s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})};
  var P=function(){try{return window.__shP&&__shP()}catch(e){return null}};
  var MD=function(){return(typeof mode!=='undefined'&&mode==='LOAD')?'LOAD':'DISCH'};
  var size=function(z0){var z=U(z0),c='';try{var M=(typeof CTM!=='undefined'?CTM:window.CTM)||{},m=M[String(z0||'').trim()]||M[z];if(m&&m.t)c=U(m.t)}catch(e){}
   if(/^(45|L)/.test(c))return 45;if(/^40/.test(c))return 40;if(/^20/.test(c))return 20;if(/^[24L9M][0-9][A-Z][0-9]$/.test(z))return/^[L9M]/.test(z)?45:z[0]==='4'?40:20;if(/^(45|L\d)/.test(z))return 45;if(/^4|40|HC|HQ|DCH/.test(z))return 40;return 20};
  var f=function(v){return String(v==null?'':v).trim()!==''};
- var boxes=function(){var a=[];try{a=data.slice()}catch(e){}try{if(MD()==='LOAD'&&window.LDB&&LDB.base)a=a.concat(LDB.base.filter(function(b){return b.real!==false}))}catch(e){}var seen={};return a.filter(function(d){var n=U(d&&d.no);if(!n||seen[n])return false;seen[n]=1;return true})};
+ var boxes=function(){var a=[];try{a=data.slice()}catch(e){}try{if(MD()==='LOAD'&&window.LDB&&LDB.base)a=a.concat(LDB.base.filter(function(b){return b.real!==false}))}catch(e){}/* v372: ตู้สีเทา — เปิดแสดง = นับใน Summary ทันที · ปิด/ซ่อน = ไม่นับ */try{if(window.__pfVis)a=a.filter(function(d){return __pfVis(d)})}catch(e){}try{if(window.__pfAll)a=a.concat(__pfAll())}catch(e){}var seen={};return a.filter(function(d){var n=U(d&&d.no);if(!n||seen[n])return false;seen[n]=1;return true})};
  var table=function(){var by={},T={20:0,40:0,45:0,w:0,dg:0,rf:0,oog:0},nw=function(v){var n=parseFloat(String(v==null?'':v).replace(/,/g,''));return isNaN(n)?0:n};
   boxes().forEach(function(d){var p=U(d.POD)||'-',z=size(d.SZTY),o=by[p]=by[p]||{20:0,40:0,45:0,w:0,dg:0,rf:0,oog:0},w=nw(d.WG);o[z]++;T[z]++;o.w+=w;T.w+=w;
    if(f(d.cls)||f(d.unno)){o.dg++;T.dg++}if(f(d.temp)){o.rf++;T.rf++}if(f(d.ovh)||f(d.ovp)||f(d.ovs)){o.oog++;T.oog++}});
@@ -20513,7 +20526,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  var b=document.createElement('button');b.id='ntLkB';b.type='button';document.body.appendChild(b);
  var lab=function(){var l=window.__ntLocked();b.textContent=l?'🏷🔒 ล็อกป้ายอยู่':'🏷✋ ลากป้ายได้';b.title=l?'ป้ายโน้ตถูกล็อก ลากไม่ได้ · กดเพื่อให้ลากได้':'ลากป้ายโน้ตย้ายได้ · กดเพื่อล็อกป้าย';b.classList.toggle('on',l);document.body.classList.toggle('ntLk',l)};lab();
  b.addEventListener('pointerdown',function(e){e.stopPropagation()});
- b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();try{localStorage.setItem(LK,window.__ntLocked()?'0':'1')}catch(x){}lab()});
+ b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();var to=!window.__ntLocked();/* v372: กดล็อก → จำตำแหน่งป้ายทุกอันตามที่เห็นตอนนี้ (เปิด/ปิดแอปใหม่ก็อยู่ที่เดิม) */if(to){try{window.__ntFreeze&&window.__ntFreeze()}catch(x){}}try{localStorage.setItem(LK,to?'1':'0')}catch(x){}lab()});
  setInterval(function(){var nt=document.querySelector('#p2nt>div'),lk=document.querySelector('.lpLk');var vis=!!nt&&!!document.getElementById('p2d')&&document.getElementById('p2d').offsetWidth>0&&!document.body.classList.contains('ath-on');
   if(!vis){b.style.display='none';return}var r=lk&&lk.offsetWidth?lk.getBoundingClientRect():{left:innerWidth-50,top:60};b.style.display='block';b.style.left=(r.left+(r.width||30)-b.offsetWidth)+'px';b.style.top=(r.top+(r.height||30)+6)+'px';lab()},500);
 }catch(e){console.warn('v331',e)}})();
@@ -20523,7 +20536,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
    · ปุ่ม "🎨 ตั้งค่า 2D ทั้งหมด" ในแถบคีย์ → เปิดเมนู ⚙ Setup Profile แบบใหม่ (หมวดเดียวกับแปลน 2D) */
 ;(function(){try{
  var B=document.body;
- window.__kbPosK=['shx','shy','shfx','shfy','shS','sx','sy','fx','fy','sfx','sfy','sumLk','shLk','ntPos','vLk','vLkOn'];
+ window.__kbPosK=['shx','shy','shfx','shfy','shS','sx','sy','fx','fy','sfx','sfy','sdx','sdy','sumLk','shLk','ntPos','vLk','vLkOn'];
  var nx=':not(#z1):not(#z2):not(#z3):not(#z4):not(#z5):not(#z6):not(#z7):not(#z8):not(#z9):not(#z10)';var cs=document.createElement('style');cs.textContent=['#spM1.on','#spM2.on','#atPfM.on'].map(function(q){return'body.kon>'+q+nx}).join(',')+'{display:block!important}body.kon>#atSleep'+nx+'{display:flex!important}';document.head.appendChild(cs);
  var kTab=function(){try{return String((JSON.parse(localStorage.getItem('stow_keyset')||'{}')||{}).tab||'')}catch(e){return''}};
  var kMode=function(){return/LOAD/i.test(kTab())?'LOAD':'DISCH'};
