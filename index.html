@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v406</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v407</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -18363,7 +18363,7 @@ function table(G){let hr=-1;const noA=F[0][2];
  if(col.loc<0&&MAP.loc!=='-'){col.loc=best(/^\d{5,7}$/,[col.no,col.wg]);how.loc='guess'}
  return{H,hr,rows,col,how}}
 function records(T,sec){const g=(r,k)=>T.col[k]>=0?String(r[T.col[k]]==null?'':r[T.col[k]]).trim():'',out=[];let noLoc=0,blank=0;
- T.rows.forEach((r,i)=>{const raw=g(r,'no');const no=conClean(raw);if(!no||!/[A-Z]{3,4}/.test(no)){blank++;return}
+ T.rows.forEach((r,i)=>{const raw=g(r,'no');let no=conClean(raw);/* v407: ตู้ไม่มีเบอร์ (เช่น ไกด์ไลน์ท่าอื่น) ยังแปลงได้ · เบอร์ว่างในไฟล์ */if(!no||!/[A-Z]{3,4}/.test(no)){no='';blank++}
   const ld=g(r,'loc').replace(/\D/g,'');if(ld.length<5||ld.length>7){noLoc++;return}
   const o={sec,line:T.hr+2+i,no,raw,ld};F.forEach(([k])=>{if(k!='no'&&k!='loc')o[k]=g(r,k)});out.push(o)});
  return{list:out,noLoc,blank}}
@@ -18382,8 +18382,8 @@ function check(S){let polFill=0,polMiss=0;const PM=parseMap(C.pmap),SM=parseMap(
  const cur=portOf(C.port,PM);
  ['L','D','R'].forEach(sec=>{const src=S[sec];if(!src)return;const seenNo={},seenPos={},seenFlat={};
   src.list.forEach(r=>{let bad=0;const E=m=>{add('E',r,m);bad=1},W=m=>add('W',r,m);
-   if(!CON.test(r.no))E('เลขตู้ผิดรูปแบบ "'+r.raw+'"');else if(!ckDigit(r.no))W('check digit ไม่ตรง (ตรวจเลขตู้อีกครั้ง)');
-   if(seenNo[r.no])E('เลขตู้ซ้ำ (แถว '+seenNo[r.no]+')');seenNo[r.no]=r.line;
+   if(!r.no)W('ไม่มีเบอร์ตู้ · แปลงลงไฟล์แบบเบอร์ว่าง');else{if(!CON.test(r.no))E('เลขตู้ผิดรูปแบบ "'+r.raw+'"');else if(!ckDigit(r.no))W('check digit ไม่ตรง (ตรวจเลขตู้อีกครั้ง)');
+   if(seenNo[r.no])E('เลขตู้ซ้ำ (แถว '+seenNo[r.no]+')');seenNo[r.no]=r.line}
    const t=isoOf(r.szty,SM);if(t.e)E(t.e);else if(t.g)W('Size/Type "'+up(r.szty)+'" เดาเป็น '+t.g+' ('+t.iso+') · ตั้งค่าได้ในหน้าชนิดตู้');
    const iso=t.iso||'';let ld=r.ld;if(ld.length==5)ld='0'+ld;let bay,row,tier;
    if(ld.length==6){bay=+ld.slice(0,2);row=+ld.slice(2,4);tier=+ld.slice(4,6)}else{bay=+ld.slice(0,3);row=+ld.slice(3,5);tier=+ld.slice(5,7)}
@@ -18403,7 +18403,7 @@ function check(S){let polFill=0,polMiss=0;const PM=parseMap(C.pmap),SM=parseMap(
    const tp=num(r.temp);if(iso&&iso[2]=='R'&&fe==5&&tp==null)W('ตู้เย็นแต่ไม่มีอุณหภูมิ');
    const ov={};[['ovh',9],['ovl',8],['ovr',7],['ovf',5],['ova',6]].forEach(([k,q])=>{const v=num(r[k]);if(v&&v>0)ov[q]=Math.round(v)});
    const opr=up(r.opr).replace(/[^A-Z0-9]/g,'')||up(C.oprDef).replace(/[^A-Z0-9]/g,'');
-   const k=pos,flat=/^..(P.|6.)$/.test(iso)&&fe==4;if(!bad){const hit=seenPos[k];if(hit){if(flat&&seenFlat[k])W('flat rack เปล่าซ้อนในตำแหน่ง '+pos+' กับ '+hit+' (bundle)');else E('ตำแหน่ง '+pos+' ซ้ำกับ '+hit)}seenPos[k]=r.no;seenFlat[k]=flat;
+   const k=pos,flat=/^..(P.|6.)$/.test(iso)&&fe==4;if(!bad){const hit=seenPos[k];if(hit){if(flat&&seenFlat[k])W('flat rack เปล่าซ้อนในตำแหน่ง '+pos+' กับ '+hit+' (bundle)');else E('ตำแหน่ง '+pos+' ซ้ำกับ '+hit)}seenPos[k]=r.no||('ไม่มีเบอร์ แถว '+r.line);seenFlat[k]=flat;
     if(!bad){/* 20' under/over a 40' in the paired bays */const ob=big?[bay-1,bay+1]:[bay%2?(bay+1):0,bay%2?(bay-1):0];
      ob.forEach(b=>{if(b>0){const kk=String(b).padStart(3,'0')+pos.slice(3);const h2=seenPos[kk];if(h2&&b%2!=bay%2)E('ตำแหน่ง '+pos+' ทับกับตู้ '+h2+' ('+kk+')')}})}}
    if(!bad)ok[sec].push({no:r.no,iso,pos,w,fe,pol,pod,fpd:sec=='D'?(fpd||pod):fpd,opr,cls:String(cls||'').trim(),un,tp,ov})});
