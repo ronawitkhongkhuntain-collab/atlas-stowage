@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v396</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v397</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -14367,8 +14367,8 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
   const act={};
   async function active(mode){if(cfg.call){const r=await J('plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=updated_at&order=updated_at.desc&limit=1');act[mode]=!!(r&&r[0]);return r&&r[0]?{id:'c'+mode+r[0].updated_at,version_no:1}:null}const r=await J('plan_versions?voyage=eq.'+encodeURIComponent(voy())+'&mode=eq.'+mode+'&status=eq.active&select=id,version_no');act[mode]=!!(r&&r[0]);return r&&r[0]?r[0]:null}
   async function planCsv(mode){const a=await active(mode);if(!a)return null;const m=mem['P'+mode];if(m&&m.id===a.id)return m.csv;
-   const it=await pageAll(cfg.call?'plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=container_no,raw:data&order=id.asc':'plan_items?version_id=eq.'+a.id+'&select=container_no,raw&order=id.asc');const ks=new Set();it.forEach(x=>Object.keys(x.raw||{}).forEach(k=>ks.add(k)));
-   const H=['Cell','CntrNo'].concat([...ks].filter(k=>k!=='Cell'&&k!=='CntrNo'));
+   const it=await pageAll(cfg.call?'plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=container_no,raw:data&order=id.asc':'plan_items?version_id=eq.'+a.id+'&select=container_no,raw&order=id.asc');it.forEach(x=>{const r=x.raw||{};if(mode==='LOAD'&&(r.__man||r.__tly)){const o=Object.assign({},r,r.__man||{},r.__tly||{});['__man','__tly'].forEach(k=>{const v=r[k];if(v&&v.Wgt!=null&&v.WG==null)o.WG=v.Wgt});o.Cell=r.Cell;x.raw=o}});const ks=new Set();it.forEach(x=>Object.keys(x.raw||{}).forEach(k=>ks.add(k)));
+   const H=['Cell','CntrNo'].concat([...ks].filter(k=>k!=='Cell'&&k!=='CntrNo'&&k!=='__man'&&k!=='__tly'&&k!=='__iso'));
    const csv=[H.map(q).join(',')].concat(it.map(x=>H.map(k=>q(k==='CntrNo'?x.container_no:((x.raw||{})[k]||''))).join(','))).join('\n');mem['P'+mode]={id:a.id,csv};return csv}
   async function keyCsv(mode,tab){let r=await pageAll('key_events?mode=eq.'+mode+'&tab=eq.'+encodeURIComponent(tab)+'&select=item,container_no,new_location,payload,created_at&order=id.asc');{let mt=0;r.forEach(x=>{if(x.container_no==='__CLEAR__'){const t=new Date(x.created_at).getTime();if(t>mt)mt=t}});r=r.filter(x=>x.container_no!=='__CLEAR__'&&!(mt&&new Date(x.created_at).getTime()<=mt))}
    {const dr=await pageAll('key_events?mode=eq.'+mode+'&container_no=eq.__DEL__&select=new_location,created_at&order=id.asc');const DL={};dr.forEach(x=>{const b=String(x.new_location||'').toUpperCase(),t=new Date(x.created_at).getTime();if(b&&t>(DL[b]||0))DL[b]=t});r=r.filter(x=>{if(x.container_no==='__DEL__')return false;const t=DL[String(x.container_no||'').toUpperCase()]||0;return !(t&&new Date(x.created_at).getTime()<=t)})}
@@ -19590,7 +19590,7 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
   if(S.busy||(!force&&S.id===id&&Date.now()-S.at<30000))return Promise.resolve();if(!window.ATL||!ATL.sb)return Promise.resolve();S.busy=1;
   return ATL.sb().then(function(C){var all=[],o=0,pg=function(){return C.from('plan_items').select('id,container_no,data').eq('call_id',id).eq('mode','LOAD').order('id',{ascending:true}).range(o,o+999).then(function(r){var a=(r&&r.data)||[];all=all.concat(a);if(a.length===1000&&o<20000){o+=1000;return pg()}})};
    return Promise.all([pg(),C.from('calls').select('info').eq('id',id).single()]).then(function(T){var info=(T[1]&&T[1].data&&T[1].data.info)||{};S.info=info;if(!S.saving)S.items=all.map(function(x){return{id:x.id,no:U(x.container_no),data:x.data||{}}});
-    S.pre=(info.pre&&info.pre.rows)||[];S.id=id;S.at=Date.now();S.busy=0;mkPre();sync();try{render2D()}catch(e){}})})
+    S.pre=(info.pre&&info.pre.rows)||[];S.id=id;S.at=Date.now();S.busy=0;mkPre();sync();try{if(MD()==='LOAD'&&!S.saving&&S.items.length&&window.LDB)local();else render2D()}catch(e){}try{drawTray()}catch(e){}})})
   .catch(function(e){S.busy=0;S.at=Date.now();console.warn('lp',e)})};
  window.__lpReload=function(){S.at=0;return load(true)};
  /* ---------- PRE LOAD boxes ---------- */
@@ -19603,7 +19603,8 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
  /* ---------- FINAL items → 2D (local, at once) ---------- */
  var tyOf=function(d){return d.SzTp||d.POR||d.SZTY||d['Size Type']||d.TYPE||''};
  var big=function(z){try{return!!SZL(z)}catch(e){return/^(4|L)/.test(String(z))}};
- var csvOf=function(){var ks=[],seen={},MO=S.info.lstow==='manual',DV=function(it){return MO&&it.data.__man?Object.assign({},it.data,it.data.__man):it.data};S.items.forEach(function(it){Object.keys(it.data).forEach(function(k){if(!seen[k]&&k!=='Cell'&&k!=='CntrNo'&&k!=='__man'&&k!=='__tly'){seen[k]=1;ks.push(k)}})});var H=['Cell','CntrNo'].concat(ks),q=function(x){return'"'+String(x==null?'':x).replace(/"/g,'""')+'"'};
+ /* v397: ค่าที่แก้ใน LIST LOAD (STOW เอง __man / Tally __tly) ใช้แสดงในแปลน + ถาดตู้รอวาง · แก้ Wgt → WG ตาม */var dvOf=function(it){var d=it.data||{};if(!d.__man&&!d.__tly)return d;var o=Object.assign({},d,d.__man||{},d.__tly||{});[d.__man,d.__tly].forEach(function(v){if(v&&v.Wgt!=null&&v.WG==null)o.WG=v.Wgt});o.Cell=d.Cell;return o};
+ var csvOf=function(){var ks=[],seen={},DV=dvOf;S.items.forEach(function(it){Object.keys(it.data).forEach(function(k){if(!seen[k]&&k!=='Cell'&&k!=='CntrNo'&&k!=='__man'&&k!=='__tly'){seen[k]=1;ks.push(k)}})});var H=['Cell','CntrNo'].concat(ks),q=function(x){return'"'+String(x==null?'':x).replace(/"/g,'""')+'"'};
   return[H.map(q).join(',')].concat(S.items.map(function(it){var D=DV(it);return H.map(function(k){return q(k==='CntrNo'?it.no:(D[k]||''))}).join(',')})).join('\n')};
  /* v342: ไกด์ลางๆ ใน FINAL STOW (Tally) — ถ้ามีการ STOW เอง (วางแล้ว) ใช้ตำแหน่ง STOW เอง · ถ้าไม่มี ใช้ตำแหน่งตามไฟล์ Excel */
  var gdK='',gdB=null;var guide=function(){if(!S.items.length||typeof dataToBoxes!=='function')return null;var MP=S.info.lstow==='manual'&&S.items.some(placed);
@@ -19643,7 +19644,7 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
    +'<button class="out'+(S.act==='out'?' on':'')+'" data-a="out" title="คลิกตู้ในแปลน หรือลากคลุม → ตู้มากองที่นี่">⬅ เอาตู้ออก</button><button class="'+(S.act==='in'?'on':'')+'" data-a="in" title="เลือกตู้ในรายการ แล้วคลิกช่องว่างในแปลน หรือลากคลุมช่องว่าง">➡ เอาตู้เข้า</button>'
    +'<button data-a="so">⇅ เรียง</button></div>'
    +'<div class="so'+(S.soOpen?' on':'')+'">'+[0,1,2].map(function(i){var s=S.sort[i]||{k:'',d:1};return'<div><span>'+(i+1)+'.</span><select data-s="'+i+'">'+opt(s.k)+'</select><button data-d="'+i+'">'+(s.d>0?'↑ น้อย→มาก':'↓ มาก→น้อย')+'</button></div>'}).join('')+'</div>'
-   +'<div class="ls">'+(L.length?L.map(function(it,i){var d=it.data;return'<div class="it'+(S.sel[it.no]?' s':'')+'" data-n="'+esc(it.no)+'" data-i="'+i+'"><i>'+(i+1)+'</i><span class="n">'+esc(it.no)+'</span><span class="m">'+esc(tyOf(d))+' · '+esc(d.POD||'-')+(d.WG?' · '+esc(d.WG)+'T':'')+(d.OPR?' · '+esc(d.OPR):'')+'</span></div>'}).join(''):'<div style="opacity:.7;padding:10px">ยังไม่มีตู้รอวาง · กด "⬅ เอาตู้ออก" แล้วคลิกตู้ในแปลน หรือลากคลุมหลายตู้</div>')+'</div>'
+   +'<div class="ls">'+(L.length?L.map(function(it,i){var d=dvOf(it);return'<div class="it'+(S.sel[it.no]?' s':'')+'" data-n="'+esc(it.no)+'" data-i="'+i+'"><i>'+(i+1)+'</i><span class="n">'+esc(it.no)+'</span><span class="m">'+esc(tyOf(d))+' · '+esc(d.POD||'-')+(d.WG?' · '+esc(d.WG)+'T':'')+(d.OPR?' · '+esc(d.OPR):'')+'</span></div>'}).join(''):'<div style="opacity:.7;padding:10px">ยังไม่มีตู้รอวาง · กด "⬅ เอาตู้ออก" แล้วคลิกตู้ในแปลน หรือลากคลุมหลายตู้</div>')+'</div>'
    +'<div class="ft"><span>เลือกแล้ว <b>'+ns+'</b> ตู้'+(S.act==='in'&&ns?' · คลิกช่องว่างในแปลนทีละช่อง หรือลากคลุมช่องว่าง':'')+'</span><button data-a="all">เลือกทั้งหมด</button><button data-a="none">ล้างที่เลือก</button><button data-a="file" title="วางตู้ที่รอวางกลับตามตำแหน่งในไฟล์ Excel">↺ วางตามไฟล์</button><button data-a="dump" title="เอาทุกตู้ในแปลน FINAL ออกมากองที่นี่">⇦ เอาออกทั้งหมด</button></div>'};
  var trayClick=function(e){var b=e.target.closest('button');if(b){var a=b.dataset.a;
    if(a==='zi'){S.z=Math.round(S.z*1.15*100)/100;LW('atl_lp_z',S.z);return drawTray()}if(a==='zo'){S.z=Math.max(.25,Math.round(S.z/1.15*100)/100);LW('atl_lp_z',S.z);return drawTray()}
@@ -20113,7 +20114,7 @@ var srcSave=function(){stopEdit(true);var c=call();if(!c)return;var now=new Date
     .then(function(){return refresh2D()}).then(function(){return load()}).then(function(){draw();toast('✔ บันทึก LIST ไกด์ไลน์แล้ว · '+rows.length+' แถว')}).catch(function(e){toast('บันทึกไม่สำเร็จ: '+(e.message||e),1)})}
   if(S.rows.some(function(r){return r.st==='new'||r.st==='del'}))return toast('LIST นี้เพิ่ม / ลบตู้ไม่ได้ · เพิ่ม-ลบตู้ทำใน LIST ตามไฟล์ Excel',1);
   var man=(window.__lpInfo?__lpInfo():{}).lstow==='manual',key=S.src==='man'?'__man':'__tly',bad=0;
-  var up=S.rows.filter(function(r){return r.id&&JSON.stringify(r.d)!==r.o}).map(function(r){var ov={};Object.keys(r.d).forEach(function(k){if(k==='Cell'||k==='CntrNo')return;var a=r.base[k]==null?'':String(r.base[k]),b=r.d[k]==null?'':String(r.d[k]);if(a!==b)ov[k]=r.d[k]});
+  var up=S.rows.filter(function(r){return r.id&&JSON.stringify(r.d)!==r.o}).map(function(r){var ov={};Object.keys(r.d).forEach(function(k){if(k==='Cell'||k==='CntrNo')return;var a=r.base[k]==null?'':String(r.base[k]),b=r.d[k]==null?'':String(r.d[k]);if(a!==b)ov[k]=r.d[k]});/* v397: แก้ Wgt → WG (ค่าที่แปลน / ถาดใช้แสดง) ตาม */if(ov.Wgt!=null)ov.WG=ov.Wgt;
     var data=Object.assign({},r.raw);if(Object.keys(ov).length)data[key]=ov;else delete data[key];var cell=r.cell||null;
     if(S.src==='man'&&r.d.Cell!==r.base.Cell){var nc=String(r.d.Cell||'').replace(/\D/g,'');if(!man)bad=1;else{nc=nc.length>=5?nc.padStart(6,'0'):'';data.Cell=nc;cell=nc||null}}return{r:r,data:data,cell:cell}});
   if(bad)return toast('แก้ตำแหน่งใน LIST STOW เอง ได้เมื่อเลือก ✋ STOW เอง แล้วเท่านั้น',1);if(!up.length)return toast('ไม่มีอะไรเปลี่ยน');
@@ -20184,7 +20185,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
   var up=S.rows.filter(function(r){return r.id&&r.st===''&&JSON.stringify(r.d)!==r.o}),ins=S.rows.filter(function(r){return r.st==='new'}),dl=S.rows.filter(function(r){return r.id&&r.st==='del'}),now=new Date().toISOString(),C0;
   var cellOf=function(v){var x=String(v||'').replace(/\D/g,'');return x.length>=5?x.padStart(6,'0'):null};
   var anyStow=S.rows.some(function(r){return r.raw&&r.raw.CellFile!=null});
-  var rec=function(r){var d=Object.assign({},r.d),cell;if(r.raw&&r.raw.__iso&&d.__iso==null)d.__iso=r.raw.__iso;/* v376: จำ ISO เดิมไว้ */if(S.mode==='LOAD'){var nf=cellOf(d.Cell)||'';
+  var rec=function(r){var d=Object.assign({},r.d),cell;/* v397: แก้ Wgt → WG ตาม */var o0=r.od||{};if(d.Wgt!=null&&String(o0.Wgt==null?'':o0.Wgt)!==String(d.Wgt))d.WG=d.Wgt;if(r.raw&&r.raw.__iso&&d.__iso==null)d.__iso=r.raw.__iso;/* v376: จำ ISO เดิมไว้ */if(S.mode==='LOAD'){var nf=cellOf(d.Cell)||'';
     if(r.id&&r.raw&&r.raw.CellFile!=null){d.CellFile=nf;d.Cell=r.stow||'';cell=r.cell||null}       /* วางเอง / ย้ายแล้ว: แก้แค่ตำแหน่งตามไฟล์ ตำแหน่งในแปลนคงเดิม */
     else if(!r.id&&anyStow){d.CellFile=nf;d.Cell='';cell=null}                                         /* ตู้ใหม่ในลำที่ STOW เอง: เข้าถาดรอวาง */
     else{d.Cell=nf;cell=nf||null}}                                                                        /* วางตามไฟล์: ตำแหน่งในแปลนตามไฟล์ */
