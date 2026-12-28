@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v402</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v403</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -20214,7 +20214,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
   if(S.mode==='DISCH'){try{DK.dTs=0}catch(e){}if(typeof mode!=='undefined'&&mode==='DISCH'&&window.pollDisch){window.__forceAp=1;P.push(Promise.resolve(window.pollDisch()).catch(function(){}).then(function(){window.__forceAp=0}))}}
   else{try{LDB.ts=0;LDB.busy=0;P.push(Promise.resolve(LDB.poll()).catch(function(){}))}catch(e){}}
   return Promise.all(P).then(function(){try{render2D()}catch(e){}})};
- var edi=function(){try{var c=call()||{},H=S.cols,rows=(S.mode==='DISCH'?S.rows.filter(function(r){return r.st!=='del'}):view()).concat(S.mode==='LOAD'?S.rob:[]).map(function(r){return H.map(function(k){return r.d[k]==null?'':r.d[k]})}),nm=(S.mode==='LOAD'?'LOAD LIST':'DISCH LIST');
+ var edi=function(){try{var c=call()||{},H=S.cols,rows=(function(){if(S.mode==='DISCH')return S.rows.filter(function(r){return r.st!=='del'});/* v403: LOAD — รวมตู้ฝั่งสีเทา (ตู้ท่าอื่น / LCH ที่ติ๊กไว้ + ตู้ค้างบนเรือ) ใน EDI ด้วย */var A=view().concat(forL()).concat(S.rob||[]),seen={};return A.filter(function(r){var n=U(r.d.CntrNo||'');if(n&&seen[n])return false;if(n)seen[n]=1;return true})})().map(function(r){return H.map(function(k){return r.d[k]==null?'':r.d[k]})}),nm=(S.mode==='LOAD'?'LOAD LIST':'DISCH LIST');
    var blob=EDIX._t.xlsxBlob(H,rows,nm,{text:1});blob.arrayBuffer().then(function(buf){EDIX.open();var o={src:'xls',vsl:c.vessel||'',voy:(S.mode==='LOAD'?c.voy_out:c.voy_in)||''};try{EDIX._t.set(o)}catch(e){}
     return EDIX._t.useBuf(buf,nm+' · '+(c.vessel||'')+'.xlsx').then(function(){try{EDIX._t.set(S.mode==='LOAD'?{tabL:nm,tabD:''}:{tabD:nm,tabL:''})}catch(e){}toast('เปิดหน้าแปลงไฟล์ EDI พร้อมรายการ '+rows.length+' ตู้ · เลือกรุ่น BAPLIE แล้วกดแปลงได้เลย')})})}catch(e){toast('เปิดตัวแปลง EDI ไม่ได้: '+(e.message||e),1)}};
  var build=function(){if(W)return;W=document.createElement('div');W.id='lsW';document.body.appendChild(W);
