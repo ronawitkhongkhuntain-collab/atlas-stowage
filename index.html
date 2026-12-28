@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v395</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v396</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -12646,7 +12646,7 @@ setInterval3(()=>{try{if(dd&&(viewMode!=='3d'||(window.SEC&&SEC.on)||document.bo
    const px=f=>{const i=Math.max(0,Math.min(NR-1,Math.floor(f-1e-9)));const j=f>=NR?NR-1:Math.floor(f);const k=Math.max(0,Math.min(NR-1,j));return L[k]+(f-k)*(R[k]-L[k])};
    let A=[];try{A=JSON.parse(el.dataset.cv)}catch(e){}
    const bars=A.map(a=>({n:a.n,l:px(a.lo),r:px(a.hi),tl:0,tr:0}));
-   for(let i=1;i<A.length;i++){if(Math.abs(A[i-1].hi-A[i].lo)<1e-6){bars[i-1].tr=1;bars[i].tl=1}}
+   for(let i=1;i<A.length;i++){if(Math.abs(A[i-1].hi-A[i].lo)<1e-6||Math.abs(bars[i-1].r-bars[i].l)<1.5){bars[i-1].tr=1;bars[i].tl=1}}
    el.innerHTML='';const Gx=Math.max(G,((R[NR-1]-L[0])/NR)*.35||0);bars.forEach(b=>{const d=document.createElement('i');const ox=+P['cvX'+b.n]||0,oy=+P['cvY'+b.n]||0,l=b.l+(b.tl?Gx/2:0)+ox,r=b.r-(b.tr?Gx/2:0)+ox;const col=P['cvC'+b.n]||CVD[(b.n-1)%CVD.length];
     d.style.cssText='position:absolute;top:'+Math.max(-2,Math.min(2,oy))+'px;height:'+Math.max(1,+(P.cvT!=null?P.cvT:5))+'px;left:'+l+'px;width:'+Math.max(2,r-l)+'px;background:'+col+';border-radius:1px;display:block';el.appendChild(d)})})};
  const axFix=()=>{document.querySelectorAll('#p2d .blk').forEach(bk=>{const gs=bk.querySelectorAll('.g'),ax=bk.querySelectorAll('.ax');
