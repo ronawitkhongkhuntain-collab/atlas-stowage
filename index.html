@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v394</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v395</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -11716,7 +11716,7 @@ void main(){main0();gl_FragColor=tkSty(FC0);}
   y+=8;const yc=y;
   const bar=(x0,x1,col,yy)=>`<div class="cvb" style="left:${px(x0)}px;width:${(x1-x0)*PX}px;top:${yy}px;background:${col}"></div>`;
   h+=bar(eD[0],eD[1],'#d9dde2',yc)+bar(eD[0],eD[1],'#d9dde2',yc+8);
-  covR(b).forEach(o=>{const a=o.lo,z=o.hi,col=CVC[(o.v.n-1)%CVC.length];h+=bar(a,z,col,yc)+bar(a,z,col,yc+8)});
+  {const CR=covR(b),GW=.35;CR.forEach((o,i)=>{let a=o.lo,z=o.hi;const col=CVC[(o.v.n-1)%CVC.length];if(i>0&&Math.abs(CR[i-1].hi-a)<1e-6)a+=GW/2;if(i<CR.length-1&&Math.abs(CR[i+1].lo-z)<1e-6){z-=GW/2;h+=bar(z,z+GW,'#ffffff',yc)+bar(z,z+GW,'#ffffff',yc+8)}h+=bar(a,z,col,yc)+bar(a,z,col,yc+8)})}
   y=yc+24;
   for(let r=b.ht-1;r>=0;r--){h+=rowOf('h',r,y,b.sec.h,eH,b.hN,'h','');y+=RH}
   h+=labels('h',b.sec.h,y+2,true);y+=44;
