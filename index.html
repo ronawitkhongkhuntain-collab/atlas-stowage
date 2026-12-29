@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v418</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v419</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -14304,6 +14304,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
  let cfg={url:'https://uafhfdkwwawnfhxesoaz.supabase.co',key:'sb_publishable_2J-_8-kb8sOKR73sxMoWfg_evKuzF4i'};
  try{const c=JSON.parse(LSx('sb_cfg')||'null');if(c&&c.url&&c.key)cfg=c}catch(e){}
  try{const ac=JSON.parse(LSx('atl_call')||'null');if(ac&&ac.id&&ac.on)cfg={url:'https://vcnkjfkmvdevethueoyg.supabase.co',key:'sb_publishable_gts83vWhstqrLFAmtpkMbw_UNXJgAtK',call:ac.id}}catch(e){}
+ try{if(cfg.call){const _c0={call:cfg.call,last:cfg.call};Object.defineProperty(cfg,'call',{configurable:true,enumerable:true,get(){let id=_c0.call;try{const ac=JSON.parse(LSx('atl_call')||'null');if(ac&&ac.id&&ac.on)id=ac.id}catch(e){}if(id!==_c0.last){_c0.last=id;setTimeout(()=>{try{window.__sbkReload&&__sbkReload()}catch(e){}},50)}return id},set(v){_c0.call=v}})}}catch(e){}
  window.__SBCFG=cfg;
  const uuid=()=>crypto.randomUUID?crypto.randomUUID():'xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx'.replace(/[xy]/g,c=>{const r=Math.random()*16|0;return(c=='x'?r:r&3|8).toString(16)});
  const DEV=LSx('sb_dev')||(()=>{const d='d'+uuid().slice(0,6);LSx('sb_dev',d);return d})();
@@ -14365,7 +14366,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
  // ===== v190: 3D/2D อ่านแผน + ตู้ที่คีย์จาก Supabase แทนชีต (ทำเป็น "ชีตเสมือน" ให้ตัวอ่านเดิมใช้ต่อ) =====
  {const mem={},q=x=>'"'+String(x==null?'':x).replace(/"/g,'""')+'"',lg=k=>{try{return localStorage.getItem(k)}catch(e){return null}},ls=(k,v)=>{try{localStorage.setItem(k,v)}catch(e){}};
   const act={};
-  async function active(mode){if(cfg.call){const r=await J('plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=updated_at&order=updated_at.desc&limit=1');act[mode]=!!(r&&r[0]);return r&&r[0]?{id:'c'+mode+r[0].updated_at,version_no:1}:null}const r=await J('plan_versions?voyage=eq.'+encodeURIComponent(voy())+'&mode=eq.'+mode+'&status=eq.active&select=id,version_no');act[mode]=!!(r&&r[0]);return r&&r[0]?r[0]:null}
+  async function active(mode){if(cfg.call){const r=await J('plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=updated_at&order=updated_at.desc&limit=1');act[mode]=!!(r&&r[0]);return r&&r[0]?{id:'c'+cfg.call+mode+r[0].updated_at,version_no:1}:null}const r=await J('plan_versions?voyage=eq.'+encodeURIComponent(voy())+'&mode=eq.'+mode+'&status=eq.active&select=id,version_no');act[mode]=!!(r&&r[0]);return r&&r[0]?r[0]:null}
   async function planCsv(mode){const a=await active(mode);if(!a)return null;const m=mem['P'+mode];if(m&&m.id===a.id)return m.csv;
    const it=await pageAll(cfg.call?'plan_items?call_id=eq.'+cfg.call+'&mode=eq.'+mode+'&select=container_no,raw:data&order=id.asc':'plan_items?version_id=eq.'+a.id+'&select=container_no,raw&order=id.asc');it.forEach(x=>{const r=x.raw||{};const o=(mode==='LOAD'&&(r.__man||r.__tly))?Object.assign({},r,r.__man||{},r.__tly||{}):Object.assign({},r);if(o.Wgt!=null&&String(o.Wgt).trim()!=='')o.WG=o.Wgt;o.Cell=r.Cell;x.raw=o});if(mode==='LOAD'){try{if(window.__lpFin&&__lpFin.has()&&__lpFin.on()){let M=['BKK','PAT'];try{const a0=JSON.parse(localStorage.getItem('atl_my_ports')||'null');if(a0&&a0.length)M=a0.map(v=>String(v).toUpperCase().trim().slice(-3))}catch(e){}const _it=it.filter(x=>{const p=String((x.raw||{}).POL||'').toUpperCase().trim().slice(-3),n=String(x.container_no||(x.raw||{}).CntrNo||'').trim();return!(p&&M.indexOf(p)<0&&!n)});it.length=0;_it.forEach(x=>it.push(x))}}catch(e){}}const ks=new Set();it.forEach(x=>Object.keys(x.raw||{}).forEach(k=>ks.add(k)));
    const H=['Cell','CntrNo'].concat([...ks].filter(k=>k!=='Cell'&&k!=='CntrNo'&&k!=='__man'&&k!=='__tly'&&k!=='__iso'&&k!=='__ed'&&k!=='CellMan'));
@@ -14409,7 +14410,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
   if(m==='LOAD'){loc=g('POS').replace(/\D/g,'').padStart(6,'0');p.SZTY=g('SZTY');p.POD=g('POD');p.WG=g('WG')}
   return{client_id:cvId(String(q.id)),mode:m,tab:tab,container_no:String(q.box||'').toUpperCase(),new_location:loc,device:DEV,item:+q.item||null,payload:p,created_at:new Date(+q.at||Date.now()).toISOString()}}
  function scanQ(arr){let add=0;(arr||[]).forEach(q=>{if(!q||!q.id||seenQ.has(q.id))return;seenQ.add(q.id);if(q.sent||OKS.has(q.id))return;
-   const r=rowOf(q);if(!r)return;const a=SQ();a.push(r);setSQ(a);add++});
+   const r=rowOf(q);if(!r)return;try{const ac=JSON.parse(LSx('atl_call')||'null');if(!r.call_id&&ac&&ac.on&&ac.id)r.call_id=ac.id}catch(e){}const a=SQ();a.push(r);setSQ(a);add++});
   if(add)flush()}
  try{scanQ(JSON.parse(LSx('stow_keyq')||'[]'))}catch(e){}
  {const _si=Storage.prototype.setItem;Storage.prototype.setItem=function(k,v){const r=_si.apply(this,arguments);if(k==='stow_keyq'){try{scanQ(JSON.parse(v))}catch(e){}}return r}}
@@ -14422,7 +14423,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
   // (โหลดไลบรารีใน iframe ซ่อน เพราะหน้าคีย์ปิด setInterval ของหน้าหลัก ซึ่งไลบรารีใช้ทำ heartbeat)
   try{(function(){
    const seenK=new Set();let sbk=null,ifr=null;
-   const on=r=>{if(r&&r.container_no==='__DEL__'&&r.device!==DEV&&!seenK.has(r.id)){seenK.add(r.id);try{window.__kSbDel&&__kSbDel(r.new_location||(r.payload&&r.payload.box))}catch(e){}return}if(!r||r.container_no==='__CLEAR__'||r.container_no==='__DEL__'||(r.mode!=='DISCH'&&r.mode!=='LOAD')||!(KEYS.has(r.tab)||LK.test(r.tab))||r.device===DEV||seenK.has(r.id))return;seenK.add(r.id);if(window.__kLoadTab&&(r.mode==='LOAD')!==window.__kLoadTab())return;
+   const on=r=>{if(r&&cfg.call&&String(r.call_id||'')!==String(cfg.call))return;if(r&&r.container_no==='__DEL__'&&r.device!==DEV&&!seenK.has(r.id)){seenK.add(r.id);try{window.__kSbDel&&__kSbDel(r.new_location||(r.payload&&r.payload.box))}catch(e){}return}if(!r||r.container_no==='__CLEAR__'||r.container_no==='__DEL__'||(r.mode!=='DISCH'&&r.mode!=='LOAD')||!(KEYS.has(r.tab)||LK.test(r.tab))||r.device===DEV||seenK.has(r.id))return;seenK.add(r.id);if(window.__kLoadTab&&(r.mode==='LOAD')!==window.__kLoadTab())return;
     if(Date.now()-new Date(r.created_at||Date.now()).getTime()>900000)return;
     if(window.__kSb)window.__kSb({box:r.container_no,item:r.item,truck:(r.payload&&r.payload.truck)||'',loc:r.mode==='LOAD'?(r.new_location||''):'',tab:r.tab||''})};
    async function refK(){if(!sbk)return;try{const iso=new Date(Date.now()-900000).toISOString();const{data:rows,error}=await (q=>cfg.call?q.eq('call_id',cfg.call):q)(sbk.from('key_events').select('*').gte('created_at',iso)).order('id',{ascending:true}).limit(500);if(error)throw error;rows.forEach(on)}catch(e){console.warn('sbk refetch',e)}}
@@ -14476,11 +14477,11 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
   if(r.mode==='DISCH'){nd=data.map(x=>{if(x.dk===r.tab){ch++;try{DK.ever&&DK.ever.delete(x.no+x.loc)}catch(e){}return Object.assign({},x,{done:false,on:false,keyed:false,dk:undefined})}return x})}
   else{const L=String(r.tab||'').slice(-1);nd=data.filter(x=>{if(x.keyed&&x.src===L){ch++;return false}return true})}
   if(ch){window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}}catch(e){console.warn('clr3d',e)}}
- function handle(r){if(!r)return;if(r.container_no==='__CLEAR__'){if(!seen.has(r.id)){seen.add(r.id);applyClear(r)}return}if(seen.has(r.id))return;const a=age(r);if(a>AGE){seen.add(r.id);return}
+ function handle(r){if(!r)return;{let cc=null;try{const ac=JSON.parse(localStorage.getItem('atl_call')||'null');if(ac&&ac.on&&ac.id)cc=ac.id}catch(e){}if(!cc)try{cc=(window.__SBCFG&&window.__SBCFG.call)||null}catch(e){}if(cc&&String(r.call_id||'')!==String(cc)){seen.add(r.id);return}}if(r.container_no==='__CLEAR__'){if(!seen.has(r.id)){seen.add(r.id);applyClear(r)}return}if(seen.has(r.id))return;const a=age(r);if(a>AGE){seen.add(r.id);return}
   seen.add(r.id);const fresh=a<FRESH;if(!tryApply(r,fresh))pend.push({r,t:Date.now(),fresh})}
  setInterval(()=>{if(!pend.length)return;BATCH=1;try{for(let i=pend.length-1;i>=0;i--){const p=pend[i];if(Date.now()-p.t>120000||age(p.r)>AGE){pend.splice(i,1);continue}try{if(tryApply(p.r,p.fresh&&age(p.r)<FRESH))pend.splice(i,1)}catch(e){console.warn('sbp',e)}}}finally{BATCH=0;if(DIRTY){DIRTY=0;refr()}}},1000);
  async function refetch(){if(!sb)return;try{const iso=new Date(Date.now()-AGE).toISOString();let all=[];
-   for(let pg=0;pg<6;pg++){const{data:rows,error}=await sb.from('key_events').select('*').gte('created_at',iso).order('id',{ascending:true}).range(pg*1000,pg*1000+999);if(error)throw error;all=all.concat(rows||[]);if(!rows||rows.length<1000)break}
+   for(let pg=0;pg<6;pg++){let _cc=null;try{const ac=JSON.parse(localStorage.getItem('atl_call')||'null');if(ac&&ac.on&&ac.id)_cc=ac.id}catch(e){}let _q=sb.from('key_events').select('*').gte('created_at',iso);if(_cc)_q=_q.eq('call_id',_cc);const{data:rows,error}=await _q.order('id',{ascending:true}).range(pg*1000,pg*1000+999);if(error)throw error;all=all.concat(rows||[]);if(!rows||rows.length<1000)break}
    BATCH=1;try{all.forEach(handle)}finally{BATCH=0;if(DIRTY){DIRTY=0;refr()}}}catch(e){console.warn('sb refetch',e)}}
  function loadLib(){return new Promise(res=>{if(window.supabase)return res(true);const s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js';s.onload=()=>res(!!window.supabase);s.onerror=()=>res(false);document.head.appendChild(s)})}
  async function connect(){if(dead3d||isK())return;
