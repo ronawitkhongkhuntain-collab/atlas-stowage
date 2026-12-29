@@ -541,7 +541,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v421</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v422</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -19618,7 +19618,7 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
  var finOn=function(){try{return!!(S.fin&&S.fin.length)&&localStorage.getItem('atl_fin_on_'+(S.id||callId()))!=='0'}catch(e){return!!(S.fin&&S.fin.length)}},finDis=function(){try{return localStorage.getItem('atl_fin_dis')==='1'}catch(e){return false}};
  /* v417: เปิดใช้ FINAL → ติ๊กแสดงตู้ทุกท่า (POL) ในไฟล์ FINAL ให้เอง → ตู้สีเทาขึ้นแปลน 2D ทุกโหมดทันที (ทำครั้งเดียวต่อไฟล์ · หลังจากนั้นติ๊กเองได้) */
  var finTick=function(force){try{var fin=S.fin||[];if(!fin.length||!finOn())return;var k=(S.id||callId())+'|'+((S.info.lfin&&S.info.lfin.at)||'');if(!force&&localStorage.getItem('atl_fin_tk')===k)return;var M=myP(),sel=[];try{sel=JSON.parse(localStorage.getItem('atl_pf_prel')||'[]')||[]}catch(e){}fin.forEach(function(r){var p=U(r[2]).slice(-3);if(p&&M.indexOf(p)<0&&sel.indexOf(p)<0)sel.push(p)});localStorage.setItem('atl_pf_prel',JSON.stringify(sel));localStorage.setItem('atl_fin_tk',k)}catch(e){}};
- function effPre(){var fin=S.fin||[];if(fin.length&&finOn()){finTick();var M=myP(),d=finDis();S.preTag='fin:'+((S.info.lfin&&S.info.lfin.at)||'')+':'+(d?1:0);return fin.filter(function(r){return d||M.indexOf(U(r[3]).slice(-3))<0})}S.preTag='pre:'+((S.info.pre&&S.info.pre.at)||'');return S.prePre||[]}
+ function effPre(){var fin=S.fin||[];if(fin.length&&finOn()){finTick();var M=myP(),d=finDis();S.preTag='fin:'+((S.info.lfin&&S.info.lfin.at)||'')+':'+(d?1:0);/* v422: แทนเฉพาะตู้ท่าอื่น · ตู้ท่าเรา (POL BKK/PAT) ในไกด์ไลน์ PRE ยังอยู่ (ข้อ 1 / แปลนคู่ / ตัวอย่างข้อ 3) */var own=(S.prePre||[]).filter(function(r){var p=U(r[2]).slice(-3);return p&&M.indexOf(p)>=0});return own.concat(fin.filter(function(r){return d||M.indexOf(U(r[3]).slice(-3))<0}))}S.preTag='pre:'+((S.info.pre&&S.info.pre.at)||'');return S.prePre||[]}
  var finApply=function(){S.pre=effPre();S.preKey='';try{mkPre()}catch(e){}try{sync()}catch(e){}try{if(MD()==='LOAD'&&window.LDB&&S.items.length)local();else render2D()}catch(e){}try{drawTray()}catch(e){}try{window.__listReloadRows&&__listReloadRows()}catch(e){}};
  window.__lpFin={has:function(){return!!(S.fin&&S.fin.length)},on:finOn,dis:finDis,info:function(){var fin=S.fin||[],M=myP(),nd=fin.filter(function(r){return M.indexOf(U(r[3]).slice(-3))>=0}).length;return{n:fin.length,dis:nd,rob:fin.length-nd,file:(S.info.lfin&&S.info.lfin.file)||'',at:(S.info.lfin&&S.info.lfin.at)||''}},set:function(k,v){try{if(k==='on'){localStorage.setItem('atl_fin_on_'+(S.id||callId()),v?'1':'0');if(v)finTick(1)}if(k==='dis')localStorage.setItem('atl_fin_dis',v?'1':'0')}catch(e){}finApply()}};
  var mkPre=function(){var k=S.pre.length+':'+(S.preTag||'');if(k===S.preKey)return;S.preKey=k;S.preBoxes=[];if(!S.pre.length||typeof dataToBoxes!=='function')return;
@@ -20785,20 +20785,24 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  document.addEventListener('visibilitychange',function(){if(!document.hidden)setTimeout(fsGo,50)});
  try{fsGo()}catch(e){}
  /* ---------- แถบบน: ไม่ขยับเมาส์ 3 วิ หุบขึ้นเอง · ขยับเมาส์ กางลงมาเอง · ปุ่ม ▲ กดหุบเองได้ (หุบแล้วเอาเมาส์ไปชิดขอบบนเพื่อกางกลับ) ---------- */
+ /* v422: แถบบนค้างนิ่ง (ไม่หุบ/กางเองตามเมาส์) · ปุ่ม ▲ = ซ่อนถาวร (จำไว้) · ตอนซ่อนมีปุ่ม ▼ ลอยไว้มุมบนซ้าย กดเพื่อเปิดกลับ */
  var forced=0,tUi=0,tSl=0,lastX=-1,lastY=-1;
- var showUi=function(){B.classList.remove('uiHide','uiIdle');clearTimeout(tUi);tUi=setTimeout(hideUi,IDLE_UI)};
- var hideUi=function(){var t=$('atTop');if(t&&t.matches(':hover')&&!forced){tUi=setTimeout(hideUi,IDLE_UI);return}var a=document.activeElement;if(a&&a.id==='atSrchI'&&!forced){tUi=setTimeout(hideUi,IDLE_UI);return}B.classList.add('uiHide','uiIdle')};
- var mkBtn=function(){var T=$('atTop');if(!T)return setTimeout(mkBtn,700);if($('atHideB'))return;var b=document.createElement('button');b.id='atHideB';b.type='button';b.textContent='▲';b.title='ซ่อนแถบด้านบน (เอาเมาส์ไปชิดขอบบนเพื่อกางกลับ)';
-  b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();forced=1;clearTimeout(tUi);B.classList.add('uiHide','uiIdle')});
+ var LH=function(v){try{if(v===undefined)return localStorage.getItem('atl_tb_hide')==='1';localStorage.setItem('atl_tb_hide',v?'1':'0')}catch(e){return false}};
+ var flt=function(on){var f=$('atShowB');if(!f){f=document.createElement('button');f.id='atShowB';f.type='button';f.textContent='▼';f.title='แสดงแถบด้านบน';f.style.cssText='position:fixed;top:4px;left:50%;transform:translateX(-50%);z-index:2147482500;width:38px;height:22px;border-radius:0 0 10px 10px;border:1px solid #3d6fa8;border-top:0;background:rgba(13,30,56,.92);color:#cfe3ff;font:700 12px system-ui;cursor:pointer;display:none;padding:0;box-shadow:0 3px 10px rgba(0,0,0,.4)';f.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();setHide(0)});B.appendChild(f)}f.style.display=on?'block':'none'};
+ var setHide=function(h){forced=h?1:0;LH(!!h);clearTimeout(tUi);if(h)B.classList.add('uiHide','uiIdle');else B.classList.remove('uiHide','uiIdle');flt(!!h);var b=$('atHideB');if(b){b.textContent='▲';b.title='ซ่อนแถบด้านบน (ซ่อนค้างไว้ · กด ▼ ด้านบนเพื่อเปิดกลับ)'}};
+ var showUi=function(){if(forced)return;B.classList.remove('uiHide','uiIdle');clearTimeout(tUi)};
+ var hideUi=function(){};
+ var mkBtn=function(){var T=$('atTop');if(!T)return setTimeout(mkBtn,700);if($('atHideB'))return;var b=document.createElement('button');b.id='atHideB';b.type='button';b.textContent='▲';b.title='ซ่อนแถบด้านบน (ซ่อนค้างไว้ · กด ▼ ด้านบนเพื่อเปิดกลับ)';
+  b.addEventListener('click',function(e){e.stopPropagation();e.preventDefault();setHide(1)});
   var f=T.firstElementChild;if(f&&f.nextSibling)T.insertBefore(b,f.nextSibling);else T.appendChild(b)};mkBtn();
+ if(LH())setTimeout(function(){setHide(1)},0);
  /* ---------- พักจอ ---------- */
  var sl=document.createElement('div');sl.id='atSleep';sl.innerHTML='<span>พักหน้าจอ · แตะหรือขยับเมาส์เพื่อใช้งานต่อ</span>';B.appendChild(sl);
  var sleeping=function(){return sl.classList.contains('on')};
  var armSleep=function(){clearTimeout(tSl);tSl=setTimeout(function(){sl.classList.add('on')},IDLE_SLEEP)};
  var wake=function(){if(sleeping()){sl.classList.remove('on')}armSleep()};
  sl.addEventListener('pointerdown',function(e){e.stopPropagation();e.preventDefault();wake();showUi()},true);
- var act=function(e){wake();if(e&&e.type==='pointermove'){if(Math.abs(e.clientX-lastX)<2&&Math.abs(e.clientY-lastY)<2)return;lastX=e.clientX;lastY=e.clientY;if(forced){B.classList.remove('uiIdle');clearTimeout(tUi);tUi=setTimeout(function(){B.classList.add('uiIdle')},IDLE_UI);if(e.clientY<14){forced=0;showUi()}return}}
-  if(forced&&e&&e.type!=='pointermove'){B.classList.remove('uiIdle');return}showUi()};
+ var act=function(e){wake();if(forced)return;showUi()};
  ['pointermove','pointerdown','wheel','touchstart','keydown'].forEach(function(t){addEventListener(t,act,{passive:true,capture:true})});
  showUi();armSleep();
 }catch(e){console.warn('v327',e)}})();
