@@ -542,7 +542,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v427</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v428</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -6517,7 +6517,7 @@ async function poll(){if(SRV.busy||!window.__SBK&&!(S.ep||'').trim()||!navigator
  SRV.badLogged=0;SRV.off=j.now-Date.now();try{if(Array.isArray(j.clr)){let ch=0;j.clr.forEach(t=>{if(!KCLR[t]){KCLR[t]=1;ch=1}});if(ch)LSs('stow_keyclr',KCLR)}}catch(e){}if(j.rows){let mx=0;j.rows.forEach(r=>{if(r.tab===S.tab&&+r.item>mx)mx=+r.item});if(mx>(R.keyLast||0))R.keyLast=mx}
 const nk=new Map();j.keyed.forEach(o=>nk.set(o.box,o));
  SRV.keyed.forEach((o,b)=>{if(o.sb&&!nk.has(b)&&Date.now()-o.sb<900000)nk.set(b,o)}); // v154: ตู้ที่รับจาก Supabase แต่ชีตยังไม่ขึ้น คงไว้ได้ 15 นาที (ไม่ให้ถูกปล่อยคืน)
- if(SRV.ok){SRV.keyed.forEach((o,b)=>{if(!nk.has(b)){(R.rel=R.rel||new Set()).add(b);try{D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}}})}
+ if(SRV.ok){SRV.keyed.forEach((o,b)=>{if(!nk.has(b)){(R.rel=R.rel||new Set()).add(b);try{if(typeof mode!=='undefined'&&mode==='LOAD'&&typeof data!=='undefined'&&Array.isArray(data)&&data.some(x=>x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done))){const nd=data.filter(x=>!(x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done)));window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}else D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false;if(typeof mode!=='undefined'&&mode==='LOAD')d.on=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}}})}
  // ตู้ที่เราส่งสำเร็จแต่ถูกลบ/เปลี่ยนเบอร์ในชีต -> เอาออกจากคิวในเครื่อง
  for(let i=Q.length-1;i>=0;i--){const q=Q[i];if(q.sent&&(q.sentAt||0)&&q.sentAt<t0-3000&&!nk.has(q.box)&&q.tab===S.tab)Q.splice(i,1)}
  SRV.keyed=nk;SRV.ok=1;SRV.at=Date.now();
@@ -6527,7 +6527,7 @@ const nk=new Map();j.keyed.forEach(o=>nk.set(o.box,o));
  if(sig!==SRV.sig){SRV.sig=sig;applyKeyed();LSs('stow_keyq',Q);render();if(PKR)PKR.redraw();if(BDO)bigDash(1)}else if(takenNow())render()}
 function pollLoop(){clearTimeout(SRV.t);SRV.t=setTimeout(()=>{if(!document.hidden)poll();pollLoop()},S.eco?15000:5000)}
 // v154: รับตู้ที่เครื่องอื่นเพิ่งคีย์จาก Supabase ทันที (v150) → หายจากรายการของทุกคน ไม่ต้องรอชีต
-window.__kSbDel=function(b){try{b=String(b||'').toUpperCase();if(!b)return;SRV.keyed.delete(b);{let ch=0;for(let i=Q.length-1;i>=0;i--)if(String(Q[i].box||'').toUpperCase()===b&&Q[i].sent){Q.splice(i,1);ch=1}if(ch)LSs('stow_keyq',Q)}(R.rel=R.rel||new Set()).add(b);try{D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}SRV.sig='';applyKeyed();render();if(PKR)PKR.redraw();if(BDO)bigDash(1);try{window.__dashKick&&__dashKick()}catch(e){}try{typeof render2D==='function'&&render2D()}catch(e){}}catch(e){console.warn('kSbDel',e)}};
+window.__kSbDel=function(b){try{b=String(b||'').toUpperCase();if(!b)return;SRV.keyed.delete(b);{let ch=0;for(let i=Q.length-1;i>=0;i--)if(String(Q[i].box||'').toUpperCase()===b&&Q[i].sent){Q.splice(i,1);ch=1}if(ch)LSs('stow_keyq',Q)}(R.rel=R.rel||new Set()).add(b);try{if(typeof mode!=='undefined'&&mode==='LOAD'&&typeof data!=='undefined'&&Array.isArray(data)&&data.some(x=>x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done))){const nd=data.filter(x=>!(x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done)));window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}else D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false;if(typeof mode!=='undefined'&&mode==='LOAD')d.on=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}SRV.sig='';applyKeyed();render();if(PKR)PKR.redraw();if(BDO)bigDash(1);try{window.__dashKick&&__dashKick()}catch(e){}try{typeof render2D==='function'&&render2D()}catch(e){}}catch(e){console.warn('kSbDel',e)}};
 window.__kSb=function(ev){try{const b=String(ev&&ev.box||'').toUpperCase();if(!b||SRV.keyed.has(b))return;SRV.keyed.set(b,{box:b,item:+ev.item||0,truck:String(ev.truck||''),crane:String(ev.crane||''),sb:Date.now(),loc:String(ev.loc||''),tab:String(ev.tab||'')});applyKeyed();{const tk=!!takenNow();if(tk&&!SRV.tk)kbClose();SRV.tk=tk}render();if(PKR)PKR.redraw();if(BDO)bigDash(1)}catch(e){console.warn('kSb',e)}};
 
 // ---------- Bay plan pane (reuses the app's own 2D bay cards, cards-only, low fps) ----------
@@ -18116,7 +18116,8 @@ function onBoard(M){const out=[],seen=new Set();M.byBay.forEach(a=>a.forEach(s=>
  let S=null;try{S=window.__p3Src&&window.__p3Src()}catch(e){S=null}if(!S)return out;
  const by=new Map();out.forEach(s=>{const n=String(s.d&&s.d.no||'').trim().toUpperCase();if(n)by.set(n,s)});
  return S.cells.map(c=>{const s=c.no&&by.get(c.no);if(S.mode==='real'&&s)return s;return{d:s&&S.mode==='real'?s.d:{bay:c.bay,row:c.row,tier:c.tier,no:c.no,SZTY:c.big?'45G1':'22G1',OPR:''},hx:c.hx,big:c.big,isOn:true,flat:S.mode!=='real'}})}
-function contSync(M){const list=onBoard(M);let key='';list.forEach(s=>{key+=s.d.bay+'.'+s.d.row+'.'+s.d.tier+':'+s.hx+(s.dis?'d':'')+(s.flat?'f':'')+';'});if(key===contKey)return;contKey=key;
+let occBT=new Set(),occSig='';
+function contSync(M){const list=onBoard(M);let key='';list.forEach(s=>{key+=s.d.bay+'.'+s.d.row+'.'+s.d.tier+':'+s.hx+(s.dis?'d':'')+(s.flat?'f':'')+';'});if(key===contKey)return;contKey=key;/* v428: ช่อง Bay+ชั้น ที่มีตู้ (ใช้ซ่อนเหล็กตันที่บังตู้ในภาพด้านข้าง) */occBT=new Set();list.forEach(s=>{const d=s.d,t=+d.tier;(s.big?[+d.bay-1,+d.bay+1]:[+d.bay]).forEach(b=>occBT.add(b+'-'+t))});occSig=[...occBT].sort().join(',');
  for(const G of[holdC,deckC])clearG(G);const by=new Map();
  list.forEach(s=>{const d=s.d,big=!!s.big,hx=s.dis?0x8d979f:s.hx,mm=s.flat?cMat(hx,big?40:20,1):oldMat(hx,d),k=mm.map(x=>x.uuid).join(',')+(big?'L':'S')+(d.tier>=78?'D':'H');let a=by.get(k);if(!a)by.set(k,a={mm,big,deck:d.tier>=78,it:[]});
   a.it.push({x:xOf(d.row),y:yBot(d.tier),z:B.zBay(d.bay)})});
@@ -18125,11 +18126,12 @@ function glow(col,size){if(!glowTex){const c=document.createElement('canvas');c.
  const s=new T.Sprite(new T.SpriteMaterial({map:glowTex,color:col,transparent:true,opacity:.7,blending:T.AdditiveBlending,depthWrite:false}));s.scale.set(size,size,1);s.renderOrder=20;return s}
 /* solid steel blocks where the ship designer marks a cell as steel (same rule as the old 3D) */
 function steelSync(){let DS=window.__DS2,sol=DS&&DS.sol;let on=1;try{const v=localStorage.getItem('stow_steel');on=v==null?1:+v}catch(e){}
- const key=on&&sol?[...sol].join(','):'';if(key===steelKey)return;steelKey=key;clearG(steelG);if(!key)return;
+ const key=on&&sol?[...sol].join(',')+'|'+occSig:'';if(key===steelKey)return;steelKey=key;clearG(steelG);if(!key)return;
  const bl=new Set(bayList),full=DS.set||new Set(),out=new Map();
  sol.forEach(k=>{const p=String(k).split('-').map(Number),n=p[0],r=p[1],t=p[2];(n%2?[n]:[n-1,n+1].filter(b=>!full.has(b+'-'+r+'-'+t))).forEach(b=>{if(bl.has(b))out.set(b+'-'+r+'-'+t,[b,r,t])})});
  if(!out.size)return;const g=new T.BoxGeometry(SW-.02,SH-.02,SL-.04),im=new T.InstancedMesh(g,steelM,out.size),Mx=new T.Matrix4();let i=0;
- out.forEach(([b,r,t])=>{Mx.makeTranslation(xOf(r),yBot(t)+SH/2-.04,B.zBay(b));im.setMatrixAt(i++,Mx)});im.castShadow=im.receiveShadow=true;steelG.add(im)}
+ out.forEach(([b,r,t])=>{Mx.makeTranslation(xOf(r),yBot(t)+SH/2-.04,B.zBay(b));im.setMatrixAt(i++,Mx)});im.castShadow=im.receiveShadow=true;im.userData.plan=1;steelG.add(im);
+ /* v428: ภาพด้านข้าง = เหล็กตันเฉพาะ Bay+ชั้น ที่ไม่มีตู้เลย (ไม่บังตู้ในแปลน) */const so=[...out.values()].filter(([b,r,t])=>!occBT.has(b+'-'+t));if(so.length){const im2=new T.InstancedMesh(g,steelM,so.length);let j=0;so.forEach(([b,r,t])=>{Mx.makeTranslation(xOf(r),yBot(t)+SH/2-.04,B.zBay(b));im2.setMatrixAt(j++,Mx)});im2.castShadow=im2.receiveShadow=true;im2.userData.side=1;steelG.add(im2)}}
 function motion(){const t=performance.now()/1000,dt=Math.min(.2,t-(PROPt||t));PROPt=t;try{if(B.PROP)B.PROP.rotation.z+=dt*2.2}catch(e){}try{if(B.RUDDER)B.RUDDER.rotation.y=.55*Math.sin(t*.35)}catch(e){}try{(B.RADARS||[]).forEach((r,i)=>{if(r)r.rotation.y+=dt*(i?2.6:2.1)})}catch(e){}}
 /* the ship's light follows the page theme: bright background = bright ship, dark = night lights on */
 function lightFrom(g,x,y,w){const t=performance.now();if(t-lightT<900&&!PR3.dirtyCfg)return;PR3.dirtyCfg=0;lightT=t;let r=0,gg=0,b=0,n=0;R.shadowMap.enabled=!!CFG.shadow;try{const W=Math.max(4,Math.round(w)),p=g.getImageData(Math.round(x),Math.round(y+3),W,1).data;for(const fx of[.05,.35,.65,.95]){const i=Math.min(W-1,Math.round(W*fx))*4;r+=p[i];gg+=p[i+1];b+=p[i+2];n++}}catch(e){return}
@@ -18163,7 +18165,7 @@ function toCache(k,w,h,flip){let c=cache[k];if(!c){c=cache[k]=document.createEle
  if(flip){x.save();x.translate(0,h);x.scale(1,-1);x.drawImage(R.domElement,0,0,w,h);x.restore()}else x.drawImage(R.domElement,0,0,w,h);return c}
 function size(w,h,ss){const dpr=Math.min(devicePixelRatio||1,2)*CFG.res*(ss||1),W=Math.max(16,Math.min(3200,Math.round(w*dpr))),H=Math.max(16,Math.min(2000,Math.round(h*dpr)));
  const c=R.domElement;if(c.width!==W||c.height!==H)R.setSize(W,H,false);return[W,H]}
-function vis(side){sideG.visible=side;topDG.visible=!side&&PR3.view==='deck';topHG.visible=!side&&PR3.view==='hold';
+function vis(side){sideG.visible=side;try{steelG.children.forEach(m=>{m.visible=side?!!m.userData.side:!!m.userData.plan})}catch(e){}topDG.visible=!side&&PR3.view==='deck';topHG.visible=!side&&PR3.view==='hold';
  B.HOLDS.forEach(h=>{if(h.cover)h.cover.visible=!(PR3.view==='hold'&&!side&&!h.deckOnly)})}
 
 // o: {g,px0,py0,Sk,rx,ry,rw,rh,M,cranes:[{zl,lat,ys,box,tag}],now}
@@ -19711,11 +19713,11 @@ window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg
   var wt=function(){try{if(speechSynthesis.speaking||speechSynthesis.pending){tm=setTimeout(wt,1500);return}}catch(x){}nx()};var tm=setTimeout(wt,Math.max(5000,it.ch[i].length*300));
   window.__asSpk=1;try{if(speechSynthesis.paused)speechSynthesis.resume()}catch(e){}try{speechSynthesis.speak(u)}catch(e){nx()}};
  /* กันเสียงค้าง (Chrome หยุดพักเสียงเอง) */setInterval(function(){try{if(SC&&speechSynthesis.paused)speechSynthesis.resume()}catch(e){}},3000);
- var say=function(t,force,done){var fin=function(){if(done){var d=done;done=null;try{d()}catch(e){}}};try{if(!asstOn())return fin();var n=Date.now();if(!force&&n-sayT<2500)return fin();sayT=n;t=String(t||'').trim();if(!t)return fin();
+ var say=function(t,force,done){var fin=function(){if(done){var d=done;done=null;try{d()}catch(e){}}};try{if(!asstOn())return fin();if(window.KEYMODE||window!==window.top)return fin();var n=Date.now();if(!force&&n-sayT<2500)return fin();sayT=n;t=String(t||'').trim();if(!t)return fin();
   if(SC&&SC.t===t||SQ.some(function(x){return x.t===t})){return fin()}
   if(!window.speechSynthesis){beep();noThai();return setTimeout(fin,400)}var r=thVoice();var add=function(){SQ.push({t:t,ch:chunks(t),done:fin});sqNext()};if(r.v||r.n)add();else setTimeout(function(){thVoice();add()},700)}catch(e){fin()}};
  /* v426: พูดเตือนเฉพาะตอนหน้านั้นเปิดอยู่จริงบนจอ (เห็นแปลนแล้วอย่างน้อย 2.5 วิ) · ยังไม่เปิดหน้านั้น = เก็บไว้ก่อน เปิดหน้าแล้วค่อยพูด */
- var pgSeen={m:'',t:0};var pgTop=function(){try{var B=document.body;if(!B.classList.contains('atl-on')||B.classList.contains('ath-on')||B.classList.contains('prfm')||B.classList.contains('kon'))return false;var d=$('p2d');if(!d||d.hidden)return false;if(document.querySelector('#lsW.on,#bpW,#fnDlg,#lpQ,#ediX.on,#lpLock,#tlW'))return false;var ce=document.elementFromPoint(innerWidth/2,innerHeight/2);return!!(ce&&ce.closest('#p2d,#p2w,#p2in,#lpPane'))}catch(e){return false}};
+ var pgSeen={m:'',t:0};var pgTop=function(){try{/* v428: โหมดคีย์ตู้ (หน้าคีย์ / กรอบคีย์ด้านขวา) ไม่เตือนเรื่องแปลน */if(window.KEYMODE||window!==window.top)return false;var B=document.body;if(!B.classList.contains('atl-on')||B.classList.contains('ath-on')||B.classList.contains('prfm')||B.classList.contains('kon'))return false;var d=$('p2d');if(!d||d.hidden)return false;if(document.querySelector('#lsW.on,#bpW,#fnDlg,#lpQ,#ediX.on,#lpLock,#tlW'))return false;var ce=document.elementFromPoint(innerWidth/2,innerHeight/2);return!!(ce&&ce.closest('#p2d,#p2w,#p2in,#lpPane'))}catch(e){return false}};
  var pgVis=function(m){return pgSeen.m===m&&pgSeen.t&&Date.now()-pgSeen.t>=2500&&pgTop()};
  var PEND='',dnPend=0,PTW=[];var tw=function(m,b){if(pgTop())toast(m,b);else{PTW.push(m);if(PTW.length>4)PTW.shift()}};
  setInterval(function(){var m=pgTop()?MD():'';if(m!==pgSeen.m){pgSeen.m=m;pgSeen.t=m?Date.now():0}if(PEND&&pgVis('LOAD')){var t=PEND;PEND='';if(PTW.length){toast(PTW.join(' · '),1);PTW=[]}say(t,1)}if(dnPend&&pgVis('LOAD')){dnPend=0;try{doneCheck()}catch(e){}}},700);
@@ -20865,11 +20867,11 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  var tiersOf=function(b,deck){try{return deck?TDK.concat(window.__DS2&&__DS2.xt?__DS2.xt(b):[]):THK}catch(e){return deck?[90,88,86,84,82]:[10,8,6,4,2]}};
  var C=null;
  window.__p3Src=function(){var t=performance.now(),md=window.__p3Mode;if(C&&C.md===md&&t-C.t<700)return C.v;var v=null;
-  try{var root=document.getElementById('p2in'),K=root&&root.querySelectorAll('.blk[data-b]');if(K&&K.length){var O=(typeof ORD!=='undefined'&&ORD.length)?ORD:null,NR=O?O.length:11,B={},cells=[];
+  try{var root=document.getElementById('p2in'),K=root&&root.querySelectorAll('.blk[data-b]');if(K&&K.length){var O=(typeof ORD!=='undefined'&&ORD.length)?ORD:null,NR=O?O.length:11,B={},cells=[];var SEEN={};
    [].forEach.call(K,function(k){B[+k.dataset.b]=k});
    Object.keys(B).forEach(function(bs){var b=+bs,G=B[b].querySelectorAll('.g'),P=B[b-2]&&B[b-2].querySelectorAll('.g');
     for(var gi=0;gi<2;gi++){var g=G[gi];if(!g)continue;var T=tiersOf(b,gi===0),ch=g.children,pc=P&&P[gi]&&P[gi].children;
-     for(var i=0;i<ch.length;i++){var c=ch[i],cl=c.classList;if(!cl.contains('f')||cl.contains('e'))continue;var tier=T[Math.floor(i/NR)],row=O?O[i%NR]:i%NR;if(tier==null)continue;
+     for(var i=0;i<ch.length;i++){var c=ch[i],cl=c.classList;if(!cl.contains('f')||cl.contains('e'))continue;/* v428: ตำแหน่งจริงจากป้ายข้อมูลตู้ในแปลน 2D (Bay/Row/Tier) → ชั้นในระวาง/บนฝาตรงกับแปลนของลำนี้ทุกชั้น */var tp=c.getAttribute('data-tip')||'',mm=/Bay\s*(\d+)\s*Row\s*(\d+)\s*Tier\s*(\d+)/i.exec(tp);if(mm){var bb=+mm[1],kk=bb+'-'+(+mm[2])+'-'+(+mm[3]);if(SEEN[kk])continue;SEEN[kk]=1;cells.push({bay:bb,row:+mm[2],tier:+mm[3],big:bb%2===0,hx:hexOf(c),no:keyOf(c)});continue}var tier=T[Math.floor(i/NR)],row=O?O[i%NR]:i%NR;if(tier==null)continue;
       var big=!!(pc&&pc[i]&&pc[i].classList.contains('x'));cells.push({bay:big?b-1:b,row:+row,tier:+tier,big:big,hx:hexOf(c),no:keyOf(c)})}}});
    v={mode:md,cells:cells}}}catch(e){v=null}
   C={t:t,md:md,v:v};return v};
@@ -21596,14 +21598,18 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
   'body.prfm #p2d{visibility:hidden!important;pointer-events:none!important}',
   'body.prfm #p2d *{visibility:hidden!important}',
   'body.prfm #ntLkB,body.prfm #ntPrB,body.prfm .lpLk,body.prfm .lpChip,body.prfm #lpTray,body.prfm #lpPane,body.prfm #lpSplit,body.prfm #lpBar{display:none!important}',
-  '#prf_dl{display:inline-flex;gap:2px;margin-right:4px}#prf_dl button.on{background:#1d7a62!important;border-color:#7ff0c8!important;color:#fff!important}'
+  '#p3DL{position:fixed;z-index:100004;display:none;gap:4px}#p3DL button{height:30px;padding:0 10px;border-radius:8px;border:1px solid #6f8fc8;background:rgba(14,26,48,.85);color:#e8f0ff;font:700 12.5px system-ui,"Noto Sans Thai",sans-serif;cursor:pointer;white-space:nowrap}#p3DL button.on{background:#1d7a62;border-color:#7ff0c8;color:#fff}'
  ].join('\n');document.head.appendChild(css);
- var addSel=function(){var bar=$('prfb');if(!bar||$('prf_dl'))return;var w=document.createElement('span');w.id='prf_dl';w.innerHTML='<button type="button" data-p3m="DISCH" title="ดูตู้ขาเข้า DISCH ตามแปลน 2D">⬇ DISCH</button><button type="button" data-p3m="LOAD" title="ดูตู้ขาออก LOAD ตามแปลน 2D">⬆ LOAD</button>';bar.insertBefore(w,bar.firstChild);
-  w.addEventListener('click',function(e){var b=e.target.closest('button[data-p3m]');if(!b)return;e.stopPropagation();var m=b.dataset.p3m;if(MD()!==m){var mb=document.querySelector('#mode button[data-m="'+m+'"]');if(mb)mb.click();else{try{setMode(m)}catch(x){}}}DIRTY=1;LAST=0;sync()})};
- var sync=function(){var w=$('prf_dl');if(!w)return;[].forEach.call(w.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.p3m===MD())})};
- setInterval(function(){var o=on3();
+ /* v428: ปุ่มเลือก DISCH / LOAD ลอยอยู่มุมขวาบน (ข้างปุ่ม "ตู้สีตามแปลน 2D") */
+ var addSel=function(){if($('p3DL'))return;var w=document.createElement('div');w.id='p3DL';w.innerHTML='<button type="button" data-p3m="DISCH" title="ดูตู้ขาเข้า DISCH ตามแปลน 2D">⬇ DISCH</button><button type="button" data-p3m="LOAD" title="ดูตู้ขาออก LOAD ตามแปลน 2D">⬆ LOAD</button>';document.body.appendChild(w);
+  w.addEventListener('pointerdown',function(e){e.stopPropagation()});
+  w.addEventListener('click',function(e){var b=e.target.closest('button[data-p3m]');if(!b)return;e.stopPropagation();e.preventDefault();var m=b.dataset.p3m;if(MD()!==m){var mb=document.querySelector('#mode button[data-m="'+m+'"]');if(mb)mb.click();else{try{setMode(m)}catch(x){}}}DIRTY=1;LAST=0;sync()})};
+ var sync=function(){var w=$('p3DL');if(!w)return;[].forEach.call(w.querySelectorAll('button'),function(b){b.classList.toggle('on',b.dataset.p3m===MD())});
+  if(!on3()){w.style.display='none';return}w.style.display='flex';var sb=$('p3Sb');if(sb&&sb.style.display!=='none'&&sb.offsetWidth){var r=sb.getBoundingClientRect();w.style.top=r.top+'px';w.style.left=Math.max(4,r.left-w.offsetWidth-8)+'px'}else{var cv=$('prfc'),q=cv?cv.getBoundingClientRect():{right:innerWidth,top:0};w.style.top=(q.top+8)+'px';w.style.left=Math.max(4,q.right-w.offsetWidth-110)+'px'}};
+ setInterval(function(){var o=on3();if(o)addSel();
   if(o&&!WAS){WAS=1;addSel();/* เข้าหน้า 3D: ใช้แปลน 2D ที่เพิ่งวาดอยู่แล้ว ไม่ต้องวาดใหม่ */snap(!document.querySelector('#p2d .cl[data-tip]'))}
   else if(!o&&WAS){WAS=0;CACHE=null;/* ปิด 3D: วาดแปลน 2D ใหม่ครั้งเดียว ถ้ามีอะไรเปลี่ยนระหว่างอยู่ใน 3D */if(DIRTY){DIRTY=0;try{render2D()}catch(e){}}}
-  if(o){sync();if(CM!==MD()||(DIRTY&&Date.now()-LAST>2500))snap(true)}},700);
+  if(o||$('p3DL'))sync();
+  if(o){if(CM!==MD()||(DIRTY&&Date.now()-LAST>2500))snap(true)}},700);
 }catch(e){console.warn('p3d',e)}})();
 </script></body></html>
