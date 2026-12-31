@@ -547,7 +547,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v430</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v431</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -1934,7 +1934,7 @@ setInterval(()=>pollPlan(false),5000);setTimeout(()=>pollPlan(true),1500);planSt
 
 // ---------- custom tooltips (always inside the frame) ----------
 (function(){const tp=document.getElementById('tipx');let cur=null;
- const show=(el,x,y)=>{tp.textContent=window.__tipTx?__tipTx(el):el.dataset.tip;tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight,m=8;let L=x+14,T=y+16;if(L+w+m>innerWidth)L=x-w-14;if(L<m)L=m;if(T+h+m>innerHeight)T=y-h-14;if(T<m)T=m;tp.style.left=L+'px';tp.style.top=T+'px'};
+ const show=(el,x,y)=>{const _tt=window.__tipTx?__tipTx(el):el.dataset.tip;if(!_tt){tp.style.display='none';return}tp.textContent=_tt;tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight,m=8;let L=x+14,T=y+16;if(L+w+m>innerWidth)L=x-w-14;if(L<m)L=m;if(T+h+m>innerHeight)T=y-h-14;if(T<m)T=m;tp.style.left=L+'px';tp.style.top=T+'px'};
  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el)return;if(el.hasAttribute('title')){el.dataset.tip=el.getAttribute('title');el.removeAttribute('title')}if(!el.dataset.tip)return;cur=el;show(el,e.clientX,e.clientY)});
  document.addEventListener('mousemove',e=>{if(cur&&tp.style.display=='block'){if(!document.contains(cur)){tp.style.display='none';cur=null;return}show(cur,e.clientX,e.clientY)}});
  document.addEventListener('mouseout',e=>{if(cur&&!(e.relatedTarget&&cur.contains&&cur.contains(e.relatedTarget))){tp.style.display='none';cur=null}});
@@ -6695,7 +6695,7 @@ function render(){
  on('kbox',async()=>{kbClose();const v=await pick({title:'เบอร์ตู้',items:()=>cand().map(x=>({t:x.no,v:x.no,c:dchips(S.dp,x.no)})),sel:F.box,search:1,meta:cand().length+' ตู้'});if(v===undefined)return;
   F.box=v;F.pos=(v&&!isLoadTab())?posDefault(v):'';render();try{v&&window.__asst&&__asst.picked(v,{load:isLoadTab(),tab:S.tab,crane:S.crane,info:info(v)})}catch(e){}
   if(v){if(isLoadTab()){setTimeout(()=>{const e=$('#kpos');e&&e.click()},120)}else{kAuto20();kNext()}}});
- on('kpos',async()=>{if(!F.box){toast('เลือกเบอร์ตู้ก่อน');return}kbClose();const o=posOpts();const v=await pick({title:'ตำแหน่งโหลด',items:()=>posOpts().map(x=>({t:x.l,v:x.l,c:['BAY '+x.l.slice(0,2)+' · ROW '+x.l.slice(2,4)+' · TIER '+x.l.slice(4,6)].concat(x.no&&!/^CELL/i.test(x.no)?[x.no]:[])})),sel:F.pos,search:1,meta:o.length+' ตำแหน่งที่ใส่ได้'});if(v===undefined)return;F.pos=v||'';render();if(v){kAuto20();kNext()}});
+ on('kpos',async()=>{if(!F.box){toast('เลือกเบอร์ตู้ก่อน');return}kbClose();const o=posOpts();const v=await pick({title:'ตำแหน่งโหลด',items:()=>posOpts().map(x=>({t:x.l,v:x.l,c:['BAY '+x.l.slice(0,2)+' · ROW '+x.l.slice(2,4)+' · TIER '+x.l.slice(4,6)].concat(x.no&&!/^CELL/i.test(x.no)?[x.no]:[])})),sel:F.pos,search:1,meta:o.length+' ตำแหน่งที่ใส่ได้'});if(v===undefined)return;F.pos=v||'';try{window.__kPosNow&&__kPosNow()}catch(e){}render();try{window.__kPosNow&&__kPosNow()}catch(e){}if(v){kAuto20();kNext()}});
  on('ktkn',()=>{F.box=null;F.pos='';render();const e=$('#kbox');if(e)e.click()});
  $$('#kmode .fld').forEach(b=>b.onclick=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('.ktdd')){trkPick();return}kbOpen(b.dataset.f)});dashBind();
  // pickers; selecting the main remark immediately opens its first sub-item, and each sub-item flows to the next one (only inside that remark)
@@ -7721,7 +7721,7 @@ if(!window.KEYMODE){(function(){
   function hl(d,pin){document.querySelectorAll('#p2in .cl.tchl').forEach(c=>{c.classList.remove('tchl');c.style.removeProperty('--tcc')});if(!d||P.tcHl===0)return;const t=String(d.no).replace(/[&<>"]/g,'');const c=[...document.querySelectorAll('#p2in .cl.f')].find(x=>(x.dataset.no||(x.dataset.tip||'').split('\n')[0]).trim()===t);if(c){c.classList.add('tchl');c.style.setProperty('--tcc',pin?(P.tcC2||'#ffd24a'):(P.tcC1||'#38d6ff'))}}
   function place(x,y){const S=TS(),w=el.offsetWidth*S,h=el.offsetHeight*S,m=8;el.style.transformOrigin='0 0';el.style.transform='scale('+S+')';let L=x+18,T=y+18;if(L+w+m>innerWidth)L=x-w-18;if(L<m)L=m;if(T+h+m>innerHeight)T=y-h-18;if(T<m)T=m;el.style.left=L+'px';el.style.top=T+'px'}
   const rq=f=>window.KEYMODE?setTimeout(()=>f(performance.now()),40):requestAnimationFrame(f);let drawnFor=null;
-  function frame(t){raf=0;if(!el||el.style.display==='none'||!dd)return;const ns=window.__p2noSpin&&document.body.classList.contains('kb2on');if(ns){if(drawnFor!==dd){drawnFor=dd;const cv=el.querySelector('canvas');if(cv)try{__tipX.spin(cv,dd,hx0,1200)}catch(e){}}return}drawnFor=null;if(t-lastF>38){lastF=t;const cv=el.querySelector('canvas');if(cv)try{__tipX.spin(cv,dd,hx0,t)}catch(e){}}raf=rq(frame)}
+  function frame(t){raf=0;if(!el||el.style.display==='none'||!dd)return;const ns=(window.__p2noSpin&&document.body.classList.contains('kb2on'))||window.__p2noSpinAll;if(ns){if(drawnFor!==dd){drawnFor=dd;const cv=el.querySelector('canvas');if(cv)try{__tipX.spin(cv,dd,hx0,1200)}catch(e){}}return}drawnFor=null;if(t-lastF>38){lastF=t;const cv=el.querySelector('canvas');if(cv)try{__tipX.spin(cv,dd,hx0,t)}catch(e){}}raf=rq(frame)}
   function mk(){if(!el){el=document.createElement('div');el.id='p2tc';document.body.appendChild(el);el.addEventListener('click',e=>{if(e.target.classList.contains('tcx')){e.stopPropagation();unpin();return}const z=e.target.dataset&&e.target.dataset.z;if(z){e.stopPropagation();P.tcS=Math.max(.5,Math.min(2.5,Math.round(((+P.tcS||1)+(z==='+'?.1:-.1))*10)/10));save();el.style.transformOrigin='0 0';el.style.transform='scale('+TS()+')'}})}return el}
   function show(d,x,y,pin){mk();dd=d;hx0=(window.__tcGrey&&window.__tcGrey(d))||hexOf(d);el.classList.toggle('pin',!!pin);el.innerHTML=html(d);el.style.display='block';if(x!=null)place(x,y);else{el.style.transformOrigin='0 0';el.style.transform='scale('+TS()+')'}hl(d,!!pin);drawnFor=null;if(!raf)raf=rq(frame)}
   const hide=()=>{if(el)el.style.display='none';cur=null;dd=null;hl(null)};
@@ -7732,7 +7732,7 @@ if(!window.KEYMODE){(function(){
   window.__p2show=function(d,x,y){if(P.ecoTip||!P.tipC||pinD)return;show(d,x,y,false)};window.__p2hide=function(){if(!pinD)hide()};window.__p2place=function(x,y){if(!pinD&&el&&el.style.display!=='none')place(x,y)};window.__p2pinned=function(){return pinD?pinD.no:''};
   window.__p2pinRefresh=function(){if(pinD&&el&&el.style.display!=='none'){const nd=data.find(q=>q.no===pinD.no);if(nd){pinD=nd;dd=nd;const x=el.style.left,y=el.style.top;el.innerHTML=html(nd);el.style.left=x;el.style.top=y;hl(nd,true)}}};
   document.addEventListener('mouseover',e=>{if(viewMode!=='2d')return;const c=e.target.closest&&e.target.closest('#p2in .cl.f');if(!c)return;
-   if(P.ecoTip){e.stopPropagation();return}if(!P.tipC)return;e.stopPropagation();if(pinD)return;const d=find(c);if(!d)return;
+   if(P.ecoTip){e.stopPropagation();return}if(!P.tipC)return;e.stopPropagation();if(pinD)return;const d=window.__cardD?__cardD(c,find(c)):find(c);if(!d){if(cur)hide();return}
    if(cur!==c){cur=c;show(d,e.clientX,e.clientY,false)}else place(e.clientX,e.clientY)},true);
   document.addEventListener('mousemove',e=>{if(pinD||!cur||!el||el.style.display==='none')return;if(!document.body.contains(cur)||!(e.target.closest&&e.target.closest('#p2in .cl.f'))){hide();return}place(e.clientX,e.clientY)},true);
   document.addEventListener('mouseout',e=>{if(!pinD&&cur&&e.target===cur)hide()},true);
@@ -12348,7 +12348,7 @@ window.ORBI=S;
   if(e.type==='click'){const c=t.closest&&t.closest('.cl[data-no]');if(c){const was=!!(C.card&&window.__p2pinned&&__p2pinned()===c.dataset.no);selNo=c.dataset.no;const d=data.find(x=>x.no===selNo);info=d?(d.no+' · '+(d.SZTY||'')+' · POD '+(d.POD||'-')+' · '+(d.OPR||'-')+(d.WG?' · '+d.WG+' T':'')+' · Bay '+pad2(d.bay)+' Row '+pad2(d.row)+' Tier '+pad2(d.tier)):'';buildBar();post();try{if(C.card&&d&&window.__p2pin){if(window.__p2pinned&&__p2pinned()===d.no)__p2unpin();else __p2pin(d,e.clientX,e.clientY)}}catch(x){}if(was){selNo='';info='';buildBar();post()}}else{try{window.__p2unpin&&__p2unpin()}catch(x){}if(selNo){selNo='';info='';buildBar();post()}}e.stopPropagation();return}
   if(C.lock&&!(t.closest&&t.closest('#p2nt')===null?false:false)){if(e.type==='dblclick'||true)e.stopPropagation()}};
  {const pd0=$('p2d');if(pd0){let hc=null;
-  pd0.addEventListener('mouseover',e=>{if(!document.body.classList.contains('kb2on')||!C.card||!window.__p2show)return;if(window.__p2pinned&&__p2pinned())return;const c=e.target.closest&&e.target.closest('.cl[data-no]');if(!c||c===hc)return;const d=data.find(x=>x.no===c.dataset.no);if(!d)return;hc=c;try{__p2show(d,e.clientX,e.clientY)}catch(x){}});
+  pd0.addEventListener('mouseover',e=>{if(!document.body.classList.contains('kb2on')||!C.card||!window.__p2show)return;if(window.__p2pinned&&__p2pinned())return;const c=e.target.closest&&e.target.closest('.cl[data-no]');if(!c||c===hc)return;const d=window.__cardD?__cardD(c,data.find(x=>x.no===c.dataset.no)):data.find(x=>x.no===c.dataset.no);if(!d)return;hc=c;try{__p2show(d,e.clientX,e.clientY)}catch(x){}});
   pd0.addEventListener('mousemove',e=>{if(hc&&window.__p2place)try{__p2place(e.clientX,e.clientY)}catch(x){}});
   pd0.addEventListener('mouseout',e=>{if(hc&&(!document.body.contains(hc)||(hc.contains(e.target)&&!hc.contains(e.relatedTarget)))){hc=null;try{window.__p2hide&&__p2hide()}catch(x){}}})}}
  const pd=$('p2d');if(pd)['click','dblclick'].forEach(t=>pd.addEventListener(t,stop,{capture:true}));
@@ -14414,7 +14414,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
  function rowOf(q){const tab=String(q.tab||'');let m='DISCH';if(LK.test(tab))m='LOAD';else if(!KEYS.has(tab))return null;
   const cols=q.cols||[],g=c=>{const x=cols.find(y=>y.col===c);return x?String(x.val==null?'':x.val):''};
   const p={truck:g('E'),qid:q.id,cols:cols,who:whoNow()};let loc=null;
-  if(m==='LOAD'){loc=g('POS').replace(/\D/g,'').padStart(6,'0');p.SZTY=g('SZTY');p.POD=g('POD');p.WG=g('WG')}
+  if(m==='LOAD'){loc=g('POS').replace(/\D/g,'').padStart(6,'0');p.SZTY=g('SZTY');p.POD=g('POD');p.WG=g('WG');try{const bg=typeof SZL==='function'?SZL(p.SZTY):/^(4|L|M)|HC|45/i.test(String(p.SZTY||''));if(/^\d{6}$/.test(loc)&&(+loc.slice(0,2))%2===1&&bg)loc=String(+loc.slice(0,2)-1).padStart(2,'0')+loc.slice(2)}catch(e){}}
   return{client_id:cvId(String(q.id)),mode:m,tab:tab,container_no:String(q.box||'').toUpperCase(),new_location:loc,device:DEV,item:+q.item||null,payload:p,created_at:new Date(+q.at||Date.now()).toISOString()}}
  function scanQ(arr){let add=0;(arr||[]).forEach(q=>{if(!q||!q.id||seenQ.has(q.id))return;seenQ.add(q.id);if(q.sent||OKS.has(q.id))return;
    const r=rowOf(q);if(!r)return;try{const ac=JSON.parse(LSx('atl_call')||'null');if(!r.call_id&&ac&&ac.on&&ac.id)r.call_id=ac.id}catch(e){}const a=SQ();a.push(r);setSQ(a);add++});
@@ -15727,7 +15727,7 @@ window.__BP={"s":2.6569,"berths":[{"n":"20A","x":-0.0,"z":-382.0,"ph":0.0},{"n":
  sweep();setInterval3(sweep,1200);
 })();
 
-try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))(()=>{const g=()=>navigator.serviceWorker.register('sw.js').catch(()=>{});document.readyState==='complete'?g():addEventListener('load',g)})()}catch(e){}
+try{if('serviceWorker' in navigator&&location.protocol.startsWith('http'))(()=>{const g=()=>navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>{try{r.update()}catch(e){}}).catch(()=>{});document.readyState==='complete'?g():addEventListener('load',g)})()}catch(e){}
 
 /* v234: side-crane lights follow ship phase; device-graphics buttons moved into toolbar / left panel */
 try{
@@ -20508,10 +20508,10 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
      var KC=window.__KTABCR||{},last={};(st.rows||[]).forEach(function(r){var b=String(r.container_no||'').toUpperCase();if(!b||b==='__DEL__'||b==='__CLEAR__')return;last[b]=r});
      var G={};(st.keyed||[]).forEach(function(k){var r=last[k.box];if(!r)return;var p=r.payload||{},cl=p.cols||[],n=k.box.replace(/[^A-Z0-9]/g,''),d=PM[n]||{},lb=LB[n]||{},S;
        if(mode==='LOAD'){S=szty(p.SZTY||colv(cl,'SZTY')||lb.SZTY||d.SzTp||d.SZTY)}else S=szty(d.SzTp||d.SZTY||colv(cl,'BT'));
-       var bay=mode==='LOAD'?String(r.new_location||colv(cl,'POS')||lb.loc||'').replace(/\D/g,''):String(d.Cell||colv(cl,'BZ')||'').replace(/\D/g,'');if(bay)bay=bay.padStart(6,'0');
+       var bay=mode==='LOAD'?String(r.new_location||colv(cl,'POS')||lb.loc||'').replace(/\D/g,''):String(d.Cell||colv(cl,'BZ')||'').replace(/\D/g,'');if(bay)bay=bay.padStart(6,'0');/* v431: LOAD ตู้ยาวคีย์ Bay คี่ → Bay คู่ของมัน (030182 → 020182) */if(mode==='LOAD'&&bay&&/^4/.test(String(S[0]||''))&&(+bay.slice(0,2))%2===1)bay=String(+bay.slice(0,2)-1).padStart(2,'0')+bay.slice(2);
        var dg='';if(mode==='LOAD')dg=String(p.POD||colv(cl,'POD')||lb.POD||d.POD||'').toUpperCase();else{var im=String(d.IMDG||d.IMO||'').trim();dg=im?im:((+d.OvDH||+d.OvDP||+d.OvDS||+d.OvDF||+d.OvDA||+d.OvLF||+d.OvLA)?'OOG':'')}
-       var row={no:k.box,bay:bay,sz:S[0],ty:S[1],code:String(d.OPR||lb.OPR||colv(cl,'BW')||'').toUpperCase(),time:hm(r.created_at),t:new Date(r.created_at).getTime()||0,
-         wg:wt(mode==='LOAD'?(p.WG||colv(cl,'WG')||lb.WG||d.Wgt||d.WG):(d.Wgt||d.WG||colv(cl,'BV'))),st:String(d['F/E']||d.FE||lb.FE||colv(cl,'BX')||'').toUpperCase().slice(0,1),dg:dg,truck:String(p.truck||colv(cl,'E')||''),dmg:colv(cl,'AR'),rm:rmk(r),item:+k.item||0,date:dmy(r.created_at)};
+       var row={no:k.box,bay:bay,sz:S[0],ty:S[1],code:String(d.OPR||lb.OPR||colv(cl,'BW')||'').toUpperCase(),time:(c5(r.created_at)?hm(c5(r.created_at)):hm(r.created_at)),t:new Date(r.created_at).getTime()||0,
+         wg:wt(mode==='LOAD'?(p.WG||colv(cl,'WG')||lb.WG||d.Wgt||d.WG):(d.Wgt||d.WG||colv(cl,'BV'))),st:String(d['F/E']||d.FE||lb.FE||colv(cl,'BX')||'').toUpperCase().slice(0,1),dg:dg,truck:String(p.truck||colv(cl,'E')||''),dmg:colv(cl,'AR'),rm:rmk(r),item:+k.item||0,date:(c5(r.created_at)?dmy(c5(r.created_at)):dmy(r.created_at))};
        var tab=String(k.tab||''),crn=String(KC[tab]||k.crane||''),gk=crn?'C'+crn:'T'+tab;(G[gk]=G[gk]||{tab:tab,crane:crn,rows:[]}).rows.push(row)});
      var pages=[];Object.keys(G).sort(function(a,b){return(+G[a].crane||0)-(+G[b].crane||0)||(a<b?-1:1)}).forEach(function(k){var g=G[k];g.rows.sort(function(a,b){return a.t-b.t||a.item-b.item});
        for(var i=0,pi=1;i<g.rows.length;i+=NR,pi++){var R=g.rows.slice(i,i+NR);R.forEach(function(x,j){x.n=i+j+1});var tt=R.filter(function(x){return x.time}),RM=[];R.forEach(function(x){RM=RM.concat(x.rm)});
@@ -21660,19 +21660,33 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  /* ---------- (2) LOAD ตำแหน่งโหลด → Bay + กรอบกระพริบ ---------- */
  var st=document.createElement('style');st.textContent='@keyframes kbTg{0%,100%{box-shadow:inset 0 0 0 3px #ffe14a,0 0 10px #ffe14a}50%{box-shadow:inset 0 0 0 3px #00e5ff,0 0 14px #00e5ff}}#p2d .cl.kbtgt{animation:kbTg .8s ease-in-out infinite!important;position:relative;z-index:3}';document.head.appendChild(st);
  var lastP='';
- var cellOf=function(p){var bay=+p.slice(0,2),row=+p.slice(2,4),tier=+p.slice(4,6),O=(typeof ORD!=='undefined'&&ORD.length)?ORD:null;if(!O)return null;var cand=[bay%2?bay:bay+1,bay%2?bay:bay-1,bay];var bk=null;for(var i=0;i<cand.length&&!bk;i++)bk=document.querySelector('#p2d .blk[data-b="'+cand[i]+'"]');if(!bk)return null;var ri=O.indexOf(row);if(ri<0)return null;var gs=bk.querySelectorAll('.g');for(var j=0;j<gs.length;j++){var g=gs[j],tl=g.parentNode.querySelector('.tl');if(!tl)continue;var ts=[].map.call(tl.children,function(x){return +x.textContent.trim()}),ti=ts.indexOf(tier);if(ti<0)continue;return g.children[ti*O.length+ri]||null}return null};
- /* v430: ตัวคีย์ปิด setInterval ไว้ (KEYMODE) → ใช้ setTimeout วนเอง */ (function tick(){setTimeout(tick,300);try{var on=B.classList.contains('kon')&&typeof mode!=='undefined'&&mode==='LOAD'&&window.__kPos;var p=on?__kPos():'';
-  if(p!==lastP){lastP=p;if(p&&window.__autoBay)__autoBay(+p.slice(0,2))}
-  var cur=document.querySelectorAll('#p2d .cl.kbtgt'),c=p?cellOf(p):null;[].forEach.call(cur,function(x){if(x!==c)x.classList.remove('kbtgt')});if(c&&!c.classList.contains('kbtgt'))c.classList.add('kbtgt')}catch(e){}})();
+ /* v431: หาช่องเป้าหมาย — อิงจาก Bay/Row/Tier ในช่องจริงก่อน (แม่นทุกแบบเรือ) แล้วค่อยใช้ตาราง ROW/TIER */
+ var tipCell=function(p){var bay=+p.slice(0,2),row=p.slice(2,4),tier=p.slice(4,6),bb=String(bay).padStart(2,'0');var L=document.querySelectorAll('#p2d .cl[data-tip*="Bay '+bb+' Row '+row+' Tier '+tier+'"]');for(var i=0;i<L.length;i++){if(L[i].offsetParent)return L[i]}return null};
+ var gridCell=function(p){var bay=+p.slice(0,2),row=+p.slice(2,4),tier=+p.slice(4,6),O=(typeof ORD!=='undefined'&&ORD.length)?ORD:null;if(!O)return null;var cand=[bay%2?bay:bay+1,bay%2?bay:bay-1,bay];var bk=null;for(var i=0;i<cand.length&&!bk;i++)bk=document.querySelector('#p2d .blk[data-b="'+cand[i]+'"]');if(!bk)return null;var ri=O.indexOf(row);if(ri<0)return null;var gs=bk.querySelectorAll('.g');for(var j=0;j<gs.length;j++){var g=gs[j],tl=g.parentNode.querySelector('.tl');if(!tl)continue;var ts=[].map.call(tl.children,function(x){return +x.textContent.trim()}),ti=ts.indexOf(tier);if(ti<0)continue;var n=g.children.length,cols=Math.round(n/Math.max(1,ts.length))||O.length;var c=g.children[ti*cols+(cols===O.length?ri:-1)];if(cols!==O.length)return null;if(c){var t=c.getAttribute('data-tip')||'';if(t&&!new RegExp('Row '+String(row).padStart(2,'0')+' Tier '+String(tier).padStart(2,'0')).test(t))return null}return c||null}return null};
+ var cellOf=function(p){return tipCell(p)||gridCell(p)};
+ /* v431: ไป Bay ทันที — Bay คู่ (ตู้ยาว) เปิดหน้า Bay คู่นั้นเลย ไม่เด้งไป Bay คี่ */
+ var goBay=function(b){b=+b;if(!b)return;try{var k=window.__kb2;if(k&&k.C&&B.classList.contains('kb2on')){var HV=[];try{HV=bayList.map(Number).filter(function(x){return x%2})}catch(e){}if(!HV.length)HV=[].map.call(document.querySelectorAll('#p2in .blk[data-b]'),function(x){return +x.dataset.b}).filter(function(x){return x%2});var ob=b%2?b:b+1;if(HV.length&&HV.indexOf(ob)<0){if(HV.indexOf(b-1)>=0&&b%2===0)ob=b-1;else{var nb=HV[0];HV.forEach(function(x){if(Math.abs(x-ob)<Math.abs(nb-ob))nb=x});ob=nb}}if(k.C.bay!==ob||k.C.sb!==b||k.C.full){k.C.full=0;k.C.hv=0;k.C.bay=ob;k.C.sb=b;k.sync&&k.sync()}return}}catch(e){}if(window.__autoBay)__autoBay(b)};
+ var mark=function(p){var cur=document.querySelectorAll('#p2d .cl.kbtgt'),c=p?cellOf(p):null;[].forEach.call(cur,function(x){if(x!==c)x.classList.remove('kbtgt')});if(c&&!c.classList.contains('kbtgt'))c.classList.add('kbtgt')};
+ var run=function(){var on=B.classList.contains('kon')&&typeof mode!=='undefined'&&mode==='LOAD'&&window.__kPos;var p=on?__kPos():'';if(p!==lastP){lastP=p;if(p)goBay(+p.slice(0,2))}mark(p)};
+ window.__kPosNow=function(){try{run();setTimeout(function(){try{mark(lastP)}catch(e){}},30)}catch(e){}};
+ /* v430: ตัวคีย์ปิด setInterval ไว้ (KEYMODE) → ใช้ setTimeout วนเอง */ (function tick(){setTimeout(tick,150);try{run()}catch(e){}})();
 }catch(e){console.warn('v429',e)}})();
 
 /* v430: (1) LOAD ข้อ 4 FINAL / ตัวคีย์ LOAD — ชี้ช่องแปลนไม่บอกเบอร์ตู้ ยกเว้นตู้ที่คีย์แล้ว (2) ลิสต์เลือกเบอร์ตู้ ป้ายตรงแนวเดียวกัน + POD สีตามพอร์ต */
 ;(function(){try{
  if(window.__V430)return;window.__V430=1;
  var ctx=function(){try{if(typeof mode==='undefined'||mode!=='LOAD')return false;if(window.KEYMODE||document.body.classList.contains('kon'))return true;return !!(window.__lpTally&&__lpTally())}catch(e){return false}};
- window.__noNum=function(d){return ctx()&&!(d&&d.on)};
+ var ours=function(v){return /(BKK|PAT)$/i.test(String(v||'').trim())};
+ var findD=function(c){try{return window.__p2cd?__p2cd(c):null}catch(e){return null}};
+ var isGrey=function(c,d){if(c&&c.classList&&c.classList.contains('lpFor'))return true;if(d&&d.__g)return true;return !!(d&&String(d.POL||'').trim()&&!ours(d.POL))};
+ var pseudo=function(c){var L=String((c&&c.dataset&&c.dataset.tip)||'').split('\n'),o={};var no=String(L[0]||'').trim();if(isNo(no)){o.no=no;L.shift()}else if(c&&c.dataset&&c.dataset.no)o.no=c.dataset.no;
+  var a=String(L[0]||'').split(' · ');if(a[0])o.SZTY=a[0].trim();if(a[1])o.POD=a[1].replace(/^POD\s*/i,'').trim();if(a[2]&&a[2].trim()!=='-')o.OPR=a[2].trim();if(a[3])o.WG=a[3].replace(/\s*T\s*$/i,'').trim();
+  var m=/Bay\s*(\d+)\s*Row\s*(\d+)\s*Tier\s*(\d+)/i.exec(L.join(' '));if(m){o.bay=+m[1];o.row=+m[2];o.tier=+m[3];o.loc=m[1].padStart(2,'0')+m[2].padStart(2,'0')+m[3].padStart(2,'0')}return o};
+ /* การ์ดตอนชี้: ตู้ที่คีย์แล้ว = มีการ์ด+เบอร์ · ตู้ติดเรือสีเทา = มีการ์ด+เบอร์ · ตู้ BKK/PAT ที่ยังไม่คีย์ = ไม่มีการ์ด */
+ window.__cardD=function(c,d){try{if(!ctx())return d;if(c.classList.contains('dn'))return d||Object.assign(pseudo(c),{on:true,__showNo:1});var d2=d||findD(c);if(isGrey(c,d2))return Object.assign(pseudo(c),d2||{},{on:true,__showNo:1});return null}catch(e){return d}};
+ window.__noNum=function(d){return ctx()&&!(d&&(d.on||d.__showNo))};
  var isNo=function(t){t=String(t||'').trim();return /^[A-Z]{4}\s?\d{6,7}$/i.test(t)||/^CELL\d+$/i.test(t)};
- window.__tipTx=function(el){var t=el&&el.dataset?el.dataset.tip:'';try{if(!t||!el.matches||!el.matches('#p2d .cl.f')||el.classList.contains('dn')||!ctx())return t;var L=String(t).split('\n');if(isNo(L[0]))L.shift();return L.join('\n')}catch(e){return t}};
+ window.__tipTx=function(el){var t=el&&el.dataset?el.dataset.tip:'';try{if(!t||!el.matches||!el.matches('#p2d .cl.f')||el.classList.contains('dn')||!ctx())return t;if(isGrey(el,findD(el)))return t;return ''}catch(e){return t}};
  var txc=function(h){try{var v=parseInt(String(h).replace('#',''),16);if(isNaN(v))return '#fff';var r=v>>16&255,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#111':'#fff'}catch(e){return '#fff'}};
  var pcol=function(p){p=String(p||'').toUpperCase().trim();if(!p)return '';try{if(window.__portCol)return __portCol(p)}catch(e){}try{var o=JSON.parse(localStorage.getItem('stow_p2s')||'{}');return (o&&o.pc&&o.pc[p])||''}catch(e){return ''}};
  var lab=function(s){return String(s.textContent||'').trim().split(/\s+/)[0].toUpperCase()};
@@ -21687,4 +21701,30 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
     if(!s.classList.contains('kph')){s.style.textAlign='center';if(k==='POD'){var c=pcol(s.textContent.trim().replace(/^POD\s+/i,''));if(c){s.style.background=c;s.style.color=txc(c);s.style.borderColor=c}}}})});
   cols.forEach(fit)};
 }catch(e){console.warn('v430',e)}})();
+
+/* v431: SUPER ECO — กดปุ่ม ECO ซ้ำ = SUPER ECO (สีฟ้าใส) ลื่นเร็วที่สุด · กดอีกครั้ง = กลับปกติ
+   ลำดับ: ปกติ → ⚡ ECO → ⚡ SUPER ECO → ปกติ · ไม่ปิดฟังก์ชันใดๆ แค่ตัดเอฟเฟกต์ที่กินเครื่อง */
+;(function(){try{
+ if(window.__V431)return;window.__V431=1;
+ var KS='atl_seco',g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},st=function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
+ var eon=function(){return g('atl_eco')==='1'},son=function(){return eon()&&g(KS)==='1'};
+ var KEEP=':not(.kbtgt):not(#ksv):not(.kglow):not(.krmf):not(.krmf *):not(.lpBlink):not(.lpBlink *)';
+ var css=document.createElement('style');css.textContent=
+  '#atHome .hb .ateco.sup{background:#0b3550!important;border-color:#7fe3ff!important;color:#bff3ff!important;box-shadow:0 0 0 1px rgba(127,227,255,.35) inset!important}'
+  /* ตัดภาพเคลื่อนไหว / เงา / เบลอ / ฟิลเตอร์ ทุกหน้า (ยกเว้นไฟเตือนสำคัญ เช่น กรอบกระพริบตำแหน่งโหลด ปุ่ม Save) */
+  +'html.atl-seco body *'+KEEP+',html.atl-seco body *'+KEEP+'::before,html.atl-seco body *'+KEEP+'::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}'
+  +'html.atl-seco body *:not(.kbtgt):not(#ksv):not(.kglow):not(.cl):not(.cl *){box-shadow:none!important;filter:none!important}'
+  /* พื้นหลังเคลื่อนไหวในหน้าคีย์ (คลื่น/ดาว/ฯลฯ) ปิด */
+  +'html.atl-seco #kbg{display:none!important}'
+  +'html.atl-seco{scroll-behavior:auto!important}';
+ (document.head||document.documentElement).appendChild(css);
+ var tst=function(t){try{var d=document.createElement('div');d.textContent=t;d.style.cssText='position:fixed;left:50%;top:70px;transform:translateX(-50%);z-index:2147483000;padding:10px 18px;border-radius:12px;background:#0b3550;border:1px solid #7fe3ff;color:#e6fbff;font:700 14px system-ui,"Noto Sans Thai",sans-serif;pointer-events:none';document.body.appendChild(d);setTimeout(function(){d.remove()},2200)}catch(e){}};
+ var paint=function(){var s=son();document.documentElement.classList.toggle('atl-seco',s);window.__p2noSpinAll=s?1:0;var b=document.getElementById('atEco');if(b){var t=s?'⚡ SUPER ECO':'⚡ ECO';if(b.textContent!==t)b.textContent=t;b.classList.toggle('sup',s)}};
+ var wrap=function(){var E=window.__eco;if(!E||E.__sup)return !!E;E.__sup=1;var set=E.set;
+  E.toggle=function(){if(!eon()){st(KS,null);set(true)}else if(g(KS)!=='1'){st(KS,'1');paint();tst('⚡ SUPER ECO เปิด · ลื่นเร็วที่สุด (ตัดเอฟเฟกต์ทั้งหมด)')}else{st(KS,null);set(false)}paint()};
+  E.super=son;return true};
+ (function w(){if(!wrap())setTimeout(w,500)})();
+ paint();(function lp(){setTimeout(lp,800);try{paint()}catch(e){}})();
+ addEventListener('storage',function(e){if(e.key===KS||e.key==='atl_eco')paint()});
+}catch(e){console.warn('v431',e)}})();
 </script></body></html>
