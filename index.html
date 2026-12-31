@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v437</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v438</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -565,7 +565,7 @@ window.ATLHOME={show:show,key:function(){keySheet()}};
  var g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},st=function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
  var on=function(){return g(K)==='1'};
  /* แปลน 2D + ส่วนที่เป็นของแปลน + ไฟเตือนในหน้าคีย์ (ปุ่ม Save กระพริบ / ช่อง Remark กระพริบ): ยกเว้นทั้งหมด */
- var X=':not(#p2d):not(#p2d *):not(#p2z):not(#p2z *):not(#kb2d):not(#kb2d *):not(#kb2pl):not(#kb2pl *):not(#kb2mini):not(#kb2mini *):not(.cl):not(.cl *):not(#ksv):not(.kglow):not(.krmf):not(.krmf *)';
+ var X=':not(#p2d):not(#p2d *):not(#p2z):not(#p2z *):not(#kb2d):not(#kb2d *):not(#kb2pl):not(#kb2pl *):not(#kb2mini):not(#kb2mini *):not(.cl):not(.cl *):not(#ksv):not(.kglow):not(.krmf):not(.krmf *):not(#kbtgtO):not(#kbtgtO *)';
  var css=document.createElement('style');css.textContent=
   '#atHome .hb .ateco{flex:0 0 auto;width:auto;min-width:0;height:34px;margin:0 0 0 2px;padding:0 12px;border-radius:10px;border:1px solid #2a3f60;background:#0d1a30;color:#9fb6d8;font:800 13px system-ui,"Noto Sans Thai",sans-serif;letter-spacing:.04em;cursor:pointer;white-space:nowrap}'
   +'#atHome .hb .ateco.on{background:#0f3d24;border-color:#3ddc84;color:#3ddc84}'
@@ -21658,7 +21658,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  /* แล็ปท็อป: หุบ/ถ่างบนทัชแพด (= ล้อเมาส์ + Ctrl) ไม่ให้เบราว์เซอร์ซูมทั้งหน้า → ซูมแปลนแทน */
  addEventListener('wheel',function(e){if(!e.ctrlKey||!inP(e.target)||!ok()||typeof P2==='undefined')return;e.preventDefault();e.stopPropagation();var k=Math.exp(-e.deltaY*.01),s=Math.max(.1,Math.min(8,P2.s*k));P2.x=e.clientX-(e.clientX-P2.x)*s/P2.s;P2.y=e.clientY-(e.clientY-P2.y)*s/P2.s;P2.s=s;try{p2apply()}catch(x){}try{window.__drawNotes&&__drawNotes()}catch(x){}},{capture:true,passive:false});
  /* ---------- (2) LOAD ตำแหน่งโหลด → Bay + กรอบกระพริบ ---------- */
- var st=document.createElement('style');st.textContent='@keyframes kbTg{0%,100%{box-shadow:inset 0 0 0 4px #ff2d55,0 0 14px 3px #ff2d55}17%{box-shadow:inset 0 0 0 4px #ff9500,0 0 14px 3px #ff9500}33%{box-shadow:inset 0 0 0 4px #ffe14a,0 0 16px 4px #ffe14a}50%{box-shadow:inset 0 0 0 4px #34ff6a,0 0 16px 4px #34ff6a}67%{box-shadow:inset 0 0 0 4px #00e5ff,0 0 16px 4px #00e5ff}83%{box-shadow:inset 0 0 0 4px #b44dff,0 0 14px 3px #b44dff}}#p2d .cl.kbtgt{animation:kbTg 1.2s linear infinite!important;position:relative;z-index:3}';document.head.appendChild(st);
+ var st=document.createElement('style');st.textContent='@keyframes kbTg{0%,100%{box-shadow:inset 0 0 0 4px #ff2d55,0 0 14px 3px #ff2d55}17%{box-shadow:inset 0 0 0 4px #ff9500,0 0 14px 3px #ff9500}33%{box-shadow:inset 0 0 0 4px #ffe14a,0 0 16px 4px #ffe14a}50%{box-shadow:inset 0 0 0 4px #34ff6a,0 0 16px 4px #34ff6a}67%{box-shadow:inset 0 0 0 4px #00e5ff,0 0 16px 4px #00e5ff}83%{box-shadow:inset 0 0 0 4px #b44dff,0 0 14px 3px #b44dff}}#p2d .cl.kbtgt{position:relative;z-index:3}#kbtgtO{position:absolute;z-index:99999;pointer-events:none;border-radius:6px;display:none;box-sizing:border-box;border:4px solid #ffe14a;box-shadow:0 0 14px 3px #ffe14a,inset 0 0 8px rgba(255,225,74,.6);animation:kbTo 1.2s linear infinite!important}@keyframes kbTo{0%,100%{border-color:#ff2d55;box-shadow:0 0 14px 3px #ff2d55}17%{border-color:#ff9500;box-shadow:0 0 14px 3px #ff9500}33%{border-color:#ffe14a;box-shadow:0 0 16px 4px #ffe14a}50%{border-color:#34ff6a;box-shadow:0 0 16px 4px #34ff6a}67%{border-color:#00e5ff;box-shadow:0 0 16px 4px #00e5ff}83%{border-color:#b44dff;box-shadow:0 0 14px 3px #b44dff}}#kbtgtO::after{content:"";position:absolute;inset:0;border-radius:4px;background:rgba(255,255,255,.10);animation:kbTf .6s ease-in-out infinite alternate}@keyframes kbTf{from{opacity:.0}to{opacity:1}}.cl.__kbtgtOld{animation:none;position:relative;z-index:3}';document.head.appendChild(st);
  var lastP='';
  /* v431: หาช่องเป้าหมาย — อิงจาก Bay/Row/Tier ในช่องจริงก่อน (แม่นทุกแบบเรือ) แล้วค่อยใช้ตาราง ROW/TIER */
  var tipCell=function(p){var bay=+p.slice(0,2),row=p.slice(2,4),tier=p.slice(4,6),bb=String(bay).padStart(2,'0');var L=document.querySelectorAll('#p2d .cl[data-tip*="Bay '+bb+' Row '+row+' Tier '+tier+'"]');for(var i=0;i<L.length;i++){if(L[i].offsetParent)return L[i]}return null};
@@ -21666,9 +21666,18 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  var cellOf=function(p){return tipCell(p)||gridCell(p)};
  /* v431: ไป Bay ทันที — Bay คู่ (ตู้ยาว) เปิดหน้า Bay คู่นั้นเลย ไม่เด้งไป Bay คี่ */
  var goBay=function(b){b=+b;if(!b)return;try{var k=window.__kb2;if(k&&k.C&&B.classList.contains('kb2on')){var HV=[];try{HV=bayList.map(Number).filter(function(x){return x%2})}catch(e){}if(!HV.length)HV=[].map.call(document.querySelectorAll('#p2in .blk[data-b]'),function(x){return +x.dataset.b}).filter(function(x){return x%2});var ob=b%2?b:b+1;if(HV.length&&HV.indexOf(ob)<0){if(HV.indexOf(b-1)>=0&&b%2===0)ob=b-1;else{var nb=HV[0];HV.forEach(function(x){if(Math.abs(x-ob)<Math.abs(nb-ob))nb=x});ob=nb}}if(k.C.bay!==ob||k.C.sb!==b||k.C.full){k.C.full=0;k.C.hv=0;k.C.bay=ob;k.C.sb=b;k.sync&&k.sync()}return}}catch(e){}if(window.__autoBay)__autoBay(b)};
- var mark=function(p){var cur=document.querySelectorAll('#p2d .cl.kbtgt'),c=p?cellOf(p):null;[].forEach.call(cur,function(x){if(x!==c)x.classList.remove('kbtgt')});if(c&&!c.classList.contains('kbtgt'))c.classList.add('kbtgt')};
- var run=function(){var on=B.classList.contains('kon')&&typeof mode!=='undefined'&&mode==='LOAD'&&window.__kPos;var p=on?__kPos():'';if(p!==lastP){lastP=p;if(p){var bb=+p.slice(0,2);/* v432: ตู้ยาวตำแหน่ง Bay คี่ (030182) → เปิดหน้า Bay คู่ที่ตู้ยาววางอยู่ (02) */try{var sz=window.__kBoxSz?__kBoxSz():'';if(bb%2===1&&sz&&(typeof SZL==='function'?SZL(sz):/^(4|L|M)|HC|45/i.test(sz)))bb=bb-1}catch(e){}goBay(bb)}}mark(p)};
- window.__kPosNow=function(){try{run();setTimeout(function(){try{mark(lastP)}catch(e){}},30)}catch(e){}};
+ /* v438: กรอบกระพริบ = แผ่นทับลอยอยู่บนสุด (ไม่โดนสี/ลายของช่องตู้บัง) · ขึ้นทันทีที่เลือก · ตามช่องเองแม้แปลนวาดใหม่ */
+ var OV=null,TC=null,TP='',raf=0;
+ var ov=function(){var h=document.getElementById('p2d');if(OV&&OV.isConnected&&OV.parentNode===h)return OV;if(!OV){OV=document.createElement('div');OV.id='kbtgtO'}if(h)h.appendChild(OV);return OV};
+ var place=function(){raf=0;if(!TP||!B.classList.contains('kb2on')){if(OV)OV.style.display='none';if(TP)raf=requestAnimationFrame(place);return}if(!TP){if(OV)OV.style.display='none';return}if(!TC||!TC.isConnected||!TC.offsetParent)TC=cellOf(TP);var o=ov();if(!TC){o.style.display='none';return}var r=TC.getBoundingClientRect(),h=document.getElementById('p2d'),hr=h?h.getBoundingClientRect():null;if(!r.width||(hr&&(r.bottom<hr.top||r.top>hr.bottom||r.right<hr.left||r.left>hr.right))){o.style.display='none';return}o.style.display='block';var bx=hr?hr.left+h.clientLeft-h.scrollLeft:0,by=hr?hr.top+h.clientTop-h.scrollTop:0;o.style.left=(r.left-3-bx)+'px';o.style.top=(r.top-3-by)+'px';o.style.width=(r.width+6)+'px';o.style.height=(r.height+6)+'px';if(!TC.classList.contains('kbtgt')){[].forEach.call(document.querySelectorAll('#p2d .cl.kbtgt'),function(x){x.classList.remove('kbtgt')});TC.classList.add('kbtgt')}raf=requestAnimationFrame(place)};
+ var mark=function(p){if(p!==TP){TP=p||'';TC=null;[].forEach.call(document.querySelectorAll('#p2d .cl.kbtgt'),function(x){x.classList.remove('kbtgt')})}if(!TP){if(OV)OV.style.display='none';if(raf){cancelAnimationFrame(raf);raf=0}return}if(!raf)place()};
+ var run=function(){var kon=B.classList.contains('kon'),M=typeof mode!=='undefined'?mode:'',p='';
+  if(kon&&M==='LOAD'&&window.__kPos){p=__kPos();if(p!==lastP){lastP=p;if(p){var bb=+p.slice(0,2);/* v432: ตู้ยาวตำแหน่ง Bay คี่ → หน้า Bay คู่ */try{var sz=window.__kBoxSz?__kBoxSz():'';if(bb%2===1&&sz&&(typeof SZL==='function'?SZL(sz):/^(4|L|M)|HC|45/i.test(sz)))bb=bb-1}catch(e){}goBay(bb)}}}
+  /* v438: DISCH — เลือกเบอร์ตู้แล้ว กรอบกระพริบที่ตำแหน่งตู้นั้นในแปลน */
+  else if(kon&&M==='DISCH'&&window.__kApi){try{var A=__kApi,F=A.F();if(F&&F.box){var l=String(A.dv(F.box,'loc')||'').replace(/\D/g,'');if(/^\d{6}$/.test(l))p=l}}catch(e){}lastP=p}
+  else lastP='';
+  mark(p)};
+ window.__kPosNow=function(){try{run();if(TP){TC=null;place()}setTimeout(function(){try{TC=null;if(TP&&!raf)place()}catch(e){}},40)}catch(e){}};
  /* v430: ตัวคีย์ปิด setInterval ไว้ (KEYMODE) → ใช้ setTimeout วนเอง */ (function tick(){setTimeout(tick,150);try{run()}catch(e){}})();
 }catch(e){console.warn('v429',e)}})();
 
@@ -21708,12 +21717,12 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  if(window.__V431)return;window.__V431=1;
  var KS='atl_seco',g=function(k){try{return localStorage.getItem(k)}catch(e){return null}},st=function(k,v){try{if(v==null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){}};
  var eon=function(){return g('atl_eco')==='1'},son=function(){return eon()&&g(KS)==='1'};
- var KEEP=':not(.kbtgt):not(#ksv):not(.kglow):not(.krmf):not(.krmf *):not(.lpBlink):not(.lpBlink *)';
+ var KEEP=':not(.kbtgt):not(#kbtgtO):not(#kbtgtO *):not(#ksv):not(.kglow):not(.krmf):not(.krmf *):not(.lpBlink):not(.lpBlink *)';
  var css=document.createElement('style');css.textContent=
   '#atHome .hb .ateco.sup{background:#0b3550!important;border-color:#7fe3ff!important;color:#bff3ff!important;box-shadow:0 0 0 1px rgba(127,227,255,.35) inset!important}'
   /* ตัดภาพเคลื่อนไหว / เงา / เบลอ / ฟิลเตอร์ ทุกหน้า (ยกเว้นไฟเตือนสำคัญ เช่น กรอบกระพริบตำแหน่งโหลด ปุ่ม Save) */
   +'html.atl-seco body *'+KEEP+',html.atl-seco body *'+KEEP+'::before,html.atl-seco body *'+KEEP+'::after{animation:none!important;transition:none!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important;text-shadow:none!important}'
-  +'html.atl-seco body *:not(.kbtgt):not(#ksv):not(.kglow):not(.cl):not(.cl *){box-shadow:none!important;filter:none!important}'
+  +'html.atl-seco body *:not(.kbtgt):not(#kbtgtO):not(#ksv):not(.kglow):not(.cl):not(.cl *){box-shadow:none!important;filter:none!important}'
   /* พื้นหลังเคลื่อนไหวในหน้าคีย์ (คลื่น/ดาว/ฯลฯ) ปิด */
   +'html.atl-seco #kbg{display:none!important}'
   +'html.atl-seco{scroll-behavior:auto!important}';
