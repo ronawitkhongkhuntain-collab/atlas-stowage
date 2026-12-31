@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v433</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v435</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -6694,7 +6694,7 @@ function render(){
  on('kbox',async()=>{kbClose();const v=await pick({title:'เบอร์ตู้',items:()=>cand().map(x=>({t:x.no,v:x.no,c:dchips(S.dp,x.no)})),sel:F.box,search:1,meta:cand().length+' ตู้'});if(v===undefined)return;
   F.box=v;F.pos=(v&&!isLoadTab())?posDefault(v):'';render();try{v&&window.__asst&&__asst.picked(v,{load:isLoadTab(),tab:S.tab,crane:S.crane,info:info(v)})}catch(e){}
   if(v){if(isLoadTab()){setTimeout(()=>{const e=$('#kpos');e&&e.click()},120)}else{kAuto20();kNext()}}});
- on('kpos',async()=>{if(!F.box){toast('เลือกเบอร์ตู้ก่อน');return}kbClose();const o=posOpts();const v=await pick({title:'ตำแหน่งโหลด',items:()=>posOpts().map(x=>({t:x.l,v:x.l,c:['BAY '+x.l.slice(0,2)+' · ROW '+x.l.slice(2,4)+' · TIER '+x.l.slice(4,6)].concat(x.no&&!/^CELL/i.test(x.no)?[x.no]:[])})),sel:F.pos,search:1,meta:o.length+' ตำแหน่งที่ใส่ได้'});if(v===undefined)return;try{if(v){const _b=info(F.box),_bg=_b&&_bgZ(_b.SZTY),_lg=_pLong(d6(v),_pSz());if(_b&&_bg!==_lg){toast('❌ '+(_bg?'ตู้ยาว ใส่ตำแหน่งตู้สั้น ':'ตู้สั้น ใส่ตำแหน่งตู้ยาว ')+v+' ไม่ได้');return}}}catch(e){}F.pos=v||'';try{window.__kPosNow&&__kPosNow()}catch(e){}render();try{window.__kPosNow&&__kPosNow()}catch(e){}if(v){kAuto20();kNext()}});
+ on('kpos',async()=>{if(!F.box){toast('เลือกเบอร์ตู้ก่อน');return}kbClose();const o=posOpts();const v=await pick({title:'ตำแหน่งโหลด',items:()=>posOpts().map(x=>({t:x.l,v:x.l,c:['BAY '+x.l.slice(0,2)+' · ROW '+x.l.slice(2,4)+' · TIER '+x.l.slice(4,6)]})),sel:F.pos,search:1,meta:o.length+' ตำแหน่งที่ใส่ได้'});if(v===undefined)return;try{if(v){const _b=info(F.box),_bg=_b&&_bgZ(_b.SZTY),_lg=_pLong(d6(v),_pSz());if(_b&&_bg!==_lg){toast('❌ '+(_bg?'ตู้ยาว ใส่ตำแหน่งตู้สั้น ':'ตู้สั้น ใส่ตำแหน่งตู้ยาว ')+v+' ไม่ได้');return}}}catch(e){}F.pos=v||'';try{window.__kPosNow&&__kPosNow()}catch(e){}render();try{window.__kPosNow&&__kPosNow()}catch(e){}if(v){kAuto20();kNext()}});
  on('ktkn',()=>{F.box=null;F.pos='';render();const e=$('#kbox');if(e)e.click()});
  $$('#kmode .fld').forEach(b=>b.onclick=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('.ktdd')){trkPick();return}kbOpen(b.dataset.f)});dashBind();
  // pickers; selecting the main remark immediately opens its first sub-item, and each sub-item flows to the next one (only inside that remark)
@@ -21694,11 +21694,11 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
   var fit=function(els){els=els.filter(Boolean);if(!els.length)return;els.forEach(function(e){e.style.minWidth='';e.style.display='inline-block';e.style.boxSizing='border-box'});var m=0;els.forEach(function(e){m=Math.max(m,e.getBoundingClientRect().width)});if(m)els.forEach(function(e){e.style.minWidth=Math.ceil(m)+'px'})};
   fit(its.map(function(i){return i.querySelector('.kno')}));
   /* ลำดับหัวข้อ (SIZE BAY VGM POD …) ตามที่ตั้งไว้ · แถวไหนไม่มีค่า = ช่องว่างกันที่ไว้ ให้ทุกหัวข้อตรงแนวเดียวกัน */
-  var ord=[];its.forEach(function(i){var prev=-1;[].forEach.call(i.querySelectorAll('.kcs>span:not(.kph)'),function(s){var k=lab(s),j=ord.indexOf(k);if(j<0){ord.splice(prev+1,0,k);j=prev+1}prev=j})});
+  /* v434: จัดแนวเฉพาะป้ายหัวข้อจริง (SIZE BAY VGM POD …) · ป้ายอื่น เช่น เบอร์ตู้ ไม่นับเป็นหัวข้อ (เดิมทำให้ลิสต์ตำแหน่งค้าง) */var okL=function(k){return /^[A-Z][A-Z\/]{1,9}$/.test(k)};var ord=[];its.forEach(function(i){var prev=-1;[].forEach.call(i.querySelectorAll('.kcs>span:not(.kph)'),function(s){var k=lab(s);if(!okL(k)||s.textContent.trim().indexOf(' ')<0)return;var j=ord.indexOf(k);if(j<0){ord.splice(prev+1,0,k);j=prev+1}prev=j})});if(ord.length>12)ord=ord.slice(0,12);
   var cols=ord.map(function(){return []});
-  its.forEach(function(i){var w=i.querySelector('.kcs');if(!w)return;var m={};[].forEach.call(w.querySelectorAll('span'),function(s){if(s.classList.contains('kph'))s.remove();else m[lab(s)]=s});
+  its.forEach(function(i){var w=i.querySelector('.kcs');if(!w)return;var m={},oth=[];[].forEach.call(w.querySelectorAll('span'),function(s){if(s.classList.contains('kph')){s.remove();return}var k=lab(s);if(ord.indexOf(k)>=0&&!m[k])m[k]=s;else oth.push(s)});
    ord.forEach(function(k,j){var s=m[k];if(!s){s=document.createElement('span');s.className='kph';s.style.visibility='hidden';s.textContent=k}w.appendChild(s);cols[j].push(s);
-    if(!s.classList.contains('kph')){s.style.textAlign='center';if(k==='POD'){var c=pcol(s.textContent.trim().replace(/^POD\s+/i,''));if(c){s.style.background=c;s.style.color=txc(c);s.style.borderColor=c}}}})});
+    if(!s.classList.contains('kph')){s.style.textAlign='center';if(k==='POD'){var c=pcol(s.textContent.trim().replace(/^POD\s+/i,''));if(c){s.style.background=c;s.style.color=txc(c);s.style.borderColor=c}}}});oth.forEach(function(x){w.appendChild(x)})});
   cols.forEach(fit)};
 }catch(e){console.warn('v430',e)}})();
 
