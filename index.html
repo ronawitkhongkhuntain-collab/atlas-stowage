@@ -547,7 +547,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v429</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v430</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -1934,7 +1934,7 @@ setInterval(()=>pollPlan(false),5000);setTimeout(()=>pollPlan(true),1500);planSt
 
 // ---------- custom tooltips (always inside the frame) ----------
 (function(){const tp=document.getElementById('tipx');let cur=null;
- const show=(el,x,y)=>{tp.textContent=el.dataset.tip;tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight,m=8;let L=x+14,T=y+16;if(L+w+m>innerWidth)L=x-w-14;if(L<m)L=m;if(T+h+m>innerHeight)T=y-h-14;if(T<m)T=m;tp.style.left=L+'px';tp.style.top=T+'px'};
+ const show=(el,x,y)=>{tp.textContent=window.__tipTx?__tipTx(el):el.dataset.tip;tp.style.display='block';const w=tp.offsetWidth,h=tp.offsetHeight,m=8;let L=x+14,T=y+16;if(L+w+m>innerWidth)L=x-w-14;if(L<m)L=m;if(T+h+m>innerHeight)T=y-h-14;if(T<m)T=m;tp.style.left=L+'px';tp.style.top=T+'px'};
  document.addEventListener('mouseover',e=>{const el=e.target.closest&&e.target.closest('[title],[data-tip]');if(!el)return;if(el.hasAttribute('title')){el.dataset.tip=el.getAttribute('title');el.removeAttribute('title')}if(!el.dataset.tip)return;cur=el;show(el,e.clientX,e.clientY)});
  document.addEventListener('mousemove',e=>{if(cur&&tp.style.display=='block'){if(!document.contains(cur)){tp.style.display='none';cur=null;return}show(cur,e.clientX,e.clientY)}});
  document.addEventListener('mouseout',e=>{if(cur&&!(e.relatedTarget&&cur.contains&&cur.contains(e.relatedTarget))){tp.style.display='none';cur=null}});
@@ -5205,7 +5205,7 @@ function tipRows(d){const T=PRF.tf,e=exr(d),R=[];
  const V={no:()=>'<b class="big">'+escH(d.no)+'</b>',sz:()=>d.SZTY?escH(d.SZTY):'',wg:()=>d.WG?escH(d.WG)+' <em>t</em>':'',pod:()=>escH(d.POD),opr:()=>escH(d.OPR),fe:()=>escH(d.FE),status:()=>escH(d.status),crane:()=>d.crane?'Crane '+d.crane:'',loc:()=>locHTML(d),seal:()=>escH(d.seal),dlv:()=>escH(d.delv),
   dg:()=>e.dg?('Class <em>'+escH(e.cls||'?')+'</em>'+(e.unno?' · UN <em>'+e.unno+'</em>':'')):'',temp:()=>e.reefer?'<em>'+e.tempS+'</em> REEFER':'',
   ooh:()=>e.ooh?('<em>'+(e.oh?'H +'+e.oh:'')+(e.op?' P +'+e.op:'')+(e.os?' S +'+e.os:'')+' cm</em>'):''};
- const _nn=!!(window.__lpNoNum&&typeof mode!=='undefined'&&mode==='LOAD');(PRF.tord||[]).forEach(k=>{if(!T[k]||!V[k])return;if(k=='no'&&_nn)return;const v=V[k]();if(!v)return;R.push([TLAB[k],k=='no'?v:'<b>'+v+'</b>'])});
+ const _nn=window.__noNum?!!__noNum(d):!!(window.__lpNoNum&&typeof mode!=='undefined'&&mode==='LOAD');(PRF.tord||[]).forEach(k=>{if(!T[k]||!V[k])return;if(k=='no'&&_nn)return;const v=V[k]();if(!v)return;R.push([TLAB[k],k=='no'?v:'<b>'+v+'</b>'])});
  if(!R.length&&!_nn)R.push([TLAB.no,V.no()]);
  return R.map(r=>'<span>'+r[0]+'</span>'+r[1]).join('')}
 function tipHTML(d){return'<div class="tcw">'+(PRF.tf.pic?'<div class="tcp"><canvas width="236" height="184"></canvas><div class="tcb">'+tipBadges(d)+'</div></div>':'')+'<div class="tcr">'+tipRows(d)+'</div></div>'}
@@ -6414,13 +6414,13 @@ function ldSync(){try{if(typeof mode=='undefined'||mode!=='LOAD'||typeof data=='
  const have=new Set(nd.filter(x=>x&&x.keyed).map(x=>up(x)+'|'+x.loc)),base=(window.LDB&&LDB.base)||[],TC=window.__KTABCR||{};
  W.forEach(w=>{if(have.has(w.no+'|'+w.loc))return;const b=base.find(x=>String(x.no||'').toUpperCase()===w.no)||{};let t={};try{t=info(w.no)||{}}catch(e){}
   const tab=w.tab||S.tab,src=String(tab).slice(-1),cr=+(TC[tab]||(tab===S.tab?S.crane:0))||0,cv=k=>{try{const q=Q.find(q=>String(q.box||'').toUpperCase()===w.no);const c=q&&(q.cols||[]).find(x=>x.col===k);return c?String(c.val||''):''}catch(e){return''}};
-  nd.push({item:String(nd.length+1),done:true,on:true,keyed:true,__kl:1,no:w.no,bay:+w.loc.slice(0,2),row:+w.loc.slice(2,4),tier:+w.loc.slice(4,6),loc:w.loc,SZTY:b.SZTY||t.SZTY||cv('SZTY')||'',POD:b.POD||t.POD||cv('POD')||'',WG:b.WG||t.WG||cv('WG')||'',OPR:b.OPR||t.OPR||'',FE:b.FE||t.FE||'',status:'',crane:cr,truck:'',seal:'',tm:'',delv:'',cls:'',unno:'',temp:'',ovh:'',ovp:'',ovs:'',src:/^[A-D]$/.test(src)?src:'A',seq:nd.length+1});ch=1});
+  nd.push({item:String(nd.length+1),done:true,on:true,keyed:true,__kl:1,no:w.no,bay:(()=>{const bb=+w.loc.slice(0,2),sz=b.SZTY||t.SZTY||cv('SZTY')||'';let bg=false;try{bg=!!SZL(sz)}catch(e){}return bg&&bb%2===1?bb-1:bb})(),row:+w.loc.slice(2,4),tier:+w.loc.slice(4,6),loc:w.loc,SZTY:b.SZTY||t.SZTY||cv('SZTY')||'',POD:b.POD||t.POD||cv('POD')||'',WG:b.WG||t.WG||cv('WG')||'',OPR:b.OPR||t.OPR||'',FE:b.FE||t.FE||'',status:'',crane:cr,truck:'',seal:'',tm:'',delv:'',cls:'',unno:'',temp:'',ovh:'',ovp:'',ovs:'',src:/^[A-D]$/.test(src)?src:'A',seq:nd.length+1});ch=1});
  if(ch){data=nd;try{render2D()}catch(e){}}}catch(e){console.warn('ldSync',e)}}
 setTimeout(function ldLp(){try{ldSync()}catch(e){}setTimeout(ldLp,1500)},1500);
 function applyKeyed(){try{if(typeof mode!='undefined'&&mode==='LOAD'){ldSync();return}if(typeof mode!='undefined'&&mode!=='DISCH')return;const ks=SRV.ok?new Set(SRV.keyed.keys()):new Set(R.keyed||[]);Q.filter(q=>q.tab===S.tab&&q.sent).forEach(q=>ks.add(q.box));if(!ks.size)return;D().forEach(d=>{if(d&&ks.has(d.no)&&!d.done){d.done=true;d.on=false;d.keyed=true}})}catch(e){}}
 function stats(){const kq=Q.filter(q=>q.tab===S.tab),ks=SRV.ok?new Set(SRV.keyed.keys()):new Set(R.keyed||[]);kq.filter(q=>q.sent).forEach(q=>ks.add(q.box));const pend=kq.filter(q=>!q.sent).length;
  const rem=cand().length;let tot=0;try{if(typeof mode!='undefined'&&mode===(isLoadTab()?'LOAD':'DISCH')&&D().length)tot=D().filter((d=>{const v=String((typeof mode!='undefined'&&mode==='LOAD'?d.POL:d.POD)||'').toUpperCase().trim().slice(-3);return !v||v==='BKK'||v==='PAT'})).length}catch(e){}
- const done=R.keyed?ks.size:D().filter(d=>d.done).length;if(!tot)tot=done+rem;
+ const done=R.keyed?ks.size:D().filter(d=>d.done).length;if(!tot)tot=done+rem;try{if(isLoadTab())tot=done+rem}catch(e){}
  const tr=new Map();if(SRV.ok){SRV.keyed.forEach(v=>{const t=String(v.truck||'').replace(/\s+/g,' ').trim().toUpperCase();if(t&&t!=='0'&&t!=='FALSE'){if(!tr.has(t))tr.set(t,new Set());tr.get(t).add(v.box)}})}else if(R.trucks)R.trucks.forEach((v,k)=>tr.set(k,new Set(v)));
  kq.forEach(q=>{const c=q.cols.find(x=>x.col==='E'),t=c&&String(c.val).replace(/\s+/g,' ').trim().toUpperCase();if(t){if(!tr.has(t))tr.set(t,new Set());tr.get(t).add(q.box)}});
  return{tot,done,rem,tr,ks,pend}}
@@ -6625,7 +6625,7 @@ function pick({title,items,sel,color,search,meta,unit}){return new Promise(res=>
  const nf=()=>/^[A-Z]{4}\d{7}$/.test(norm(qv))?'<div class="nofnd">⛔ ไม่มีข้อมูลเบอร์ '+esc(norm(qv))+'<br><small>อาจมีคนกดไปแล้ว หรือไม่มีตู้นี้ในรายการ</small></div>':'<div class="kit" style="color:var(--mut)">ไม่พบรายการ</div>';
  const draw=()=>{const Lx=flt();
   $('.ls',sheetEl).innerHTML=Lx.map((i,ix)=>'<div class="kit'+(i.t===cur?' on':'')+'" data-v="'+esc(i.v)+'"><i class="pn">'+(ix+1)+'</i><span class="rd"></span><div class="kmn"><span class="kno" style="color:'+(color||'var(--co)')+'">'+esc(i.t)+'</span>'+(i.c&&i.c.length?'<div class="kcs">'+i.c.map(x=>'<span>'+esc(x)+'</span>').join('')+'</div>':'')+'</div>'+(i.m?'<em>'+esc(i.m)+'</em>':'')+'</div>').join('')||nf();
-  const n=$('#kqn',sheetEl);if(n)n.textContent=Lx.length+' / '+IT().length+' '+(unit||'ตู้')};
+  try{window.__kcsAlign&&__kcsAlign($('.ls',sheetEl))}catch(e){}const n=$('#kqn',sheetEl);if(n)n.textContent=Lx.length+' / '+IT().length+' '+(unit||'ตู้')};
  sheetEl.innerHTML='<div class="kp"><h4>'+esc(title)+(meta?' <small style="color:var(--mut);font-weight:500">'+esc(meta)+'</small>':'')+(search?' <small id="kqn" style="float:right;color:var(--ac);font-weight:700"></small><span class="pkc"><button type="button" data-pk="h-" title="ย่อแผง">−</button><button type="button" data-pk="h+" title="ขยายแผงขึ้นด้านบน">＋</button><button type="button" data-pk="o-" title="ทึบขึ้น">◐−</button><button type="button" data-pk="o+" title="ใสขึ้น">◐＋</button></span>':'')+'</h4>'+(search?'<div class="qd"><input id="kqi" inputmode="none" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="'+(unit?'พิมพ์เบอร์รถ (เบอร์ใหม่พิมพ์แล้วกด ↵)':'พิมพ์เลข หรือวางเบอร์ตู้ที่ก๊อปมา')+'"><button type="button" id="kqp">📋 วาง</button><button type="button" id="kqk" title="สลับคีย์บอร์ดเครื่อง">⌨</button><button type="button" id="kqx">✕</button></div>':'')+'<div class="ls"></div>'+(search?'<div id="kpk" style="background:var(--kb-bg);border-top:1px solid var(--kb-bd);padding:6px"></div>':'')+'<div class="ft"><button class="kcl">Clear</button><button class="dn">Close</button></div></div>';
  sheetEl.classList.add('on');draw();PKR={redraw:draw};
  if(search){const kp=$('.kp',sheetEl),ap=()=>{const h=+S.pkh||0,o=+S.pko||100;kp.style.height=h?h+'%':'';kp.style.maxHeight=h?h+'%':'';kp.style.background=o<100?'color-mix(in srgb,var(--bg1) '+o+'%,transparent)':'';sheetEl.style.background=o<100?'transparent':'';kp.style.backdropFilter=o<100?'blur(2px)':''};ap();
@@ -6674,7 +6674,7 @@ function render(){
   const tk=takenNow();h+='<div class="card'+(tk?' tkc':'')+'">'+(tk?'<div class="tkn"><b>⛔ มีคนกดเบอร์ตู้นี้ไปแล้ว</b><small>'+esc(F.box)+' '+esc(tk.msg)+'</small><button type="button" id="ktkn">เลือกเบอร์ตู้ใหม่</button></div>':'')+'<div class="hero"><div class="no">'+nextItem()+'</div><div><small>ลำดับ · แถวถัดไปในชีต '+esc(S.tab)+'</small><span style="color:var(--mut);font-size:13px">เหลือรอคีย์ '+c.length+' ตู้</span></div>'+(S.clk?clk2Html():'')+'</div>';
   h+=row('เบอร์ตู้',ctl('kbox',F.box,'เลือกเบอร์ตู้','c0'));
   if(isLoadTab())h+=row('ตำแหน่งโหลด',ctl('kpos',F.pos,F.box?'เลือกตำแหน่ง':'เลือกเบอร์ตู้ก่อน','c0'),1);
-  if(d&&F.box){const ks=(S.dc||[]).filter(k=>DFLD.some(x=>x[0]===k));if(ks.length)h+='<div class="det">'+ks.map(k=>{const f=DFLD.find(x=>x[0]===k),v=dv(F.box,k);return '<div'+(k==='note'?' class="w"':'')+'><small>'+esc(f[1])+'</small><b>'+esc(v||'-')+'</b></div>'}).join('')+'</div>'}
+  if(d&&F.box){const ks=(S.dc||[]).filter(k=>DFLD.some(x=>x[0]===k)&&!(k==='loc'&&isLoadTab()));if(ks.length)h+='<div class="det">'+ks.map(k=>{const f=DFLD.find(x=>x[0]===k),v=dv(F.box,k);return '<div'+(k==='note'?' class="w"':'')+'><small>'+esc(f[1])+'</small><b>'+esc(v||'-')+'</b></div>'}).join('')+'</div>'}
   if(!S.hideTr)h+=row('เบอร์รถเทรลเลอร์',fld('trailer'),1);
   if(!S.hideSe&&!isLoadTab())h+=row('หมายเลขซีล',fld('seal'),1);
   h+='</div>'}
@@ -14180,7 +14180,7 @@ if(ST.on||/[?&]pc=1/.test(location.search))setTimeout(()=>setOn(true),50);
    try{shadowAll(m)}catch(e){}try{rtApply1(m,d)}catch(e){}});
   try{RT.n=boxes.children.length}catch(e){}
   try{holdState()}catch(e){}try{legend(cm)}catch(e){}}
- applyDataLoad=function(nd,first){
+ applyDataLoad=function(nd,first){try{nd.forEach(d=>{if(d&&+d.bay%2===1&&SZL(d.SZTY))d.bay=+d.bay-1})}catch(e){}
   const old=new Map(data.map(d=>[d.src+d.no+d.loc,d])),add=[],silent=!!window.__SILENT;
   if(LB.srcsT!==LB.t0){LB.srcs=new Set();LB.srcsT=LB.t0}
   const cnt={};nd.forEach(d=>{cnt[d.src]=(cnt[d.src]||0)+1});const bulk=new Set();
@@ -20976,7 +20976,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  window.__atlLockNow=lockNow;
  /* กันจอหลับ / พักจอเองของเครื่อง (ตราบที่หน้าแอพเปิดอยู่) */
  var WL=null,wl=function(){try{if(!navigator.wakeLock||document.visibilityState!=='visible')return;if(WL&&!WL.released)return;navigator.wakeLock.request('screen').then(function(w){WL=w}).catch(function(){})}catch(e){}};
- document.addEventListener('visibilitychange',wl);setInterval(wl,30000);wl();
+ document.addEventListener('visibilitychange',wl);(function wt(){setTimeout(wt,30000);wl()})();
  var act=function(e){if(locked())return;armLock();if(forced)return;showUi()};
  ['pointermove','pointerdown','wheel','touchstart','keydown'].forEach(function(t){addEventListener(t,act,{passive:true,capture:true})});
  /* ล็อกอยู่ = ห้ามกดอะไรข้างหลัง */['pointerdown','click','keydown','wheel','touchstart'].forEach(function(t){addEventListener(t,function(e){if(locked()&&!(lk.contains(e.target))){e.stopPropagation();e.preventDefault()}},{capture:true,passive:false})});
@@ -21661,8 +21661,30 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  var st=document.createElement('style');st.textContent='@keyframes kbTg{0%,100%{box-shadow:inset 0 0 0 3px #ffe14a,0 0 10px #ffe14a}50%{box-shadow:inset 0 0 0 3px #00e5ff,0 0 14px #00e5ff}}#p2d .cl.kbtgt{animation:kbTg .8s ease-in-out infinite!important;position:relative;z-index:3}';document.head.appendChild(st);
  var lastP='';
  var cellOf=function(p){var bay=+p.slice(0,2),row=+p.slice(2,4),tier=+p.slice(4,6),O=(typeof ORD!=='undefined'&&ORD.length)?ORD:null;if(!O)return null;var cand=[bay%2?bay:bay+1,bay%2?bay:bay-1,bay];var bk=null;for(var i=0;i<cand.length&&!bk;i++)bk=document.querySelector('#p2d .blk[data-b="'+cand[i]+'"]');if(!bk)return null;var ri=O.indexOf(row);if(ri<0)return null;var gs=bk.querySelectorAll('.g');for(var j=0;j<gs.length;j++){var g=gs[j],tl=g.parentNode.querySelector('.tl');if(!tl)continue;var ts=[].map.call(tl.children,function(x){return +x.textContent.trim()}),ti=ts.indexOf(tier);if(ti<0)continue;return g.children[ti*O.length+ri]||null}return null};
- setInterval(function(){try{var on=B.classList.contains('kon')&&typeof mode!=='undefined'&&mode==='LOAD'&&window.__kPos;var p=on?__kPos():'';
+ /* v430: ตัวคีย์ปิด setInterval ไว้ (KEYMODE) → ใช้ setTimeout วนเอง */ (function tick(){setTimeout(tick,300);try{var on=B.classList.contains('kon')&&typeof mode!=='undefined'&&mode==='LOAD'&&window.__kPos;var p=on?__kPos():'';
   if(p!==lastP){lastP=p;if(p&&window.__autoBay)__autoBay(+p.slice(0,2))}
-  var cur=document.querySelectorAll('#p2d .cl.kbtgt'),c=p?cellOf(p):null;[].forEach.call(cur,function(x){if(x!==c)x.classList.remove('kbtgt')});if(c&&!c.classList.contains('kbtgt'))c.classList.add('kbtgt')}catch(e){}},300);
+  var cur=document.querySelectorAll('#p2d .cl.kbtgt'),c=p?cellOf(p):null;[].forEach.call(cur,function(x){if(x!==c)x.classList.remove('kbtgt')});if(c&&!c.classList.contains('kbtgt'))c.classList.add('kbtgt')}catch(e){}})();
 }catch(e){console.warn('v429',e)}})();
+
+/* v430: (1) LOAD ข้อ 4 FINAL / ตัวคีย์ LOAD — ชี้ช่องแปลนไม่บอกเบอร์ตู้ ยกเว้นตู้ที่คีย์แล้ว (2) ลิสต์เลือกเบอร์ตู้ ป้ายตรงแนวเดียวกัน + POD สีตามพอร์ต */
+;(function(){try{
+ if(window.__V430)return;window.__V430=1;
+ var ctx=function(){try{if(typeof mode==='undefined'||mode!=='LOAD')return false;if(window.KEYMODE||document.body.classList.contains('kon'))return true;return !!(window.__lpTally&&__lpTally())}catch(e){return false}};
+ window.__noNum=function(d){return ctx()&&!(d&&d.on)};
+ var isNo=function(t){t=String(t||'').trim();return /^[A-Z]{4}\s?\d{6,7}$/i.test(t)||/^CELL\d+$/i.test(t)};
+ window.__tipTx=function(el){var t=el&&el.dataset?el.dataset.tip:'';try{if(!t||!el.matches||!el.matches('#p2d .cl.f')||el.classList.contains('dn')||!ctx())return t;var L=String(t).split('\n');if(isNo(L[0]))L.shift();return L.join('\n')}catch(e){return t}};
+ var txc=function(h){try{var v=parseInt(String(h).replace('#',''),16);if(isNaN(v))return '#fff';var r=v>>16&255,g=v>>8&255,b=v&255;return (r*299+g*587+b*114)/1000>150?'#111':'#fff'}catch(e){return '#fff'}};
+ var pcol=function(p){p=String(p||'').toUpperCase().trim();if(!p)return '';try{if(window.__portCol)return __portCol(p)}catch(e){}try{var o=JSON.parse(localStorage.getItem('stow_p2s')||'{}');return (o&&o.pc&&o.pc[p])||''}catch(e){return ''}};
+ var lab=function(s){return String(s.textContent||'').trim().split(/\s+/)[0].toUpperCase()};
+ window.__kcsAlign=function(ls){if(!ls)return;var its=[].slice.call(ls.querySelectorAll('.kit'));if(!its.length)return;
+  var fit=function(els){els=els.filter(Boolean);if(!els.length)return;els.forEach(function(e){e.style.minWidth='';e.style.display='inline-block';e.style.boxSizing='border-box'});var m=0;els.forEach(function(e){m=Math.max(m,e.getBoundingClientRect().width)});if(m)els.forEach(function(e){e.style.minWidth=Math.ceil(m)+'px'})};
+  fit(its.map(function(i){return i.querySelector('.kno')}));
+  /* ลำดับหัวข้อ (SIZE BAY VGM POD …) ตามที่ตั้งไว้ · แถวไหนไม่มีค่า = ช่องว่างกันที่ไว้ ให้ทุกหัวข้อตรงแนวเดียวกัน */
+  var ord=[];its.forEach(function(i){var prev=-1;[].forEach.call(i.querySelectorAll('.kcs>span:not(.kph)'),function(s){var k=lab(s),j=ord.indexOf(k);if(j<0){ord.splice(prev+1,0,k);j=prev+1}prev=j})});
+  var cols=ord.map(function(){return []});
+  its.forEach(function(i){var w=i.querySelector('.kcs');if(!w)return;var m={};[].forEach.call(w.querySelectorAll('span'),function(s){if(s.classList.contains('kph'))s.remove();else m[lab(s)]=s});
+   ord.forEach(function(k,j){var s=m[k];if(!s){s=document.createElement('span');s.className='kph';s.style.visibility='hidden';s.textContent=k}w.appendChild(s);cols[j].push(s);
+    if(!s.classList.contains('kph')){s.style.textAlign='center';if(k==='POD'){var c=pcol(s.textContent.trim().replace(/^POD\s+/i,''));if(c){s.style.background=c;s.style.color=txc(c);s.style.borderColor=c}}}})});
+  cols.forEach(fit)};
+}catch(e){console.warn('v430',e)}})();
 </script></body></html>
