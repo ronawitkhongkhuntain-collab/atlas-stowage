@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v448</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v449</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -6010,9 +6010,9 @@ const KBT=[
 
 // ---------- settings (auto-saved; the confirm button also saves + toasts) ----------
 const DEF={mdc:{},mdg:1,theme:'neon',kbt:'glass',z:1,kz:1,layout:'one',hideTr:0,hideSe:0,sealKb:'en',rmKb:'th',anim:1,fs:1,tab:'KEY',crane:'30',start:0,pv:0,pd:'v',pr:.45,dash:1,dTru:1,ep:'',ek:'',who:'',bg:'wave',wInfo:0,dc:['sz','loc','bay','fe','wg','opr','pod','note'],dp:['sz','bay','wg','pod'],de:['loc','wg'],pkh:0,pko:100,clk:1,cc:'th',cs:1,cd:1,eco:0,fx:{}};
-const dcOf=g=>{const v=S[g];if(Array.isArray(v))return v;const b=(S.dc||[]).slice();return g==='dcL'?b.filter(k=>k!=='loc'):b};const S=Object.assign({},DEF,LSg('stow_keycfg',{}),LSg('stow_keyset',{}));
+const dcOf=g=>{const v=S[g];if(Array.isArray(v))return v;const b=(S.dc||[]).slice();return g==='dcL'?b.filter(k=>k!=='loc'):b};const S=Object.assign({},DEF,LSg('stow_keycfg',{}),(()=>{const o=LSg('stow_keyset',{})||{},u=LSg('stow_keyset_u',null);if(!u||typeof u!=='object')return o;const r=Object.assign({},o,u);['tab','crane','start','ep','ek'].forEach(k=>{if(k in o)r[k]=o[k];else delete r[k]});return r})());
 {const C=window.KEY_CONFIG||{};if(/^https?:\/\//i.test(C.ep||'')&&(C.force||!S.ep))S.ep=String(C.ep).trim();if(C.ek&&(C.force||!S.ek))S.ek=String(C.ek);if(C.force){if(C.tab)S.tab=C.tab;if(C.crane)S.crane=String(C.crane)}}
-const saveS=()=>{LSs('stow_keyset',S);LSs('stow_keycfg',{tab:S.tab,crane:S.crane,start:S.start})};
+const saveS=()=>{LSs('stow_keyset',S);try{const u=Object.assign({},S);['tab','crane','start','ep','ek'].forEach(k=>delete u[k]);LSs('stow_keyset_u',u)}catch(e){}LSs('stow_keycfg',{tab:S.tab,crane:S.crane,start:S.start})};
 const __QCID=(()=>{try{const o=JSON.parse(localStorage.getItem('atl_call')||'null');return(o&&o.id)?String(o.id):'sheet'}catch(e){return 'sheet'}})();const Q=(()=>{let raw=LSg('stow_keyq',[]),X=LSg('stow_keyq_x',[]);if(!Array.isArray(raw))raw=[];if(!Array.isArray(X))X=[];const all=raw.concat(X),mine=[],oth=[];all.forEach(q=>{if(!q)return;if(!q.cid&&q.sent)return;(q.cid&&String(q.cid)===__QCID?mine:oth).push(q)});const seen=new Set();const m2=mine.filter(q=>{const k=q.id||JSON.stringify(q);if(seen.has(k))return false;seen.add(k);return true});try{localStorage.setItem('stow_keyq_x',JSON.stringify(oth.slice(-300)))}catch(e){}try{localStorage.setItem('stow_keyq',JSON.stringify(m2))}catch(e){}window.__kqForeign=oth.filter(q=>!q.sent).length;return m2})();
 const isLoadTab=()=>/^KEY LOAD /.test(S.tab||'');window.__kLoadTab=isLoadTab;const TABCR={'KEY':'30','KEY A':'29','KEY B':'20','KEY C':'19','KEY LOAD A':'30','KEY LOAD B':'29','KEY LOAD C':'20','KEY LOAD D':'19'};window.__KTABCR=TABCR;
 let F,sheetEl,toastT,page=1,kbm=null;
@@ -6539,7 +6539,7 @@ const nk=new Map();j.keyed.forEach(o=>nk.set(o.box,o));
  if(sig!==SRV.sig){SRV.sig=sig;applyKeyed();LSs('stow_keyq',Q);render();if(PKR)PKR.redraw();if(BDO)bigDash(1)}else if(takenNow())render()}
 function pollLoop(){clearTimeout(SRV.t);SRV.t=setTimeout(()=>{if(!document.hidden)poll();pollLoop()},S.eco?15000:5000)}
 // v154: รับตู้ที่เครื่องอื่นเพิ่งคีย์จาก Supabase ทันที (v150) → หายจากรายการของทุกคน ไม่ต้องรอชีต
-window.__kSbDel=function(b){try{b=String(b||'').toUpperCase();if(!b)return;SRV.keyed.delete(b);{let ch=0;for(let i=Q.length-1;i>=0;i--)if(String(Q[i].box||'').toUpperCase()===b&&Q[i].sent){Q.splice(i,1);ch=1}if(ch)LSs('stow_keyq',Q)}(R.rel=R.rel||new Set()).add(b);try{if(typeof mode!=='undefined'&&mode==='LOAD'&&typeof data!=='undefined'&&Array.isArray(data)&&data.some(x=>x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done))){const nd=data.filter(x=>!(x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done)));window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}else D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false;if(typeof mode!=='undefined'&&mode==='LOAD')d.on=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}SRV.sig='';applyKeyed();render();if(PKR)PKR.redraw();if(BDO)bigDash(1);try{window.__dashKick&&__dashKick()}catch(e){}try{typeof render2D==='function'&&render2D()}catch(e){}}catch(e){console.warn('kSbDel',e)}};
+window.__kSbDel=function(b){try{b=String(b||'').toUpperCase();if(!b)return;SRV.keyed.delete(b);try{if(typeof DK!=='undefined'&&DK.ever)[...DK.ever].forEach(k=>{if(String(k).toUpperCase().indexOf(b)===0)DK.ever.delete(k)})}catch(e){}try{if(typeof mode!=='undefined'&&mode==='DISCH'&&typeof data!=='undefined'&&Array.isArray(data)&&data.some(x=>x&&String(x.no||'').toUpperCase()===b&&x.done)){const nd=data.map(x=>x&&String(x.no||'').toUpperCase()===b&&x.done?Object.assign({},x,{done:false,on:false,keyed:false,dk:undefined}):x);window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}}catch(e){}{let ch=0;for(let i=Q.length-1;i>=0;i--)if(String(Q[i].box||'').toUpperCase()===b&&Q[i].sent){Q.splice(i,1);ch=1}if(ch)LSs('stow_keyq',Q)}(R.rel=R.rel||new Set()).add(b);try{if(typeof mode!=='undefined'&&mode==='LOAD'&&typeof data!=='undefined'&&Array.isArray(data)&&data.some(x=>x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done))){const nd=data.filter(x=>!(x&&String(x.no||'').toUpperCase()===b&&(x.keyed||x.done)));window.__SILENT=1;try{applyData(nd,false)}finally{window.__SILENT=0}}else D().forEach(d=>{if(d&&d.no===b){d.done=false;d.keyed=false;if(typeof mode!=='undefined'&&mode==='LOAD')d.on=false}});if(R.keyed&&R.keyed.delete)R.keyed.delete(b)}catch(e){}SRV.sig='';applyKeyed();render();if(PKR)PKR.redraw();if(BDO)bigDash(1);try{window.__dashKick&&__dashKick()}catch(e){}try{typeof render2D==='function'&&render2D()}catch(e){}}catch(e){console.warn('kSbDel',e)}};
 window.__kSb=function(ev){try{const b=String(ev&&ev.box||'').toUpperCase();if(!b||SRV.keyed.has(b))return;SRV.keyed.set(b,{box:b,item:+ev.item||0,truck:String(ev.truck||''),crane:String(ev.crane||''),sb:Date.now(),loc:String(ev.loc||''),tab:String(ev.tab||'')});applyKeyed();{const tk=!!takenNow();if(tk&&!SRV.tk)kbClose();SRV.tk=tk}render();if(PKR)PKR.redraw();if(BDO)bigDash(1)}catch(e){console.warn('kSb',e)}};
 
 // ---------- Bay plan pane (reuses the app's own 2D bay cards, cards-only, low fps) ----------
@@ -6783,11 +6783,11 @@ function elSel(root){const ls=$('#kel',root);if(!ls)return;let sel=new Set(),dra
 async function delMulti(els){const L=els.map(e=>({l:e.dataset.l,s:+e.dataset.s,t:e.dataset.t||'',box:String((e.querySelector('b')||{}).textContent||'').trim()}));if(!L.length)return;
  if(!confirm('ลบ '+L.length+' ตู้ ออกจากรายการที่คีย์?\n'+L.slice(0,12).map(x=>x.box).join(', ')+(L.length>12?' …':'')+'\n\nตู้เหล่านี้จะกลับไปให้ทุกคนเลือกได้อีกครั้ง'))return;
  if(L.some(x=>!x.l)&&!navigator.onLine){toast('ต้องต่อเน็ตก่อน ถึงจะลบรายการที่ส่งเข้าระบบแล้วได้');return}
- let ok=0;const bad=[];toast('กำลังลบ '+L.length+' ตู้…');
+ let ok=0;const bad=[];toast('กำลังลบ '+L.length+' ตู้…');L.forEach(x=>{if(!x.l){try{window.__kSbDel&&__kSbDel(x.box)}catch(e){}}});
  for(const x of L){if(x.l){const i=Q.findIndex(q=>q.id===x.l);if(i>=0){Q.splice(i,1);ok++}continue}
   try{const j=await call('delete',{item:x.s,note:'ลบโดยผู้ใช้ (ลบหลายตู้)',tab:x.t});if(j&&j.ok){ok++;try{window.__kSbDel&&__kSbDel(x.box)}catch(e){}}else bad.push(x.box)}catch(e){bad.push(x.box)}}
  LSs('stow_keyq',Q);logEv('bad','ลบหลายตู้ '+ok+' ตู้'+(bad.length?' · ไม่สำเร็จ '+bad.join(', '):''),'ผู้ใช้ลบเอง');
- render();editList();try{window.__dashKick&&__dashKick()}catch(e){}
+ render();editList();try{window.__dashKick&&__dashKick()}catch(e){}if(bad.length){try{poll()}catch(e){}}
  toast(bad.length?'ลบแล้ว '+ok+' ตู้ · ไม่สำเร็จ '+bad.length+' ตู้ ('+bad.join(', ')+')':'✔ ลบแล้ว '+ok+' ตู้ — กลับมาให้ทุกคนเลือกได้')}
 async function editItem(ref){
  let cols,item,q=null,orig;
@@ -6822,7 +6822,7 @@ async function editItem(ref){
    logEv('info','แก้ไขลำดับ '+item+' ในชีต — '+note,'ผู้ใช้แก้ไข');cl();toast('✔ อัปเดตชีตแล้ว — ทุกเครื่องจะเห็นภายในไม่กี่วินาที');try{if(j.box&&String(j.box).toUpperCase()!==String(orig.B).toUpperCase())window.__kSbDel&&__kSbDel(orig.B)}catch(e){}poll()};
   $('#edl',sheetEl).onclick=async()=>{if(!confirm('ลบลำดับ '+item+' ('+orig.B+') ออกจากรายการที่คีย์?\nตู้นี้จะกลับไปให้ทุกคนเลือกได้อีกครั้ง'))return;
    if(q){const i=Q.indexOf(q);if(i>=0)Q.splice(i,1);LSs('stow_keyq',Q);logEv('bad','ลบรายการที่ยังไม่ส่ง ลำดับ '+item+' ('+orig.B+')','ผู้ใช้ลบเอง');cl();render();return}
-   const j=await call('delete',{item,note:'ลบโดยผู้ใช้',tab:ref.t});if(!j||!j.ok){em('⛔ '+((j&&(j.msg||j.err))||'ติดต่อชีตไม่ได้'));return}
+   try{window.__kSbDel&&__kSbDel(orig.B)}catch(e){}const j=await call('delete',{item,note:'ลบโดยผู้ใช้',tab:ref.t});if(!j||!j.ok){try{poll()}catch(e){}em('⛔ '+((j&&(j.msg||j.err))||'ติดต่อชีตไม่ได้'));return}
    logEv('bad','ลบลำดับ '+item+' ('+orig.B+') ออกจากชีต — ตู้กลับมาให้เลือกได้','ผู้ใช้ลบเอง');cl();toast('ลบแล้ว — ตู้กลับมาให้ทุกคนเลือกได้');try{window.__kSbDel&&__kSbDel(orig.B)}catch(e){}try{window.__dashKick&&__dashKick()}catch(e){}poll()};
   sheetEl.onclick=e=>{if(e.target===sheetEl)cl()}};
  wire()}
@@ -21917,6 +21917,30 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  document.addEventListener('click',function(e){var t=e.target&&e.target.closest&&e.target.closest('#ksv');if(!t||!window.__kApi)return;try{var F=__kApi.F(),box=F.box,pos=String(F.pos||'').replace(/\D/g,''),ld=__kApi.isLoad();if(!box)return;
    [30,120,400].forEach(function(ms){later(function(){if(qHas(box)&&!OPT.some(function(o){return o.box===box})){OPT.push({box:box,pos:pos,ld:ld,at:Date.now()});oPaint()}},ms)})}catch(x){}},true);
 
+
+ /* ---------- (6) v449: เสียงกดคีย์บอร์ดในหน้าคีย์ (เลือกได้ในตั้งค่าคีย์) ---------- */
+ var SN=[['off','🔇 ปิดเสียง'],['click','คลิก'],['tick','ติ๊ก (เบา)'],['tap','แตะนุ่ม'],['pop','ป๊อป'],['bubble','ฟองน้ำ'],['wood','ไม้เคาะ'],['type','พิมพ์ดีด'],['mech','คีย์บอร์ดเมคานิคอล'],['beep','บี๊บ'],['digital','ดิจิทัล'],['chime','กระดิ่ง'],['bell','ระฆังเล็ก'],['drop','หยดน้ำ'],['laser','เลเซอร์'],['coin','เหรียญ'],['piano','เปียโน'],['marimba','มาริมบา'],['drum','กลอง'],['snap','ดีดนิ้ว'],['game','เกม 8 บิต'],['soft','ซอฟต์']];
+ var sndK='stow_kbsnd',volK='stow_kbvol';var sGet=function(){try{return localStorage.getItem(sndK)||'off'}catch(e){return'off'}},vGet=function(){var v=0.6;try{v=+(localStorage.getItem(volK)||0.6)}catch(e){}return isFinite(v)?v:0.6};
+ var AC=null;var ac=function(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+ var tone=function(c,t0,f,d,type,g,f2){var o=c.createOscillator(),a=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0.0001,t0);a.gain.exponentialRampToValueAtTime(g,t0+0.004);a.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(a);a.connect(c.destination);o.start(t0);o.stop(t0+d+0.02)};
+ var noise=function(c,t0,d,g,hp){var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||1500;var a=c.createGain();a.gain.value=g;s.connect(f);f.connect(a);a.connect(c.destination);s.start(t0)};
+ var play=window.__kbSnd=function(k){k=k||sGet();if(k==='off')return;var c=ac();if(!c)return;var t=c.currentTime+0.001,v=vGet();if(v<=0)return;var G=function(x){return Math.max(0.0002,x*v)};
+  switch(k){case'click':noise(c,t,0.03,G(0.5),2500);break;case'tick':tone(c,t,2600,0.025,'square',G(0.08));break;case'tap':tone(c,t,420,0.06,'sine',G(0.35),260);break;case'pop':tone(c,t,900,0.07,'sine',G(0.35),200);break;
+   case'bubble':tone(c,t,300,0.12,'sine',G(0.3),900);break;case'wood':tone(c,t,780,0.06,'triangle',G(0.4),620);noise(c,t,0.02,G(0.15),3000);break;case'type':noise(c,t,0.045,G(0.6),1200);tone(c,t,180,0.03,'square',G(0.08));break;
+   case'mech':noise(c,t,0.02,G(0.55),3500);noise(c,t+0.035,0.03,G(0.35),900);break;case'beep':tone(c,t,1000,0.08,'square',G(0.12));break;case'digital':tone(c,t,1500,0.04,'square',G(0.1));tone(c,t+0.045,2200,0.04,'square',G(0.08));break;
+   case'chime':tone(c,t,1320,0.35,'sine',G(0.25));tone(c,t,1980,0.25,'sine',G(0.12));break;case'bell':tone(c,t,2093,0.4,'triangle',G(0.2));break;case'drop':tone(c,t,1400,0.12,'sine',G(0.3),500);break;case'laser':tone(c,t,1800,0.12,'sawtooth',G(0.08),300);break;
+   case'coin':tone(c,t,988,0.06,'square',G(0.1));tone(c,t+0.06,1319,0.18,'square',G(0.1));break;case'piano':tone(c,t,523,0.35,'triangle',G(0.3));tone(c,t,1046,0.2,'sine',G(0.08));break;case'marimba':tone(c,t,660,0.25,'sine',G(0.4),640);break;
+   case'drum':tone(c,t,160,0.15,'sine',G(0.6),60);noise(c,t,0.05,G(0.2),800);break;case'snap':noise(c,t,0.02,G(0.7),4000);break;case'game':tone(c,t,660,0.05,'square',G(0.1));tone(c,t+0.05,880,0.06,'square',G(0.1));break;case'soft':tone(c,t,600,0.05,'sine',G(0.15));break}};
+ document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.closest&&e.target.closest('#kkb [data-k]');if(!b)return;try{play()}catch(x){}},true);
+ var setUI=function(){var sh=document.getElementById('ksh');if(!sh||!sh.classList.contains('set')||sh.querySelector('#v449snd')||!sh.querySelector('[data-m]'))return;var kp=sh.querySelector('.kp');if(!kp)return;var h4=kp.querySelector('h4');
+  var d=document.createElement('div');d.id='v449snd';d.style.cssText='margin:8px 0 10px;padding:10px;border-radius:12px;border:1px solid rgba(120,200,255,.35);background:rgba(20,50,90,.35)';
+  d.innerHTML='<div style="font-weight:800;margin-bottom:6px">🔊 เสียงกดคีย์บอร์ด</div><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><select id="v449s" style="flex:1;min-width:150px;padding:8px;border-radius:9px;font:inherit">'+SN.map(function(x){return'<option value="'+x[0]+'">'+x[1]+'</option>'}).join('')+'</select><button type="button" id="v449t" style="padding:8px 12px;border-radius:9px;font:inherit;font-weight:700">▶ ลองฟัง</button></div><div style="display:flex;gap:8px;align-items:center;margin-top:8px"><span>ความดัง</span><input id="v449v" type="range" min="0" max="1" step="0.05" style="flex:1"></div>';
+  if(h4&&h4.nextSibling)kp.insertBefore(d,h4.nextSibling);else kp.insertBefore(d,kp.firstChild);
+  var sel=d.querySelector('#v449s'),vol=d.querySelector('#v449v');sel.value=sGet();vol.value=vGet();
+  sel.onchange=function(){try{localStorage.setItem(sndK,sel.value)}catch(e){}play(sel.value)};vol.oninput=function(){try{localStorage.setItem(volK,vol.value)}catch(e){}};vol.onchange=function(){play()};d.querySelector('#v449t').onclick=function(){play(sel.value)}};
+ (function w(){var sh=document.getElementById('ksh');if(sh&&!sh.__v449){sh.__v449=1;new MutationObserver(setUI).observe(sh,{attributes:true,attributeFilter:['class'],childList:true})}later(w,sh?20000:1500)})();
+ /* ---------- (7) v449: เบอร์รถครบ 3 ตัว → ไปปุ่มเซฟอัตโนมัติ ---------- */
+ var trL=0;document.addEventListener('pointerdown',function(e){var b=e.target&&e.target.closest&&e.target.closest('#kkb [data-k]');if(!b||!window.__kApi)return;later(function(){try{if(__kApi.kbField()!=='trailer'){trL=0;return}var v=String(__kApi.F().trailer||'').replace(/\s/g,''),n=v.length;if(n===3&&trL<3){var ent=document.querySelector('#kkb [data-k="ent"]');if(ent){trL=3;try{ent.dispatchEvent(new PointerEvent('pointerdown',{bubbles:true,cancelable:true}))}catch(x){ent.dispatchEvent(new MouseEvent('pointerdown',{bubbles:true,cancelable:true}))}}}trL=n}catch(x){}},20)},true);
  /* ---------- (4) ล็อคเครนตามตาลี่ ---------- */
  var LK='atl_klock';
  var cid=function(){try{var c=JSON.parse(localStorage.getItem('atl_call')||'null');return c&&c.on&&c.id?String(c.id):null}catch(e){return null}};
@@ -21932,14 +21956,15 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  /* ปุ่มเลือกเครนทุกที่ (เมนูคีย์ในแอป / หน้าเลือกเครน) — กดเครนอื่นไม่ได้ */
  document.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#kmenu button');if(!b)return;var L=lockGet();if(!L)return;if(btnCr(b)!==L.crane){e.stopImmediatePropagation();e.preventDefault();toast('🔒 คุณถูกล็อคให้คีย์เครน '+L.crane+' เท่านั้น (ตั้งไว้ในตารางเรือ)')}},true);
  /* หน้าเลือกเครน: เหลือเฉพาะเครนของตัวเอง แล้วไปเครนนั้นทันที */
- var tgtMode=function(L){var m=String(L.mode||'').toUpperCase();if(m==='DISCH'||m==='LOAD')return m;return(typeof mode!=='undefined'&&mode==='LOAD')?'LOAD':'DISCH'};
+ var tgtMode=function(L){return'DISCH'};
+ var oc=window.confirm;window.confirm=function(m){if(window.__v449skip&&/เข้าโหมดคีย์ข้อมูล/.test(String(m))){window.__v449skip=0;return true}return oc.apply(window,arguments)};
  var sheetFix=function(K,auto){var L=lockGet();if(!L||!K.classList.contains('on'))return;var bx=K.querySelector('.bx');if(!bx)return;
   var bs=[].slice.call(K.querySelectorAll('button.kb')),m=tgtMode(L),hit=null,any=0;
   bs.forEach(function(b){var ok=btnCr(b)===L.crane;b.style.display=ok?'':'none';if(ok){any=1;if((btnLd(b)?'LOAD':'DISCH')===m)hit=b}});
   [].forEach.call(K.querySelectorAll('h6'),function(h){var n=h.nextElementSibling,vis=0;while(n&&n.tagName!=='H6'){if(n.classList&&n.classList.contains('kb')&&n.style.display!=='none')vis=1;n=n.nextElementSibling}h.style.display=vis?'':'none'});
   var nt=K.querySelector('.v445lk');if(!nt){nt=document.createElement('div');nt.className='v445lk';var h3=bx.querySelector('h3');if(h3&&h3.nextSibling)bx.insertBefore(nt,h3.nextSibling);else bx.appendChild(nt)}
   nt.textContent=any?('🔒 คุณถูกล็อคให้คีย์เครน '+L.crane+' (ตั้งไว้ในตารางเรือ) · เลือกเครนอื่นไม่ได้'):('🔒 คุณถูกล็อคให้คีย์เครน '+L.crane+' แต่ระบบคีย์ไม่มีเครนนี้ · แจ้งหัวหน้าให้แก้เลขเครนในตารางเรือ');
-  if(auto&&hit&&!K.__v445go){K.__v445go=1;later(function(){K.__v445go=0;if(K.classList.contains('on'))hit.click()},120)}};
+  if(auto&&hit&&!K.__v445go){K.__v445go=1;K.style.opacity='0';window.__v449skip=1;later(function(){K.__v445go=0;if(K.classList.contains('on'))hit.click();later(function(){K.style.opacity='';window.__v449skip=0},1500)},30)}};
  var obs=function(K){if(K.__v445o)return;K.__v445o=1;new MutationObserver(function(){if(!K.classList.contains('on')){K.__v445a=0;return}if(K.__v445a)return;K.__v445a=1;sheetFix(K,true);lockLoad().then(function(){sheetFix(K,false)})}).observe(K,{attributes:true,attributeFilter:['class'],childList:true})};
  var kick=function(K){if(K.classList.contains('on')&&!K.__v445a){K.__v445a=1;sheetFix(K,true);lockLoad().then(function(){sheetFix(K,false)})}};
  var obs0=obs;obs=function(K){obs0(K);kick(K)};
