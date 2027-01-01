@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v443</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v444</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -6013,7 +6013,7 @@ const DEF={mdc:{},mdg:1,theme:'neon',kbt:'glass',z:1,kz:1,layout:'one',hideTr:0,
 const dcOf=g=>{const v=S[g];if(Array.isArray(v))return v;const b=(S.dc||[]).slice();return g==='dcL'?b.filter(k=>k!=='loc'):b};const S=Object.assign({},DEF,LSg('stow_keycfg',{}),LSg('stow_keyset',{}));
 {const C=window.KEY_CONFIG||{};if(/^https?:\/\//i.test(C.ep||'')&&(C.force||!S.ep))S.ep=String(C.ep).trim();if(C.ek&&(C.force||!S.ek))S.ek=String(C.ek);if(C.force){if(C.tab)S.tab=C.tab;if(C.crane)S.crane=String(C.crane)}}
 const saveS=()=>{LSs('stow_keyset',S);LSs('stow_keycfg',{tab:S.tab,crane:S.crane,start:S.start})};
-const Q=LSg('stow_keyq',[]);
+const __QCID=(()=>{try{const o=JSON.parse(localStorage.getItem('atl_call')||'null');return(o&&o.id)?String(o.id):'sheet'}catch(e){return 'sheet'}})();const Q=(()=>{let raw=LSg('stow_keyq',[]),X=LSg('stow_keyq_x',[]);if(!Array.isArray(raw))raw=[];if(!Array.isArray(X))X=[];const all=raw.concat(X),mine=[],oth=[];all.forEach(q=>{if(!q)return;if(!q.cid&&q.sent)return;(q.cid&&String(q.cid)===__QCID?mine:oth).push(q)});const seen=new Set();const m2=mine.filter(q=>{const k=q.id||JSON.stringify(q);if(seen.has(k))return false;seen.add(k);return true});try{localStorage.setItem('stow_keyq_x',JSON.stringify(oth.slice(-300)))}catch(e){}try{localStorage.setItem('stow_keyq',JSON.stringify(m2))}catch(e){}window.__kqForeign=oth.filter(q=>!q.sent).length;return m2})();
 const isLoadTab=()=>/^KEY LOAD /.test(S.tab||'');window.__kLoadTab=isLoadTab;const TABCR={'KEY':'30','KEY A':'29','KEY B':'20','KEY C':'19','KEY LOAD A':'30','KEY LOAD B':'29','KEY LOAD C':'20','KEY LOAD D':'19'};window.__KTABCR=TABCR;
 let F,sheetEl,toastT,page=1,kbm=null;
 const R={dat:null,iso:null,remain:null,keyed:null,trucks:null,keyList:[],keyLast:0,n4:{},msg:'กำลังโหลดชีต…',ok:0};
@@ -6729,7 +6729,7 @@ function payload(){
  return P}
 function save(){if(takenNow()){toast('⛔ มีคนกดเบอร์ตู้นี้ไปแล้ว — เลือกเบอร์ใหม่');return}const m=missing();if(m.length){missWarn(m);return}{const n=rmNeed();if(n){rmWarn(n);return}}if(isLoadTab()&&F.box&&F.pos){try{const _b=info(F.box),_p=d6(F.pos);if(_b&&/^\d{6}$/.test(_p)){const _bg=_bgZ(_b.SZTY),_lg=_pLong(_p,_pSz());if(_bg&&!_lg){toast('❌ '+F.box+' เป็นตู้ยาว · ใส่ตำแหน่งตู้สั้น '+_p+' ไม่ได้');return}if(!_bg&&_lg){toast('❌ '+F.box+' เป็นตู้สั้น · ใส่ตำแหน่งตู้ยาว '+_p+' ไม่ได้');return}const _o=posOpts();if(_o.length&&!_o.some(x=>x.l===_p)){toast('❌ ตำแหน่ง '+_p+' ไม่ใช่ตำแหน่งของตู้นี้ในแปลน (POD / ขนาด ไม่ตรง)');return}}}catch(e){}}window.__rmW=null;
  const AS={box:F.box,pos:F.pos,r1:F.r1,r1c:F.r1c,r2:F.r2,r2b:F.r2b,r2c:F.r2c,r3:F.r3,r3c:F.r3c,r3w:F.r3w,tab:S.tab,crane:S.crane,load:isLoadTab(),info:info(F.box)};
- const P=payload(),item=P[0].val;Q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),tab:S.tab,row:item+1,item,box:F.box,at:Date.now(),cols:P});LSs('stow_keyq',Q);applyKeyed();logEv('info','คีย์ตู้ '+F.box+' ลำดับ '+item+' ลงชีต '+S.tab+' → เก็บเข้าคิว'+((S.ep||window.__SBK)?'':' (ยังไม่ได้ตั้งลิงก์ — ยังไม่ส่งเข้าชีต)'),'บันทึกโดยผู้คีย์');kbClose();setTimeout(()=>sync(),200);
+ const P=payload(),item=P[0].val;Q.push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,7),cid:__QCID,tab:S.tab,row:item+1,item,box:F.box,at:Date.now(),cols:P});LSs('stow_keyq',Q);applyKeyed();logEv('info','คีย์ตู้ '+F.box+' ลำดับ '+item+' ลงชีต '+S.tab+' → เก็บเข้าคิว'+((S.ep||window.__SBK)?'':' (ยังไม่ได้ตั้งลิงก์ — ยังไม่ส่งเข้าชีต)'),'บันทึกโดยผู้คีย์');kbClose();setTimeout(()=>sync(),200);
  toast((S.ep||window.__SBK)?'บันทึกลำดับ '+item+' แล้ว · กำลังส่ง':'⚠ เก็บในเครื่องเท่านั้น (ยังไม่ได้ตั้งลิงก์ชีต) ลำดับ '+item);reset();page=1;render();$('#ks').scrollTop=0;try{window.__asst&&__asst.saved(AS)}catch(e){}}
 
 
@@ -20118,7 +20118,7 @@ var z=ORD.indexOf(0),NR=ORD.length;
    ไม่เก็บ: รหัสเข้าระบบ, คิวคีย์ออฟไลน์, รหัสเครื่อง, แคชชั่วคราว */
 ;(function(){try{
  if(window.KEYMODE||window.__PREFS)return;window.__PREFS=1;
- var SKIP=[/^sb-/,/^stowtxt:/,/^atl_pic_/,/^sbv_/,/^atl_rob_/,/^atl_prefs_/,/^atl_me_cache$/,/^atl_lock/,/^sb_(q|ok|dev|off)$/,/^stow_(dev|keyq|keylog|keyset)$/,/^supabase/,/^debug/i,/^atl_kopen$/,/^atl_kdraft:/,/^atl_ktH$/,/^atl_asst/,/^stow_ai/,/^atl_talk/,/^atl_sheet_at$/];
+ var SKIP=[/^sb-/,/^stowtxt:/,/^atl_pic_/,/^sbv_/,/^atl_rob_/,/^atl_prefs_/,/^atl_me_cache$/,/^atl_lock/,/^sb_(q|ok|dev|off)$/,/^stow_(dev|keyq|keyq_x|keylog|keyset)$/,/^supabase/,/^debug/i,/^atl_kopen$/,/^atl_kdraft:/,/^atl_ktH$/,/^atl_asst/,/^stow_ai/,/^atl_talk/,/^atl_sheet_at$/];
  var MAXV=400000,MAXT=2500000,HN=4;
  var pend=0,LS=window.localStorage,uid=null,C=null,last='',at=0,busy=0,off=0,row0=null;
  var ok=function(k){for(var i=0;i<SKIP.length;i++)if(SKIP[i].test(k))return false;return true};
