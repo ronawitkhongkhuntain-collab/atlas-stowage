@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v441</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v442</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -12771,7 +12771,7 @@ setInterval3(()=>{try{if(dd&&(viewMode!=='3d'||(window.SEC&&SEC.on)||document.bo
  const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
  const st=document.createElement('style');st.textContent=
   '#p2z button#ldfd,#p2z button#ldbk,#p2z button#ldem{width:auto;white-space:nowrap;writing-mode:horizontal-tb!important;padding:6px 10px;font-size:13px;font-weight:700;background:#1d2a44!important;color:#fff!important;border:1px solid #7f9fe0!important;opacity:1!important;text-shadow:none!important;backdrop-filter:none!important;min-width:0;height:auto!important;border-radius:8px!important}#p2z button#ldbk.on,#p2z button#ldem.on{background:#1f7a46!important;border-color:#7dffb0!important}'
- +'body.ldfade #p2d .cl.f:not(.dn){opacity:.42;filter:grayscale(.3);outline:1px dashed rgba(140,150,160,.8);outline-offset:-2px}'
+ +'body.ldfade #p2d .cl.f:not(.dn){opacity:.42;filter:grayscale(.3)}'
  +'body.ld2on #p2d .cl.f.dn::after{content:"\\2714";position:absolute;right:1px;top:-1px;font-size:9px;line-height:10px;font-weight:700;color:#3ddc84;text-shadow:0 0 2px #000,0 0 3px #000;pointer-events:none;z-index:3}'
  +'body.ldblink:not(.ldfade) #p2d .cl.f.dn.ldlast{outline:3px solid var(--ldc,#3ddc84);outline-offset:-3px;animation:ldb var(--ldbs,1s) steps(1) infinite}'
  +'@keyframes ldb{0%,49%{outline-color:var(--ldc,#3ddc84)}50%,100%{outline-color:#fff}}'
