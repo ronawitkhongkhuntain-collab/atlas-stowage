@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v447</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v448</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -6753,7 +6753,7 @@ const parseV=(c,t)=>{t=String(t).trim();if(t==='')return'';
  if(TCOL.includes(c)){const m=t.match(/^(\d{1,2}):(\d{2})(?::(\d{2}))?$/);if(m)return +((+m[1]*3600+ +m[2]*60+(+m[3]||0))/86400).toFixed(10);return t}
  if(['K','S','AG'].includes(c)&&isFinite(+t))return +t;return t};
 function editList(){kbClose();sheetEl.classList.remove('set');
- const loc=Q.filter(q=>q.tab===S.tab&&!q.sent).slice().reverse(),srv=[...SRV.keyed.values()].sort((a,b)=>b.item-a.item);
+ const loc=Q.filter(q=>q.tab===S.tab&&!q.sent).slice().reverse(),srv=[...SRV.keyed.values()].filter(o=>o&&(o.tab?o.tab===S.tab:String(o.crane||'')===String(S.crane||''))).sort((a,b)=>b.item-a.item);
  const rows=(f)=>{f=String(f||'').toUpperCase().replace(/\s/g,'');const m=t=>!f||t.toUpperCase().replace(/\s/g,'').includes(f);
   const TOT=loc.length+srv.length,chp=b=>{try{const c=dchips(S.de,b);return c.length?'<small class="ech">'+c.map(esc).join(' · ')+'</small>':''}catch(e){return ''}};
   return loc.map((q,i)=>({q,n:TOT-i})).filter(z=>m(z.q.box+z.q.item)).map(z=>{const q=z.q;return '<div class="eit'+(q.rej?' rj':'')+'" data-l="'+q.id+'"><i class="en">'+z.n+'</i><b>'+esc(q.box)+'</b><em>ลำดับ '+q.item+' · '+(q.rej?'⛔ '+esc(q.rej):'⏳ รอส่ง')+'</em>'+chp(q.box)+'</div>'}).join('')+
