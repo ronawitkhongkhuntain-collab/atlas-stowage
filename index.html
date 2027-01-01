@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v450</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v451</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -9838,11 +9838,11 @@ window.NPD={"cells":{"S1":[1838,460,1710,460,1582,460,1454,460,1326,460,1198,460
  // 1) track every AudioContext; block resume while in 2D
  const CT=window.__ACS=window.__ACS||[];
  try{['AudioContext','webkitAudioContext'].forEach(n=>{const A=window[n];if(!A||A.__w)return;
-  const W=function(...a){const c=new A(...a);CT.push(c);if(is2d())try{c.suspend()}catch(e){};return c};
+  const W=function(...a){const c=new A(...a);if(window.__acFree){c.__free=1;return c}CT.push(c);if(is2d())try{c.suspend()}catch(e){};return c};
   W.prototype=A.prototype;W.__w=1;window[n]=W});
   const P=(window.BaseAudioContext||window.AudioContext.prototype.constructor).prototype||AudioContext.prototype;
   const pr=AudioContext.prototype.resume;
-  AudioContext.prototype.resume=function(){if(is2d())return Promise.resolve();return pr.apply(this,arguments)};
+  AudioContext.prototype.resume=function(){if(is2d()&&!this.__free)return Promise.resolve();return pr.apply(this,arguments)};
  }catch(e){console.warn('v104 audio',e)}
  // 2) silence sound triggers while in 2D (so nothing is queued and bursts out later)
  ['sndLatch','sndClack','sndAlarm','sndThunder','sndBeep','ufoHum','horn'].forEach(n=>{try{const f=window[n];if(typeof f!=='function'||f.__w)return;const w=function(){if(is2d())return;return f.apply(this,arguments)};w.__w=1;window[n]=w}catch(e){}});
@@ -21921,7 +21921,7 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  /* ---------- (6) v449: เสียงกดคีย์บอร์ดในหน้าคีย์ (เลือกได้ในตั้งค่าคีย์) ---------- */
  var SN=[['off','🔇 ปิดเสียง'],['click','คลิก'],['tick','ติ๊ก (เบา)'],['tap','แตะนุ่ม'],['pop','ป๊อป'],['bubble','ฟองน้ำ'],['wood','ไม้เคาะ'],['type','พิมพ์ดีด'],['mech','คีย์บอร์ดเมคานิคอล'],['beep','บี๊บ'],['digital','ดิจิทัล'],['chime','กระดิ่ง'],['bell','ระฆังเล็ก'],['drop','หยดน้ำ'],['laser','เลเซอร์'],['coin','เหรียญ'],['piano','เปียโน'],['marimba','มาริมบา'],['drum','กลอง'],['snap','ดีดนิ้ว'],['game','เกม 8 บิต'],['soft','ซอฟต์']];
  var sndK='stow_kbsnd',volK='stow_kbvol';var sGet=function(){try{return localStorage.getItem(sndK)||'off'}catch(e){return'off'}},vGet=function(){var v=0.6;try{v=+(localStorage.getItem(volK)||0.6)}catch(e){}return isFinite(v)?v:0.6};
- var AC=null;var ac=function(){try{if(!AC)AC=new(window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();return AC}catch(e){return null}};
+ var AC=null;var ac=function(){try{if(!AC){window.__acFree=1;try{AC=new(window.AudioContext||window.webkitAudioContext)()}finally{window.__acFree=0}AC.__free=1}if(AC.state!=='running'){try{AC.resume()}catch(e){}}return AC}catch(e){return null}};
  var tone=function(c,t0,f,d,type,g,f2){var o=c.createOscillator(),a=c.createGain();o.type=type||'sine';o.frequency.setValueAtTime(f,t0);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t0+d);a.gain.setValueAtTime(0.0001,t0);a.gain.exponentialRampToValueAtTime(g,t0+0.004);a.gain.exponentialRampToValueAtTime(0.0001,t0+d);o.connect(a);a.connect(c.destination);o.start(t0);o.stop(t0+d+0.02)};
  var noise=function(c,t0,d,g,hp){var n=Math.floor(c.sampleRate*d),b=c.createBuffer(1,n,c.sampleRate),x=b.getChannelData(0);for(var i=0;i<n;i++)x[i]=(Math.random()*2-1)*Math.pow(1-i/n,3);var s=c.createBufferSource();s.buffer=b;var f=c.createBiquadFilter();f.type='highpass';f.frequency.value=hp||1500;var a=c.createGain();a.gain.value=g;s.connect(f);f.connect(a);a.connect(c.destination);s.start(t0)};
  var play=window.__kbSnd=function(k){k=k||sGet();if(k==='off')return;var c=ac();if(!c)return;var t=c.currentTime+0.001,v=vGet();if(v<=0)return;var G=function(x){return Math.max(0.0002,x*v)};
