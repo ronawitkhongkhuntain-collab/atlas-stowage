@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v442</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v443</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -18932,11 +18932,11 @@ var CUR=AC(),LIVE=(window.__SBCFG&&window.__SBCFG.call)||null;
 /* ล้างข้อความชีทที่แคชไว้ตอนสลับแหล่งข้อมูล — กันข้อมูลลำเก่าโผล่ในลำใหม่ */
 function clearTxt(){try{Object.keys(localStorage).filter(function(k){return k.indexOf('stowtxt:')===0}).forEach(function(k){localStorage.removeItem(k)})}catch(e){}}
 function setShip(cid,d){try{if(d&&d.data&&d.data.bays)localStorage.setItem('atl_call_ship',JSON.stringify(Object.assign({},d.data,{__call:cid,__id:d.id,__name:d.name})));else localStorage.removeItem('atl_call_ship')}catch(e){}}
-function useCall(c,after){try{localStorage.setItem('atl_call',JSON.stringify({id:c.id,on:1,vessel:c.vessel_name,voy_in:c.voy_in||'',voy_out:c.voy_out||'',design_id:c.design_id||null,at:Date.now()}));if(after)localStorage.setItem('atl_after',after)}catch(e){}
+function useCall(c,after){try{localStorage.removeItem('atl_sheet_at');localStorage.setItem('atl_call',JSON.stringify({id:c.id,on:1,vessel:c.vessel_name,voy_in:c.voy_in||'',voy_out:c.voy_out||'',design_id:c.design_id||null,at:(window.__acLow?1:Date.now())}));window.__acLow=0;if(after)localStorage.setItem('atl_after',after)}catch(e){}
  if(LIVE===c.id){if(after==='key')openKey();return}
  /* แบบเรือของลำนี้ → แปลน 2D ใช้แบบนี้ (ไม่มีแบบเรือ = ใช้แบบเดิม) */
  clearTxt();(c.design_id?design(c.design_id):Promise.resolve(null)).then(function(d){setShip(c.id,d)}).catch(function(){}).then(function(){location.reload()})}
-function useSheet(){try{localStorage.removeItem('atl_call');localStorage.removeItem('atl_after');localStorage.removeItem('atl_call_ship')}catch(e){}clearTxt();location.reload()}
+function useSheet(){try{localStorage.setItem('atl_sheet_at',String(Date.now()));localStorage.removeItem('atl_call');localStorage.removeItem('atl_after');localStorage.removeItem('atl_call_ship')}catch(e){}clearTxt();location.reload()}
 function openKey(){try{localStorage.removeItem('atl_after')}catch(e){}var n=0,go=function(){if(window.ATLHOME&&ATLHOME.key&&document.getElementById('kmenu')){try{window.OPS&&OPS.close();ATLHOME.show(true);ATLHOME.key()}catch(e){}return}if(++n<200)setTimeout(go,100)};go()}
 function pill(){if(!CUR||!LIVE||document.getElementById('atSrc'))return;var host=$('atNet')&&$('atNet').parentNode;var b=document.createElement('button');b.id='atSrc';b.type='button';
  b.style.cssText='flex:none!important;width:auto!important;margin:0 8px;padding:5px 10px;border-radius:20px;border:1px solid #4ee0a6;background:#0d3326;color:#bff7df;font:700 12px system-ui,"Noto Sans Thai",sans-serif;cursor:pointer;white-space:nowrap;max-width:46vw;overflow:hidden;text-overflow:ellipsis';
@@ -20118,7 +20118,7 @@ var z=ORD.indexOf(0),NR=ORD.length;
    ไม่เก็บ: รหัสเข้าระบบ, คิวคีย์ออฟไลน์, รหัสเครื่อง, แคชชั่วคราว */
 ;(function(){try{
  if(window.KEYMODE||window.__PREFS)return;window.__PREFS=1;
- var SKIP=[/^sb-/,/^stowtxt:/,/^atl_pic_/,/^sbv_/,/^atl_rob_/,/^atl_prefs_/,/^atl_me_cache$/,/^atl_lock/,/^sb_(q|ok|dev|off)$/,/^stow_(dev|keyq|keylog|keyset)$/,/^supabase/,/^debug/i,/^atl_kopen$/,/^atl_kdraft:/,/^atl_ktH$/,/^atl_asst/,/^stow_ai/,/^atl_talk/];
+ var SKIP=[/^sb-/,/^stowtxt:/,/^atl_pic_/,/^sbv_/,/^atl_rob_/,/^atl_prefs_/,/^atl_me_cache$/,/^atl_lock/,/^sb_(q|ok|dev|off)$/,/^stow_(dev|keyq|keylog|keyset)$/,/^supabase/,/^debug/i,/^atl_kopen$/,/^atl_kdraft:/,/^atl_ktH$/,/^atl_asst/,/^stow_ai/,/^atl_talk/,/^atl_sheet_at$/];
  var MAXV=400000,MAXT=2500000,HN=4;
  var pend=0,LS=window.localStorage,uid=null,C=null,last='',at=0,busy=0,off=0,row0=null;
  var ok=function(k){for(var i=0;i<SKIP.length;i++)if(SKIP[i].test(k))return false;return true};
@@ -20129,8 +20129,14 @@ var z=ORD.indexOf(0),NR=ORD.length;
  var setAt=function(t){at=t;try{LS.setItem(key(),String(t))}catch(e){}};
  var norm=function(d){d=d||{};if(d.__v===2)return d;return{__v:2,cur:d,hist:[]}};
  var nk=function(o){return Object.keys(o||{}).length};
- var apply=function(d){var n=0,cur=snap();Object.keys(d).forEach(function(k){if(!ok(k))return;if(cur[k]!==d[k]){try{LS.setItem(k,d[k]);n++}catch(e){}}});
-  Object.keys(cur).forEach(function(k){if(!(k in d)){try{LS.removeItem(k);n++}catch(e){}}});try{for(var i=LS.length-1;i>=0;i--){var x=LS.key(i);if(x&&x.indexOf('stowtxt:')===0)LS.removeItem(x)}}catch(e){}return n};
+ /* v443: ลำที่ใช้อยู่ (atl_call) — ใช้ "ที่เลือกล่าสุด" เท่านั้น · ไม่ลบลำของเครื่องนี้เพราะเครื่องอื่นไม่มี (เดิม: เครื่องที่ไม่มีลำ/ใช้ชีทเดิม ทำให้เครื่องอื่นหลุดไปใช้ชีทเดิม = ข้อมูลเรือลำอื่น + ตู้ที่คีย์ของลำอื่น) */
+ var CK={atl_call:1,atl_call_ship:1,atl_after:1};
+ var cAt=function(v){try{var o=JSON.parse(v||'null');return o&&o.id?(+o.at||1):0}catch(e){return 0}};
+ var apply=function(d){var n=0,cur=snap();
+  var rc=d.atl_call,lc=LS.getItem('atl_call'),sh=+(LS.getItem('atl_sheet_at')||0),rAt=cAt(rc),lAt=cAt(lc),take=!!(rc&&rAt>lAt&&rAt>sh);
+  if(take){try{var ro=JSON.parse(rc),lo=JSON.parse(lc||'null');if(!lo||lo.id!==ro.id||rc!==lc){LS.setItem('atl_call',rc);n++;if(d.atl_call_ship!=null){if(LS.getItem('atl_call_ship')!==d.atl_call_ship){LS.setItem('atl_call_ship',d.atl_call_ship);n++}}else if(!lo||lo.id!==ro.id){LS.removeItem('atl_call_ship')}}}catch(e){}}
+  Object.keys(d).forEach(function(k){if(!ok(k)||CK[k])return;if(cur[k]!==d[k]){try{LS.setItem(k,d[k]);n++}catch(e){}}});
+  Object.keys(cur).forEach(function(k){if(CK[k])return;if(!(k in d)){try{LS.removeItem(k);n++}catch(e){}}});try{for(var i=LS.length-1;i>=0;i--){var x=LS.key(i);if(x&&x.indexOf('stowtxt:')===0)LS.removeItem(x)}}catch(e){}return n};
  var reload=function(){var g='atl_prefs_rl',c=0;try{c=+(sessionStorage.getItem(g)||0)}catch(e){}if(c<3){try{sessionStorage.setItem(g,String(c+1))}catch(e){}location.reload()}};
  var bad=function(r){var m=(r&&r.error&&r.error.message)||'';if(/user_prefs|relation|schema cache|does not exist|42P01/i.test(m)){off=1;note('⚠ การตั้งค่าข้ามเครื่องยังไม่เปิด · ต้องรันไฟล์ atlas_supabase_v7.sql ใน Supabase ก่อน (ตอนนี้ค่าจะอยู่แค่เครื่องนี้)',1)}return!!(r&&r.error)};
  var note=function(t,warn){var e=document.getElementById('prfN');if(!e){e=document.createElement('div');e.id='prfN';e.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:100960;max-width:min(560px,94vw);padding:9px 14px;border-radius:12px;font:13px system-ui,"Noto Sans Thai",sans-serif;color:#fff;box-shadow:0 6px 24px #0009;cursor:pointer';e.onclick=function(){e.remove()};document.body.appendChild(e)}
@@ -20167,7 +20173,7 @@ var z=ORD.indexOf(0),NR=ORD.length;
   C.rpc('calls_overview').then(function(r){var L=(r&&r.data)||[];if(!L.length)return;var has=function(c){var n=c.counts||{};return(n.disch||0)+(n.load||0)>0};
    var A=L.filter(function(c){return c.status!=='done'&&has(c)});if(!A.length)A=L.filter(has);if(!A.length)return;
    A.sort(function(a,b){return(Date.parse(b.updated_at||b.created_at||0)||0)-(Date.parse(a.updated_at||a.created_at||0)||0)||(+b.seq||0)-(+a.seq||0)});var c=A[0];
-   note('เปิดลำ '+(c.vessel_name||'')+' จาก Supabase ให้อัตโนมัติ (เครื่องนี้ยังไม่ได้เลือกลำ)');setTimeout(function(){OPSD.useCall(c)},900)}).catch(function(){})};
+   note('เปิดลำ '+(c.vessel_name||'')+' จาก Supabase ให้อัตโนมัติ (เครื่องนี้ยังไม่ได้เลือกลำ)');setTimeout(function(){if(LS.getItem('atl_call'))return;window.__acLow=1;OPSD.useCall(c)},900)}).catch(function(){})};
  var start=function(){if(!window.ATL||!ATL.sb||!ATL.current||!ATL.current())return setTimeout(start,800);
   ATL.sb().then(function(c){C=c;return c.auth.getSession()}).then(function(r){var s=r&&r.data&&r.data.session;if(!s||!s.user)return setTimeout(start,1500);uid=s.user.id;at=+(LS.getItem(key())||0);
    return pull(true).then(function(){setTimeout(autoCall,2500);setInterval(function(){push()},3000);
