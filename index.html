@@ -544,7 +544,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v439</div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v440</div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -5185,7 +5185,7 @@ window.cellImg=function(d,cssHex,txt){const e=exr(d),hx=e.reefer?0xf1f5f8:(parse
   u=cv.toDataURL()}finally{g=og}
  if(_ci.size>600)_ci.clear();_ci.set(k,u);return u};
 // ---- text in cell
-function cellText(d){switch(PRF.cx){case'no4':return String(d.no||'').slice(-4);case'full':return String(d.no||'');case'wg':return d.WG?String(d.WG):'';case'pod':return String(d.POD||'').slice(0,5);case'opr':return String(d.OPR||'').slice(0,5);case'sz':return String(d.SZTY||'').slice(0,5);case'seq':return String(d.delv||'').slice(0,6);default:return''}}
+function cellText(d){switch(PRF.cx){case'no4':return String(d.no||'').slice(-4);case'full':return String(d.no||'');case'wg':return d.WG?String(d.WG):'';case'pod':return String(d.POD||'').slice(0,5);case'opr':return String(d.OPR||'').slice(0,5);case'sz':return String(d.SZTY||'').slice(0,5);case'seq':return String(window.__seqA?__seqA(d):(d.delv||'')).slice(0,6);default:return''}}
 // ---- tooltip card
 {const css=document.createElement('style');css.textContent=`#prft.tc{white-space:normal;padding:0;max-width:none;border:1px solid #7fb4de;border-radius:12px;background:linear-gradient(160deg,rgba(18,34,56,.97),rgba(6,12,22,.97));box-shadow:0 8px 26px rgba(0,0,0,.55),0 0 0 1px rgba(127,180,222,.15) inset;overflow:hidden}
 #prft .tcw{display:flex;align-items:stretch}
@@ -5457,7 +5457,7 @@ render2D=function(){const el=document.getElementById('p2d');if(!el||el.hidden)re
  const fin=d=>isL?!!d.on:!d.on&&!!d.done,assigned=d=>isL?!d.__pend:!!d.done;
  /* v185: ตู้ยาว 40' ที่ลงแล้วและถูกซ่อน → ไม่ต้องแสดง X ที่ Bay คี่ข้างเคียง */
  data.forEach(d=>{if(SZL(d.SZTY)&&!(fin(d)&&!isL&&window.__shP&&__shP().hideDn!==0))xs[(d.bay-1)+'-'+d.row+'-'+d.tier]=1});
- const txtH=d=>{const no=String(d.no||'').replace(/\s/g,'');switch(TM){case'no4':return'<u class="tx">'+esc(no.slice(-4))+'</u>';case'full':return'<u class="tx two">'+esc(no.slice(0,4))+'<br>'+esc(no.slice(4))+'</u>';case'wg':return'<u class="tx">'+esc(d.WG||'')+'</u>';case'pod':return'<u class="tx">'+esc(d.POD||'')+'</u>';case'opr':return'<u class="tx">'+esc(String(d.OPR||'').slice(0,5))+'</u>';case'sz':return'<u class="tx">'+esc(d.SZTY||'')+'</u>';case'seq':return'<u class="tx">'+esc(d.delv||'')+'</u>';case'none':return'';default:return'<u class="tx">'+esc(d.item||'')+'</u>'}};
+ const txtH=d=>{const no=String(d.no||'').replace(/\s/g,'');switch(TM){case'no4':return'<u class="tx">'+esc(no.slice(-4))+'</u>';case'full':return'<u class="tx two">'+esc(no.slice(0,4))+'<br>'+esc(no.slice(4))+'</u>';case'wg':return'<u class="tx">'+esc(d.WG||'')+'</u>';case'pod':return'<u class="tx">'+esc(d.POD||'')+'</u>';case'opr':return'<u class="tx">'+esc(String(d.OPR||'').slice(0,5))+'</u>';case'sz':return'<u class="tx">'+esc(d.SZTY||'')+'</u>';case'seq':return'<u class="tx">'+esc(window.__seqA?__seqA(d):(d.delv||''))+'</u>';case'none':return'';default:return'<u class="tx">'+esc(d.item||'')+'</u>'}};
  const holdOn=b=>(window.__DS2&&__DS2.cs&&__DS2.holdBy)?[b,b-1,b+1].some(n=>__DS2.holdBy[n]):HOLDS.some(h=>h.open&&b>=h.b0-1&&b<=h.b1+1);
  const blk=(b,label)=>{let n=0;const S={20:0,40:0,45:0},DN={20:0,40:0,45:0};
   const grid=(tiers,deck)=>'<div style="display:flex"><div class="tl">'+tiers.map(t=>'<span>'+pad2(t)+'</span>').join('')+'</div><div class="g" style="grid-template-columns:repeat('+ORD.length+',var(--cw))">'+tiers.map((t,i)=>ORD.map(r=>{if(!slotOK(b,r,deck?(t-82)/2:t/2-1,deck))return'<div class="cl e"></div>';const key2=b+'-'+r+'-'+t,d=slotsM[key2],rt='<b class="rr">'+pad2(r)+'</b><b class="tt">'+pad2(t)+'</b>';
@@ -6372,7 +6372,7 @@ async function applySbPlan(P,M){P=Object.assign({},P,{items:(P.items||[]).filter
  const st=await __SBK.state(M).catch(()=>null);R.dat={};R.n4={};R.iso={};
  P.items.forEach(it=>{const r=it.raw||{},k=String(it.container_no).toUpperCase(),g=n=>r[n]!=null?String(r[n]).trim():'';
   R.dat[k]={no:k,loc:g('Cell'),OPR:g('OPR'),SZTY:g('SzTp')||g('POR'),POL:g('POL'),POD:g('POD'),FE:g('F/E'),WG:g('Wgt')?String(Math.round(parseFloat(g('Wgt'))/10*10)/10):'',delv:g('Delv')};
-  const n4=it.n4||{},nt=n4['N4 Unit Notes']||n4['N4 Position']||'';if(nt)R.n4[k]=String(nt)});
+  const n4=it.n4||{},nt=n4['N4 Unit Notes']||n4['N4 Position']||g('PLR')||'';if(nt)R.n4[k]=String(nt)});
  const ks=new Set(),tr=new Map(),kl=[];let last=0;
  if(st&&st.ok){st.keyed.forEach(o=>{ks.add(o.box);kl.push({no:o.box,item:o.item,truck:o.truck});const t=String(o.truck||'').replace(/\s+/g,' ').trim().toUpperCase();if(t&&t!=='0'&&t!=='FALSE'){if(!tr.has(t))tr.set(t,new Set());tr.get(t).add(o.box)}});st.rows.forEach(r=>{if(r.tab===S.tab&&+r.item>last)last=+r.item})}
  R.remain=P.items.map(it=>String(it.container_no).toUpperCase()).filter(n=>!ks.has(n));
@@ -6610,7 +6610,7 @@ function fldUpd(f){const b=$('#kmode .fld[data-f="'+f+'"] .v');if(b){b.textConte
 // ---------- container detail fields (display only; only the container number is keyed from the picker) ----------
 const DFLD=[['sz','ชนิดตู้ (POR)','SIZE'],['iso','ISO (N4)','ISO'],['loc','ตำแหน่งตู้ (Cell)','CELL'],['bay','BAY','BAY'],['row','ROW','ROW'],['tier','TIER','TIER'],['fe','สเตตัส (F/E)','F/E'],['wg','น้ำหนัก VGM (ตัน)','VGM'],['opr','เอเย่นต์ (OPR)','OPR'],['pod','POD','POD'],['pol','POL','POL'],['note','ซีเควนท่าเรือ · ลงที่ไหน (Note)','NOTE'],['temp','อุณหภูมิ (REEFER)','TEMP'],['dg','DG (UNNO)','DG'],['oog','OOG (สูง/ซ้าย/ขวา)','OOG'],['cls','CLASS (DG)','CLS'],['seal','หมายเลขซีล','SEAL'],['trk','เบอร์รถ','TRK']];
 function dv(no,k){const d=info(no),loc=String(d.loc||'');const ok=loc.length>=6;
- switch(k){case 'sz':return d.SZTY||'';case 'iso':return(R.iso&&R.iso[no])||'';case 'loc':return loc;case 'bay':return ok?loc.slice(0,2):'';case 'row':return ok?loc.slice(2,4):'';case 'tier':return ok?loc.slice(4,6):'';case 'fe':return d.FE||'';case 'wg':return d.WG||'';case 'opr':return d.OPR||'';case 'pod':return d.POD||'';case 'pol':return d.POL||'';case 'note':return(R.n4&&R.n4[no])||'';case 'temp':return d.temp||'';case 'dg':return d.unno||'';case 'cls':return d.cls||'';case 'seal':return d.seal||'';case 'trk':return d.truck||'';case 'oog':return[d.ovh&&'สูง'+d.ovh,d.ovp&&'ซ้าย'+d.ovp,d.ovs&&'ขวา'+d.ovs].filter(Boolean).join(' ')}return ''}
+ switch(k){case 'sz':return d.SZTY||'';case 'iso':return(R.iso&&R.iso[no])||'';case 'loc':return loc;case 'bay':return ok?loc.slice(0,2):'';case 'row':return ok?loc.slice(2,4):'';case 'tier':return ok?loc.slice(4,6):'';case 'fe':return d.FE||'';case 'wg':return d.WG||'';case 'opr':return d.OPR||'';case 'pod':return d.POD||'';case 'pol':return d.POL||'';case 'note':return(R.n4&&R.n4[no])||(window.__seqS?__seqS(no):'')||'';case 'temp':return d.temp||'';case 'dg':return d.unno||'';case 'cls':return d.cls||'';case 'seal':return d.seal||'';case 'trk':return d.truck||'';case 'oog':return[d.ovh&&'สูง'+d.ovh,d.ovp&&'ซ้าย'+d.ovp,d.ovs&&'ขวา'+d.ovs].filter(Boolean).join(' ')}return ''}
 const dchips=(keys,no)=>(keys||[]).map(k=>{const f=DFLD.find(x=>x[0]===k),v=f&&dv(no,k);return v?f[2]+' '+v:''}).filter(Boolean);
 
 // ---------- bottom-sheet picker (with optional keypad search) ----------
@@ -7473,13 +7473,13 @@ if(!window.KEYMODE){(function(){
  window.addEventListener('afterprint',()=>{const d=$1('#p2d');if(!d||d.hidden)return;FORCE=wasPrv&&P.prTh==='paper'?1:0;cssApply();PR=null;d.classList.remove('pfit');if(wasPrv){d.classList.add('prv');try{prvBuild()}catch(e){}}else{P2.f84=0;try{render2D()}catch(e){}}});
  window.p2Print=()=>{const go=()=>{if(viewMode!=='2d'){setView('2d')}setTimeout(()=>window.print(),150)};if(window.__pdfName)window.__pdfName('2d',{mode:mode},go);else go()};
  // ---- Type-design cells (container look: type TL, status/DG TR, 2 centre texts, port colour) ----
- const DZI=[['wg','VGM (น้ำหนัก)'],['wgt','TONS (น้ำหนัก · ตัน)'],['pod','PORT (POD)'],['poda','POD อักษรย่อ (ตั้งเอง)'],['pol','PORT (POL)'],['pola','POL อักษรย่อ (ตั้งเอง)'],['opr','สายเรือ OPR'],['no4','เลขตู้ 4 ตัวท้าย'],['nof','เลขตู้เต็ม'],['sz','SZTY'],['seq','Delv / SEQ'],['tmp','อุณหภูมิ (Reefer)'],['item','ลำดับ']];
+ const DZI=[['wg','VGM (น้ำหนัก)'],['wgt','TONS (น้ำหนัก · ตัน)'],['pod','PORT (POD)'],['poda','POD อักษรย่อ (ตั้งเอง)'],['pol','PORT (POL)'],['pola','POL อักษรย่อ (ตั้งเอง)'],['opr','สายเรือ OPR'],['no4','เลขตู้ 4 ตัวท้าย'],['nof','เลขตู้เต็ม'],['sz','SZTY'],['seq','SEQUENCE (ซีเควนท่าเรือ)'],['tmp','อุณหภูมิ (Reefer)'],['item','ลำดับ']];
  const PAL=['#c9e7ff','#d6f5c6','#fff0a8','#e6d4ff','#ffd9d9','#c7f2ec','#fbd9f1','#e2e2e2'],TYC={OT:'#e11bd0',TK:'#12a150',FR:'#ff6a00'};
  const portCol=p=>{p=String(p||'').toUpperCase().trim();if(!p)return'#ffffff';if(!P.pc[p]){P.pc[p]=PAL[Object.keys(P.pc).length%PAL.length];save()}return P.pc[p]};
- window.__portCol=portCol;window.__dzf=(d,k)=>dzf(d,k);window.__dzK=()=>P.cT||[];
+ window.__portCol=portCol;window.__dzf=(d,k)=>dzf(d,k);const cTM=(m)=>{const k=(m||((typeof mode!=='undefined'&&mode==='LOAD')?'L':'D'))==='L'?'cTL':'cTD';if(!Array.isArray(P[k]))P[k]=(P.cT||[]).slice();return P[k]};window.__dzK=()=>cTM()||[];
  const xe=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
  function dzf(d,k){switch(k){case'wgt':{const n=parseFloat(String(d.WG||'').replace(',','.'));return isFinite(n)?String(Math.round(n>=1000?n/1000:n)):String(d.WG||'');}case'wg':{const n=parseFloat(String(d.WG||'').replace(',','.'));return isFinite(n)?String(n>=1000?Math.round(n/100)/10:n):String(d.WG||'');}
-  case'pod':{const p=String(d.POD||'').toUpperCase().trim();return(P.pn&&P.pn[p])||d.POD||''}case'poda':{const p=String(d.POD||'').toUpperCase().trim();return(P.pa&&P.pa[p])?P.pa[p]:p.slice(0,1)}case'pol':{const p=String(d.POL||'').toUpperCase().trim();return(P.pn&&P.pn[p])||d.POL||''}case'pola':{const p=String(d.POL||'').toUpperCase().trim();return(P.pa&&P.pa[p])?P.pa[p]:p.slice(0,1)}case'opr':return String(d.OPR||'').slice(0,6);case'no4':return String(d.no||'').slice(-4);case'nof':return d.no||'';case'sz':return d.SZTY||'';case'seq':return d.delv||'';
+  case'pod':{const p=String(d.POD||'').toUpperCase().trim();return(P.pn&&P.pn[p])||d.POD||''}case'poda':{const p=String(d.POD||'').toUpperCase().trim();return(P.pa&&P.pa[p])?P.pa[p]:p.slice(0,1)}case'pol':{const p=String(d.POL||'').toUpperCase().trim();return(P.pn&&P.pn[p])||d.POL||''}case'pola':{const p=String(d.POL||'').toUpperCase().trim();return(P.pa&&P.pa[p])?P.pa[p]:p.slice(0,1)}case'opr':return String(d.OPR||'').slice(0,6);case'no4':return String(d.no||'').slice(-4);case'nof':return d.no||'';case'sz':return d.SZTY||'';case'seq':return window.__seqA?__seqA(d):(d.delv||'');
   case'tmp':{const e=window.exr?exr(d):{};return e.reefer?e.tempS:''}case'item':return d.item||''}return''}
  window.DZ84={on:()=>P.cell==='dz'||P.cell==='dzc',
   cell(d,o){const col=P.cell==='dzc',ct=(window.ctM&&ctM(d))||{g:'G',len:20,hc:false},ex=window.exr?exr(d):{},g=ct.g;
@@ -7498,7 +7498,7 @@ if(!window.KEYMODE){(function(){
      const fl=T==='rect'?(col?'none':'#000'):f,sk=T==='rect'?(col?bc:'#000'):'#000';
      return '<path class="ohp" d="'+p+'" fill="'+fl+'" stroke="'+(P.bkOh?'currentColor':sk)+'" stroke-width="'+(T==='rect'?lw*1.6:lw)+'" stroke-linejoin="round"/>'};
     if(ex.oh>0)put(P.bkOh,sh('t',ex.oh),'Oh');if(ex.op>0)put(P.bkOh,sh('l',ex.op),'Oh');if(ex.os>0)put(P.bkOh,sh('r',ex.os),'Oh')}
-   const c1=dzf(d,P.cT[0]),c2=dzf(d,P.cT[1]),ks=dgc.length<=1?13:dgc.length==3?8:7,V='viewBox="0 0 34 30" preserveAspectRatio="none"';
+   const _ctm=cTM(),c1=dzf(d,_ctm[0]),c2=dzf(d,_ctm[1]),ks=dgc.length<=1?13:dgc.length==3?8:7,V='viewBox="0 0 34 30" preserveAspectRatio="none"';
    const ntA=P.ntOn?' data-nt="1" data-no="'+xe(d.no)+'" data-cls="'+xe(dgc)+'" data-un="'+xe(un)+'" data-e="'+(isE?1:0)+'" data-rf="'+(isRf?1:0)+'" data-tmp="'+xe(ex.reefer?(ex.tempS||''):'')+'" data-oog="'+((ex.oh>0||ex.op>0||ex.os>0)?1:0)+'" data-ln="'+xe(ct.len||'')+'" data-oh="'+xe(ex.oh||'')+'" data-owl="'+xe(ex.op||'')+'" data-owr="'+xe(ex.os||'')+'" data-ty="'+ty+'" data-hc="'+(ct.hc?1:0)+'" data-pod="'+xe(d.POD||'')+'" data-opr="'+xe(d.OPR||'')+'" data-wg="'+xe(d.WG||'')+'" data-sz="'+xe(d.SZTY||'')+'"':'';
    const cp=P.clPos||'bl',up=P.unPos||'br';
    return '<div class="cl f dz'+(col?' dzc':'')+(o.f?' dn':'')+(o.hl?' hl':'')+(ty&&P.dTy?' ht':'')+(isE?' he':'')+((ex.oh>0||ex.op>0||ex.os>0)&&P.dBump?' oo':'')+'" data-no="'+xe(d.no)+'" style="background:'+bg+'"'+ntA+((P.tip||P.tipC)?' data-tip="'+xe(o.tip)+'"':'')+'><svg class="dzv" '+V+'>'+st+'</svg>'+['Dg','Rf','Oh'].map(k=>bvs[k]?'<svg class="dzv bkv bk-'+P['bk'+k+'Ty']+'" style="--bk1:'+(col?(P['bk'+k+'C1']||DEF['bk'+k+'C1']):'#000')+';--bk2:'+(col?(P['bk'+k+'C2']||DEF['bk'+k+'C2']):'#000')+';--bks:'+({fast:'.45s',mid:'1s',slow:'2s'})[P['bk'+k+'Sp']]+'" '+V+'>'+bvs[k]+'</svg>':'').join('')
@@ -7536,7 +7536,7 @@ if(!window.KEYMODE){(function(){
    +'<h5>ขนาดตัวอักษร</h5><div class="ch">'+stp('hdS','หัวข้อ Discharge Stowage Plan')+stp('shFS','ชื่อเรือ (เฉพาะฟอนต์ ไม่กระทบรูปเรือ)')+stp('toS','ยอดรวม')+stp('xs','ตัว X ในช่อง')+stp('bhS','หัวข้อ BAY (BAY 37)',.1,.5,3)+'</div>'
    +'<h5>น้ำหนักตัวเลขตู้ (โหมดขาว)</h5><div class="ch"><select id="p2cw">'+[['400','บาง'],['600','กลาง'],['800','หนา']].map(f=>'<option value="'+f[0]+'"'+(P.cw===f[0]?' selected':'')+'>'+f[1]+'</option>').join('')+'</select></div>');
   const g3=grp('g3','③ 📦 รูปแบบช่องตู้','<h5>เลือกรูปแบบ</h5><div class="ch">'+cellBtn('color','สีตามปกติ')+cellBtn('plain','⬜ ขาว มีแต่ข้อความ')+cellBtn('dz','🏷 Type design ขาวดำ')+cellBtn('dzc','🏷 Type design สี (ตาม Port)')+'</div>'
-   +(dz?'<h5>ข้อความตรงกลาง (สูงสุด 2 หัวข้อ — ติ๊กอันแรกอยู่บนสุด)</h5><div class="ch">'+DZI.map(a=>{const i=P.cT.indexOf(a[0]);return'<button data-ct="'+a[0]+'" class="'+(i>=0?'on':'')+'">'+(i>=0?['①','②'][i]+' ':'')+a[1]+'</button>'}).join('')+'</div>'
+   +(dz?'<h5>ข้อความตรงกลาง (สูงสุด 2 หัวข้อ — ติ๊กอันแรกอยู่บนสุด)</h5><div class="ch">'+['D','L'].map(cm=>'<div style="width:100%;margin:6px 0 2px;font-weight:800;color:'+(cm==='D'?'#7fe3ff':'#ffd27a')+'">ตอน '+(cm==='D'?'DISCH · ขาเข้า':'LOAD · ขาออก')+'</div>'+DZI.map(a=>{const i=cTM(cm).indexOf(a[0]);return'<button data-ct="'+a[0]+'" data-cm="'+cm+'" class="'+(i>=0?'on':'')+'">'+(i>=0?['①','②'][i]+' ':'')+a[1]+'</button>'}).join('')).join('')+'</div>'
    +'<h5>ขนาดข้อความ (ลด / เพิ่ม / คืนค่า)</h5><div class="ch">'+stp('dt','ชนิดตู้ มุมซ้ายบน')+stp('ds','E และ Class DG')+stp('dc1','กลางบรรทัด 1')+stp('dc2','กลางบรรทัด 2')+stp('du','เลข UN')+'</div>'
    +portEd()+hint('เลือกหัวข้อ "POD อักษรย่อ" ในข้อความตรงกลางเพื่อแสดง (POL ก็มี: PORT (POL) / POL อักษรย่อ) · ท่าเรือที่ไม่ได้ตั้งจะใช้ตัวแรกของชื่อ · สีของท่าเรือใช้เป็นสีพื้นช่องในโหมด Type design สี')
    :hint('เลือก "Type design" เพื่อตั้งค่าข้อความกลาง / สี Port / สัญลักษณ์ในช่อง')));
@@ -7660,7 +7660,7 @@ if(!window.KEYMODE){(function(){
   if(t.dataset.th!=null){P.th=t.dataset.th;return redo()}
   if(t.dataset.cell!=null){P.cell=t.dataset.cell;return redo()}
   if(t.dataset.mth!=null){P.mth=t.dataset.mth;save();menuTheme();return ui()}
-  if(t.dataset.ct){const k=t.dataset.ct,i=P.cT.indexOf(k);if(i>=0)P.cT.splice(i,1);else{P.cT.push(k);if(P.cT.length>2)P.cT.shift()}return redo()}
+  if(t.dataset.ct){const k=t.dataset.ct,A=cTM(t.dataset.cm),i=A.indexOf(k);if(i>=0)A.splice(i,1);else{A.push(k);if(A.length>2)A.shift()}return redo()}
   if(t.dataset.prth!=null){P.prTh=t.dataset.prth;return redo()}
   if(t.dataset.hcf!=null){P.hcF=+t.dataset.hcf;return redo()}
   if(t.dataset.cvn){P['cvX'+t.dataset.cvn]=0;P['cvY'+t.dataset.cvn]=0;return redo(1)}
@@ -19046,11 +19046,11 @@ function analyse(sh,mode){var G=sh.grid,hi=headAt(G),H=(G[hi]||[]).map(function(
 function panel(c,host){if(!host)return;var cn=c.counts||{};
  host.innerHTML='<div class="o-sec"><b>📦 ข้อมูลตู้ของลำนี้</b>'
   +'<div class="o-nt" style="margin-top:4px">DISCH ในแผน <b>'+(cn.disch||0)+'</b>'+(cn.keyed_disch!=null?' · คีย์แล้ว '+cn.keyed_disch:'')+' · LOAD ในแผน <b>'+(cn.load||0)+'</b>'+(!cn.load&&(function(){var p=c&&c.info&&c.info.pre&&c.info.pre.rows;return p&&p.length||0})()?' (PRE ไกด์ไลน์ <b>'+(function(){var p=c&&c.info&&c.info.pre&&c.info.pre.rows;return p&&p.length||0})()+'</b>)':'')+(cn.keyed_load!=null?' · คีย์แล้ว '+cn.keyed_load:'')+'</div>'
-  +'<div class="o-pair" style="display:grid;grid-template-columns:auto repeat(3,minmax(0,1fr));gap:10px 12px;align-items:stretch"><span class="o-pl">ขาเข้า<br>DISCH</span><button id="dT">📄 แบบฟอร์ม DISCH</button><button id="dUD">📥 อัปโหลด DISCH (Excel / EDI)</button><button id="dPTL">📋 PLAN TO LOAD LIST (ไฟล์จากออฟฟิศ)</button>'
-  +'<span class="o-pl">ขาออก<br>LOAD</span><button id="dTL">📄 แบบฟอร์ม LOAD</button><button id="dUL">📥 อัปโหลด LOAD (Excel = FINAL · EDI = PRE)</button><button id="dFIN" title="EDI (BAPLIE) ตัวจริงจากท่า LCH · ตู้ที่ไม่ลง BKK/PAT → ตู้ติดเรือสีเทา แทน PRE ไกด์ไลน์">📥 อัปโหลด LOAD (FINAL EDI LCH)</button></div>'
+  +'<div class="o-pair" style="display:grid;grid-template-columns:auto repeat(4,minmax(0,1fr));gap:10px 12px;align-items:stretch"><span class="o-pl">ขาเข้า<br>DISCH</span><button id="dT">📄 แบบฟอร์ม DISCH</button><button id="dUD">📥 อัปโหลด DISCH (Excel / EDI)</button><button id="dPTL">📋 อัปโหลด LIST LOAD (ออฟฟิศ)</button><button id="dN4D" title="ไฟล์ N4 ขาเข้าจากท่าเรือ · Unit Notes + Frght Kind + SHED → ซีเควนท่าเรือ (ลงที่ไหน) ใส่ในคอลัมน์ PLR ของ LIST DISCH">🧭 N4 DISCH</button>'
+  +'<span class="o-pl">ขาออก<br>LOAD</span><button id="dTL">📄 แบบฟอร์ม LOAD</button><button id="dUL">📥 อัปโหลด LOAD (Excel = FINAL · EDI = PRE)</button><button id="dFIN" title="EDI (BAPLIE) ตัวจริงจากท่า LCH · ตู้ที่ไม่ลง BKK/PAT → ตู้ติดเรือสีเทา แทน PRE ไกด์ไลน์">📥 อัปโหลด LOAD (FINAL EDI LCH)</button><button id="dN4L" title="ไฟล์ N4 ขาออกจากท่าเรือ">🧭 N4 LOAD</button></div>'
   +'<div class="o-tb">'+(LIVE===c.id?'<button class="o-ok" disabled>✔ เครื่องนี้ใช้ลำนี้อยู่</button><button id="dSh">↩ กลับไปใช้ชีทเดิม</button>':'<button class="o-pri" id="dUse">▶ ใช้ลำนี้ในแปลน 2D + คีย์ (เครื่องนี้)</button>')+'</div>'
   +'<div class="o-tb"><button class="o-dng" id="dRst">↺ ล้างตู้ที่คีย์ทั้งหมดของลำนี้ (DISCH + LOAD)</button></div><div id="dR"></div><div class="o-nt">ชีทเดิมยังใช้ได้ตามปกติ จนกว่าจะกด "ใช้ลำนี้" · ลองเปิดแปลน 2D เทียบกับชีทให้ตรงกันก่อนเลิกใช้ชีท · ไม่ควรสลับระหว่างที่กำลังคีย์ลำนั้นอยู่</div></div>';
- $('dT').onclick=function(){template(c,'DISCH')};$('dTL').onclick=function(){template(c,'LOAD')};$('dRst').onclick=function(){resetKeys(c)};if($('dPTL'))$('dPTL').onclick=function(){upload(c,'LOAD',1)};$('dUD').onclick=function(){upload(c,'DISCH')};$('dUL').onclick=function(){upload(c,'LOAD')};if($('dFIN'))$('dFIN').onclick=function(){upload(c,'LOAD',0,1)};
+ $('dT').onclick=function(){template(c,'DISCH')};$('dTL').onclick=function(){template(c,'LOAD')};$('dRst').onclick=function(){resetKeys(c)};if($('dPTL'))$('dPTL').onclick=function(){upload(c,'LOAD',1)};$('dUD').onclick=function(){upload(c,'DISCH')};$('dUL').onclick=function(){upload(c,'LOAD')};if($('dFIN'))$('dFIN').onclick=function(){upload(c,'LOAD',0,1)};if($('dN4D'))$('dN4D').onclick=function(){n4Disch(c)};if($('dN4L'))$('dN4L').onclick=function(){var R=$('dR');if(R)R.innerHTML='<div class="o-sec" style="border-color:#7a6a2a"><b>🧭 N4 LOAD</b><br><span class="o-nt">ปุ่มพร้อมแล้ว · รอรายละเอียดการทำงานของไฟล์ N4 LOAD (ตู้ที่ลูกค้ายังไม่นำมาคืน / ข้อมูลไม่ตรง LIST LOAD) ก่อนเปิดใช้</span></div>'};
  if($('dUse'))$('dUse').onclick=function(){if(!(cn.disch||cn.load)&&!confirm('ลำนี้ยังไม่มีข้อมูลตู้ใน Supabase · แปลน 2D จะว่าง\nใช้ลำนี้เลยไหม?'))return;useCall(c)};
  if($('dSh'))$('dSh').onclick=function(){if(confirm('กลับไปใช้ชีทเดิมในเครื่องนี้?'))useSheet()}}
 function fids(mode){var a=[];try{[sheetId(mode),sheetId(mode==='LOAD'?'DISCH':'LOAD')].forEach(function(f){if(f&&a.indexOf(f)<0)a.push(f)})}catch(e){}return a}
@@ -19376,6 +19376,48 @@ function boot(){CUR=AC();LIVE=(window.__SBCFG&&window.__SBCFG.call)||null;
  ctmBoot();
  if(CUR&&LIVE){window.__ATLV=CUR.vessel||'';shipSync()}
  try{if(localStorage.getItem('atl_after')==='key'&&LIVE)openKey()}catch(e){}}
+
+/* v440: 🧭 N4 DISCH — ไฟล์ N4 ขาเข้าจากท่าเรือ → ซีเควนท่าเรือ (ลงที่ไหน)
+   Unit Nbr = เบอร์ตู้ (จับคู่ LIST DISCH) · Unit Notes + Frght Kind = เงื่อนไข · SHED (SH16 → 16) = เลขโกดัง
+   ถามตั้งค่าทุกครั้งที่อัปโหลด (แถวละเงื่อนไข: Unit Notes | Frght Kind | ซีเควน | ตัวย่อในแปลน 2D) · ระบบจำไว้ใช้ครั้งต่อไป
+   ผล: ซีเควนใส่ในคอลัมน์ PLR ของ LIST DISCH (ฝากไว้เฉยๆ) + ตัวย่อ → ข้อความกลางช่อง "SEQUENCE" ในแปลน 2D ทุกโหมด (รวม 2D ในหน้าคีย์) */
+var N4RK='atl_n4d_rules';
+var N4DEF={'OOG|FCL':{s:'คลองเจ๊ก',a:'KJ'},'LCL/SHIPPING|LCL':{s:'ตู้โกดัง {SHED} / ตู้เปิดแรงงานชิปปิ้ง',a:'S{SHED}'},'LCL/CARRIER|LCL':{s:'ตู้โกดัง {SHED} / ตู้เปิดแรงงานเรือ',a:'V{SHED}'},'|FCL':{s:'ลงแทร็ค',a:'TRK'},'|LCL':{s:'ตู้โกดัง {SHED}',a:'G{SHED}'}};
+function n4Rules(){var o={};try{o=JSON.parse(localStorage.getItem(N4RK)||'{}')||{}}catch(e){o={}}return o}
+function n4Cat(n){n=String(n==null?'':n).toUpperCase().replace(/\s+/g,' ').trim();if(/\b(OH|OWL|OWR|OL|OR|OF|OA|OLW|ORW)\b\s*[:=]?\s*\d/.test(n))return'OOG';return n}
+function n4Fill(t,shed){return String(t||'').replace(/\{SHED\}/gi,shed||'').replace(/\s+/g,' ').trim()}
+function n4Disch(c){var f=document.createElement('input');f.type='file';f.accept='.xlsx,.xls,.csv';f.onchange=function(){var file=f.files[0];if(!file)return;var R=$('dR');if(R)R.innerHTML='<div class="o-sec">กำลังอ่านไฟล์ '+esc(file.name)+' …</div>';
+  var gp=/\.xls$/i.test(file.name||'')&&typeof readXls==='function'?file.arrayBuffer().then(function(b){return readXls(b)}):gridOf(file);
+  gp.then(function(L){var HU=function(h){return String(h==null?'':h).toUpperCase().replace(/\s+/g,' ').trim()},best=null;
+   L.some(function(x){var G=x.grid||[];for(var i=0;i<Math.min(G.length,40);i++){var up=(G[i]||[]).map(HU);if(up.indexOf('UNIT NBR')>=0&&up.indexOf('UNIT NOTES')>=0){best={G:G,hi:i,up:up,name:x.name};return true}}return false});
+   if(!best)throw new Error('ไม่พบหัวคอลัมน์ Unit Nbr และ Unit Notes (ต้องเป็นไฟล์ N4 DISCH)');
+   var ix=function(n){return best.up.indexOf(n)},iN=ix('UNIT NBR'),iT=ix('UNIT NOTES'),iK=ix('FRGHT KIND'),iS=ix('SHED'),iO=ix('IS OOG');
+   var rows=[],grp={};for(var r=best.hi+1;r<best.G.length;r++){var a=best.G[r]||[],no=String(a[iN]==null?'':a[iN]).toUpperCase().replace(/[^A-Z0-9]/g,'');if(!/^[A-Z]{4}\d{6,7}$/.test(no))continue;
+    var nt=String(a[iT]==null?'':a[iT]).trim(),fk=iK>=0?String(a[iK]==null?'':a[iK]).toUpperCase().trim():'',sh=iS>=0?String(a[iS]==null?'':a[iS]).replace(/\D/g,''):'',cat=n4Cat(nt);
+    if(cat!=='OOG'&&iO>=0&&/^Y/i.test(String(a[iO]||''))&&!cat)cat='OOG';
+    var k=cat+'|'+fk;rows.push({no:no,k:k,sh:sh,nt:nt,fk:fk});if(!grp[k])grp[k]={cat:cat,fk:fk,n:0,ex:nt,sh:{}};grp[k].n++;if(sh)grp[k].sh[sh]=1}
+   if(!rows.length)throw new Error('ไม่พบแถวเบอร์ตู้ในไฟล์');
+   return sb().then(function(C){return C.from('settings').select('value').eq('key','n4d_rules').maybeSingle()}).then(function(r){var v=r&&r.data&&r.data.value&&r.data.value.map;if(v&&typeof v==='object'){var o=n4Rules();Object.keys(v).forEach(function(k){if(!o[k])o[k]=v[k]});try{localStorage.setItem(N4RK,JSON.stringify(o))}catch(e){}}}).catch(function(){}).then(function(){n4Panel(c,file,rows,grp)})}).catch(function(e){var R=$('dR');if(R)R.innerHTML='<div class="o-sec" style="border-color:#7a2a2a"><b>อ่านไฟล์ N4 DISCH ไม่ได้</b><br>'+esc(e.message||e)+'</div>'})};f.click()}
+function n4Panel(c,file,rows,grp){var R=$('dR'),RL=n4Rules(),ks=Object.keys(grp).sort(function(a,b){return grp[b].n-grp[a].n});
+ var inp='padding:6px 8px;border-radius:8px;border:1px solid #35507a;background:#06101f;color:#fff;width:100%;box-sizing:border-box';
+ R.innerHTML='<div class="o-sec" style="border-color:#2a6a7a"><b>🧭 ตรวจไฟล์ '+esc(file.name)+'</b> · N4 DISCH · '+rows.length+' ตู้<br><b style="color:#7fe3ff">ตั้งค่าซีเควนท่าเรือ (ตู้ลงที่ไหน)</b><br><span class="o-nt">แถวละเงื่อนไข: ข้อความใน Unit Notes + Frght Kind → กรอก "ซีเควน" (ใส่ลงคอลัมน์ PLR ของ LIST DISCH) และ "ตัวย่อ" (แสดงกลางช่องตู้ในแปลน 2D เมื่อเลือกข้อความตรงกลาง = SEQUENCE) · ใส่ <b>{SHED}</b> = เลขโกดังจากคอลัมน์ SHED (เช่น SH16 → 16) · ระบบจำไว้ ครั้งหน้าขึ้นให้อัตโนมัติ</span>'
+  +'<div style="display:grid;grid-template-columns:minmax(120px,1.4fr) 80px minmax(150px,2fr) 110px;gap:6px 8px;align-items:center;margin-top:8px"><b class="o-nt">Unit Notes</b><b class="o-nt">Frght Kind</b><b class="o-nt">ซีเควน (PLR)</b><b class="o-nt">ตัวย่อ 2D</b>'
+  +ks.map(function(k){var g=grp[k],v=RL[k]||N4DEF[k]||{s:'',a:''},lab=g.cat==='OOG'?'OOG · OH / OWL / OWR<br><small class="o-nt">เช่น '+esc(g.ex)+'</small>':(g.cat?esc(g.ex):'<span class="o-nt">(ไม่มีข้อความ)</span>');
+   return'<div>'+lab+' <small class="o-nt">('+g.n+' ตู้'+(Object.keys(g.sh).length?' · SHED '+Object.keys(g.sh).join(','):'')+')</small></div><div><b>'+esc(g.fk||'-')+'</b></div><input data-n4s="'+esc(k)+'" value="'+esc(v.s||'')+'" placeholder="เช่น ลงแทร็ค" style="'+inp+'"><input data-n4a="'+esc(k)+'" value="'+esc(v.a||'')+'" placeholder="เช่น TRK" maxlength="8" style="'+inp+';text-transform:uppercase">'}).join('')
+  +'</div><div class="o-tb" style="margin-top:10px"><button class="o-ok" id="dN4Ok">✔ บันทึก · ใส่ซีเควนใน LIST DISCH</button><button id="dN4No">ยกเลิก</button></div><div id="dN4M"></div></div>';
+ $('dN4No').onclick=function(){R.innerHTML=''};
+ $('dN4Ok').onclick=function(){var b=this,M=$('dN4M'),RL2=n4Rules();ks.forEach(function(k){var s=R.querySelector('input[data-n4s="'+k.replace(/"/g,'\\"')+'"]'),a=R.querySelector('input[data-n4a="'+k.replace(/"/g,'\\"')+'"]');RL2[k]={s:s?String(s.value||'').trim():'',a:a?String(a.value||'').toUpperCase().trim():''}});
+  try{localStorage.setItem(N4RK,JSON.stringify(RL2))}catch(e){}
+  if(staff())sb().then(function(C){return C.from('settings').upsert({key:'n4d_rules',value:{map:RL2},updated_at:new Date().toISOString()})}).catch(function(){});
+  var map={};rows.forEach(function(x){var r=RL2[x.k]||{};var s=n4Fill(r.s,x.sh),a=n4Fill(r.a,x.sh);if(s||a)map[x.no]={s:s,a:a}});
+  b.disabled=true;M.className='o-msg o-ok';M.textContent='กำลังบันทึก…';var C0,hit=0,miss=0;
+  sb().then(function(C){C0=C;return C.from('plan_items').select('id,container_no,data').eq('call_id',c.id).eq('mode','DISCH').limit(5000)}).then(function(r){if(r&&r.error)throw r.error;var L=(r&&r.data)||[],todo=[];
+   L.forEach(function(it){var no=String(it.container_no||'').toUpperCase().replace(/[^A-Z0-9]/g,''),m=map[no];if(!m)return;hit++;var d=Object.assign({},it.data||{});if(String(d.PLR||'')===m.s)return;d.PLR=m.s;todo.push({id:it.id,data:d})});
+   var have={};L.forEach(function(it){have[String(it.container_no||'').toUpperCase().replace(/[^A-Z0-9]/g,'')]=1});miss=Object.keys(map).filter(function(n){return!have[n]}).length;
+   var i=0,run=function(){var part=todo.slice(i,i+20);i+=20;if(!part.length)return Promise.resolve();M.textContent='กำลังบันทึก… '+Math.min(i,todo.length)+'/'+todo.length;return Promise.all(part.map(function(x){return C0.from('plan_items').update({data:x.data}).eq('id',x.id)})).then(run)};return run()})
+  .then(function(){return C0.from('calls').select('info').eq('id',c.id).single()}).then(function(r){var info=(r&&r.data&&r.data.info)||{};info.n4d={at:new Date().toISOString(),file:file.name,map:map};c.info=info;return C0.from('calls').update({info:info}).eq('id',c.id)})
+  .then(function(r){if(r&&r.error)throw r.error;try{window.__N4D=map;window.__N4DId=c.id;render2D()}catch(e){}M.textContent='✔ ใส่ซีเควนใน LIST DISCH แล้ว '+hit+' ตู้'+(miss?' · ไม่พบใน LIST DISCH '+miss+' ตู้':'')+' · แปลน 2D: เลือกข้อความตรงกลาง = SEQUENCE เพื่อดูตัวย่อ'})
+  .catch(function(e){b.disabled=false;M.className='o-msg';M.textContent='บันทึกไม่สำเร็จ: '+(e.message||e)})}}
 window.OPSD={picGet:picGet,shipPic:shipPic,designs:designs,design:design,shipSvg:shipSvg,shipInfo:shipInfo,panel:panel,useCall:useCall,useSheet:useSheet,boot:boot,live:function(){return LIVE},_t:{analyse:analyse,pickSheet:pickSheet,gridOf:gridOf,ctmApply:ctmApply}};
 }catch(e){console.warn('opsd',e)}})();
 
@@ -21767,4 +21809,16 @@ var view=function(){var q=U(S.q),L=S.rows.filter(function(r){if(r.st==='del')ret
  (document.head||document.documentElement).appendChild(css);
  try{localStorage.removeItem('atl_kva_on');localStorage.removeItem('atl_kva_mode')}catch(e){}
 }catch(e){console.warn('v437',e)}})();
+
+/* v440: ซีเควนท่าเรือจาก N4 DISCH → ตัวย่อกลางช่องตู้ (ข้อความตรงกลาง = SEQUENCE) ในแปลน 2D ทุกโหมด รวม 2D ในหน้าคีย์ */
+;(function(){try{
+ if(window.__V440)return;window.__V440=1;
+ var cid=function(){try{var o=JSON.parse(localStorage.getItem('atl_call')||'null');return o&&o.on!==0&&o.id||''}catch(e){return ''}};
+ window.__seqA=function(d){try{if(!d)return '';var M=window.__N4D,k=String(d.no||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(M&&k&&M[k]&&(M[k].a||M[k].s))return M[k].a||String(M[k].s).slice(0,6);return d.delv||''}catch(e){return d&&d.delv||''}};
+ window.__seqS=function(no){try{var M=window.__N4D,k=String(no||'').toUpperCase().replace(/[^A-Z0-9]/g,'');return M&&M[k]?M[k].s||'':''}catch(e){return ''}};
+ var busy=0,last=0,load=function(force){var id=cid();if(!id||busy||!window.ATL||!ATL.sb)return;if(!force&&window.__N4DId===id&&Date.now()-last<60000)return;busy=1;
+  ATL.sb().then(function(C){return C.from('calls').select('info').eq('id',id).maybeSingle()}).then(function(r){busy=0;last=Date.now();var m=r&&r.data&&r.data.info&&r.data.info.n4d&&r.data.info.n4d.map||null;var ch=JSON.stringify(m||{})!==JSON.stringify(window.__N4D||{});window.__N4D=m||{};window.__N4DId=id;if(ch){try{render2D()}catch(e){}}},function(){busy=0;last=Date.now()})};
+ setTimeout(function(){load(1)},2500);(function lp(){setTimeout(lp,20000);try{if(!document.hidden)load(0)}catch(e){}})();
+ addEventListener('storage',function(e){if(e.key==='atl_call')load(1)});
+}catch(e){console.warn('v440',e)}})();
 </script></body></html>
