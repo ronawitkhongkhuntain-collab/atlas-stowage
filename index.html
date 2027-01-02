@@ -549,7 +549,7 @@ function build(){if(H)return H;H=document.createElement('div');H.id='atHome';
  H.innerHTML='<canvas></canvas><div class="hb"><button class="ham" id="atHh" title="เมนู">☰</button><b>Menu · เมนู</b><span class="sp"></span><span class="net" id="atHn"></span><span class="lgb"><img alt="ATLAS" src="'+(window.ATL&&ATL.logo||'')+'"></span><button class="ateco'+(window.__eco&&__eco.on()?' on':'')+'" id="atEco" title="ECO · โหมดประหยัด: กดครั้งเดียว ทุกอย่างเบาและลื่นขึ้น · กดอีกครั้งเพื่อกลับเป็นปกติ">⚡ ECO</button></div>'
   +'<div class="sc"><div class="hi">Hello · สวัสดี, <b>'+String(me.name||'').replace(/[&<>"]/g,'')+'</b></div><div class="gr">'
   +TILES.filter(function(t){return (t[0]!=='mem'&&t[0]!=='sch')||mg}).map(function(t){return'<button class="atT" data-a="'+t[0]+'" style="--c1:'+t[3]+';--c2:'+t[4]+'"><span class="fr"><span class="gl"></span><span class="ic">'+I[t[0]]+'</span></span><span class="sh"></span><span class="t1">'+t[1]+'</span><span class="t2">'+t[2]+'</span></button>'}).join('')
-  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v455<br><span style="opacity:.75;font-size:.92em">© 2026–2027 Ronawit Khongkhuntain · สงวนลิขสิทธิ์ · ห้ามคัดลอก ดัดแปลง หรือเผยแพร่โดยไม่ได้รับอนุญาต</span></div>';
+  +'</div><div class="ft"><button id="atHo">⎋ Log out · ออกจากระบบ</button></div></div><div class="ver">ATLAS · Stowage Plan 2D · v456<br><span style="opacity:.75;font-size:.92em">© 2026–2027 Ronawit Khongkhuntain · สงวนลิขสิทธิ์ · ห้ามคัดลอก ดัดแปลง หรือเผยแพร่โดยไม่ได้รับอนุญาต</span></div>';
  document.body.appendChild(H);cv=H.querySelector('canvas');cx=cv.getContext('2d');fit();addEventListener('resize',fit);
  H.querySelector('.gr').onclick=function(e){var b=e.target.closest('.atT');if(b)try{ACT[b.dataset.a]()}catch(x){console.warn('home',x)}};
  // gentle 3D tilt that follows the pointer
@@ -11599,7 +11599,7 @@ void main(){main0();gl_FragColor=tkSty(FC0);}
   b.cv=b.cv.filter(v=>v&&isFinite(v.a)&&isFinite(v.b)).map(v=>({n:clampI(v.n||1,1,99),a:Math.round(v.a),b:Math.round(v.b)}));return b};
  const newBay=no=>sync({no:p2(no),dt:4,hd:0,ht:5,hatch:1,sec:{d:mkCols(['06','04','02','00','01','03','05'],true),h:mkCols(['04','02','00','01','03'],true)}});
  const newShip=()=>({name:'เรือใหม่',accom:0,bays:[newBay('01')]});
- const fixShip=s=>{s.name=s.name||'เรือใหม่';s.accom=clampI(s.accom,0,99);s.bays=(s.bays&&s.bays.length?s.bays:[newBay('01')]).map(sync);return s};
+ const fixShip=s=>{s.info=Object.assign({cs:'',imo:'',vcode:'',flag:'',opr:''},(s.info&&typeof s.info==='object')?s.info:{});s.name=s.name||'เรือใหม่';s.accom=clampI(s.accom,0,99);s.bays=(s.bays&&s.bays.length?s.bays:[newBay('01')]).map(sync);return s};
  let S={ship:fixShip(ld(LSD,null)||newShip()),cur:0,brush:1,clip:ld(LSC,null),open:false,saved:''};
  const draftSave=(()=>{let t=0;return()=>{clearTimeout(t);t=setTimeout(()=>{sv(LSD,S.ship);setStat('บันทึกอัตโนมัติ (ฉบับร่าง) แล้ว — กลับมาต่อได้')},350)}})();
  // ---------- CSV ----------
@@ -11700,6 +11700,7 @@ void main(){main0();gl_FragColor=tkSty(FC0);}
  <span class="st" id="shd_st"></span><button data-a="fs" title="เข้า/ออกโหมดเต็มจอ">⛶ เต็มจอ</button><button data-a="close">✕ ออกจากโหมด</button></div>
 <div class="bd">
  <div class="split" id="shd_split"><div id="shd_left">
+ <div class="box"><h3>⓪ ข้อมูลเรือ (ใช้กับแปลงไฟล์ EDI · BAPLIE / MOVINS)</h3><div class="row" style="flex-wrap:wrap;gap:8px 14px"><label>Call sign * <input type="text" data-inf="cs" placeholder="HSB7213" style="width:110px;text-transform:uppercase"></label><label>IMO No. <input type="text" data-inf="imo" placeholder="9123456" inputmode="numeric" style="width:100px"></label><label>Vessel code <input type="text" data-inf="vcode" placeholder="(ถ้ามี)" style="width:90px;text-transform:uppercase"></label><label>สัญชาติเรือ (Flag) <input type="text" data-inf="flag" placeholder="TH" style="width:60px;text-transform:uppercase"></label><label>สายเรือ / Operator <input type="text" data-inf="opr" placeholder="RCL" style="width:80px;text-transform:uppercase"></label></div><div class="tag">บันทึกไปกับเรือลำนี้ · ตอนแปลงไฟล์ EDI เลือกเรือลำนี้แล้ว Call sign / Vessel code / สายเรือ จะกรอกให้อัตโนมัติ</div></div>
  <div class="box"><h3>① โครงสร้างเรือ (ตารางตามชีต)</h3><div class="row"><button data-a="auto">⚙ สร้างชุด bay อัตโนมัติ</button><button data-a="addrow">+ เพิ่มแถว bay</button>
   <span class="tag">กดแถวเพื่อเลือก bay ที่จะออกแบบด้านล่าง · Hold Deck = จำนวนชั้นพิเศษ (tier 80) ที่ยุบลงใต้ tier 82 · Hold Tier ว่าง/0 = ไม่มีระวางใต้ bay นั้น</span></div>
   <div style="overflow:auto;max-height:260px"><table class="t" id="shd_tab"></table></div></div>
@@ -11717,7 +11718,7 @@ void main(){main0();gl_FragColor=tkSty(FC0);}
   draw('กำลังโหลดแบบเรือบน Supabase…');root.appendChild(m);
   try{if(window.ATL&&ATL.sb)ATL.sb().then(c=>c.from('ship_designs').select('name,data').order('name')).then(r=>{if(!r||r.error)throw 0;(r.data||[]).forEach(d=>{const k=String(d.name||'').trim().toUpperCase();if(k&&d.data&&d.data.bays&&d.data.bays.length&&!items[k])items[k]={name:String(d.name).trim(),data:d.data,src:'แบบเรือบน Supabase'}});if(m.isConnected)draw('')}).catch(()=>{if(m.isConnected)draw('โหลดแบบเรือบน Supabase ไม่ได้ · แสดงเฉพาะเรือในเครื่องนี้')});else draw('')}catch(e){draw('')}
   m.onclick=ev=>{if(ev.target===m){m.remove();return}const x=ev.target.closest&&ev.target.closest('[data-x],[data-i]');if(!x)return;if(x.dataset.x){m.remove();return}const src=m.__L[+x.dataset.i];if(!src)return;m.remove();
-   confirmBox('ใช้สำเนาแปลนจากเรือ "'+src.name+'" เป็นเรือลำใหม่?\nฉบับร่างที่เปิดอยู่ตอนนี้จะถูกแทนที่ (เรือต้นฉบับไม่ถูกแก้)',()=>{const cp=fixShip(JSON.parse(JSON.stringify(src.data)));cp.name='';S.ship=cp;S.cur=0;S.__cpFrom=src.name;S.__cpOk=0;touch();rAll();try{const n=$('#shd_name');if(n){n.value='';n.focus()}}catch(e){}setTimeout(()=>setStat('📋 ใช้สำเนาจาก "'+src.name+'" แล้ว · ใส่ชื่อเรือลำใหม่ แล้วกด 💾 บันทึกเรือ'),1200)},'ใช้สำเนา')}};
+   confirmBox('ใช้สำเนาแปลนจากเรือ "'+src.name+'" เป็นเรือลำใหม่?\nฉบับร่างที่เปิดอยู่ตอนนี้จะถูกแทนที่ (เรือต้นฉบับไม่ถูกแก้)',()=>{const cp=fixShip(JSON.parse(JSON.stringify(src.data)));cp.name='';cp.info=Object.assign({},cp.info||{},{cs:'',imo:'',vcode:''});S.ship=cp;S.cur=0;S.__cpFrom=src.name;S.__cpOk=0;touch();rAll();try{const n=$('#shd_name');if(n){n.value='';n.focus()}}catch(e){}setTimeout(()=>setStat('📋 ใช้สำเนาจาก "'+src.name+'" แล้ว · ใส่ชื่อเรือลำใหม่ แล้วกด 💾 บันทึกเรือ'),1200)},'ใช้สำเนา')}};
  const rLib=()=>{const lib=ld(LSL,{}),L=$('#shd_lib');L.innerHTML='<option value="">— เรือที่บันทึกไว้ ('+Object.keys(lib).length+') —</option>'+Object.keys(lib).map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('')};
  const rTools=()=>{const b=cur();$('#shd_bayttl').textContent='— Bay '+b.no+' (ระวาง '+b.hatch+')';
   const first=S.cur==0,cp=S.clip;
@@ -12051,7 +12052,7 @@ float hbw(float x){if(x<uH.x)return 0.;if(x<uH.x+uS){float t=(uH.x+uS-x)/uS;retu
  root.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-a="fs"]');if(!b)return;try{if(document.fullscreenElement){S.fsAuto=false;document.exitFullscreen()}else fsEnter()}catch(x){}});
  addEventListener('resize',()=>{if(S.open){fullLayout();want3d()}});
  try{const io=new IntersectionObserver(es=>{V3.vis=es.some(x=>x.isIntersecting)});const w1=setInterval(()=>{const c=document.getElementById('shd_ga');if(c){io.observe(c);clearInterval(w1);try{new ResizeObserver(()=>{if(S.open)want3d()}).observe(c)}catch(e){}}},500)}catch(e){}
- const rAll=()=>{rLib();rLook();rBar();$('#shd_name').value=S.ship.name;rTab();rTools();rGrid();rCov();rAcc();rGA()};
+ const rAll=()=>{rLib();rLook();rBar();$('#shd_name').value=S.ship.name;try{root.querySelectorAll('[data-inf]').forEach(e=>{e.value=(S.ship.info&&S.ship.info[e.dataset.inf])||''})}catch(e){}rTab();rTools();rGrid();rCov();rAcc();rGA()};
  const renderBayParts=()=>{rTab();rTools();rGrid();rCov();rGA();rAcc()};
  // ---------- events ----------
  let drag=null;
@@ -12088,7 +12089,8 @@ float hbw(float x){if(x<uH.x)return 0.;if(x<uH.x+uS){float t=(uH.x+uS-x)/uS;retu
  root.addEventListener('input',e=>{const t=e.target,b=cur();
   if(t.dataset.tn){const g=t.dataset.tn,arr=g=='d'?b.dN:g=='hdc'?b.hdN:b.hN;arr[+t.dataset.r]=t.value;root.querySelectorAll('input.tn[disabled]').length;touch()}
   else if(t.dataset.lb){secArr(b,t.dataset.lb)[+t.dataset.i].l=t.value;touch()}
-  else if(t.id=='shd_name'){S.ship.name=t.value;touch()}});
+  else if(t.id=='shd_name'){S.ship.name=t.value;touch()}
+   else if(t.dataset&&t.dataset.inf){S.ship.info=S.ship.info||{};S.ship.info[t.dataset.inf]=String(t.value||'').trim().toUpperCase();touch()}});
  root.addEventListener('change',e=>{const t=e.target,b=cur();
   if(t.id=='shd_chs'){const h=hatches().find(q=>q.n==+t.value);if(h){S.cur=S.ship.bays.indexOf(h.bays[0]);renderBayParts()}return}
   if(t.id=='shd_bsel'){S.cur=+t.value;renderBayParts();return}
@@ -18526,10 +18528,13 @@ function refill(){const X=$('ediX');if(X)X.querySelectorAll('[data-k]').forEach(
 /* ---------- ship profiles ---------- */
 function shipList(){const e=Q('edShip');if(!e)return;const ks=Object.keys(SHIPS).sort(),bn=shdNames().filter(n=>!SHIPS[up(n)]);
  e.innerHTML='<option value="">➕ เรือใหม่ (กรอกแล้วกด "บันทึกเรือนี้")</option>'+(ks.length?'<optgroup label="เรือที่ตั้งค่า EDI ไว้">'+ks.map(k=>'<option value="s:'+esc(k)+'"'+(C.ship===k?' selected':'')+'>'+esc(SHIPS[k].vsl||k)+(SHIPS[k].cs?' · '+esc(SHIPS[k].cs):'')+'</option>').join('')+'</optgroup>':'')
-  +(bn.length?'<optgroup label="เรือจากโหมดสร้างเรือ (ยังไม่ได้ตั้งค่า EDI)">'+bn.map(n=>'<option value="b:'+esc(n)+'">'+esc(n)+'</option>').join('')+'</optgroup>':'')}
+  +(bn.length?'<optgroup label="เรือจากโหมดสร้างเรือ (ยังไม่ได้ตั้งค่า EDI)">'+bn.map(n=>{const i=shdInfo(n);return'<option value="b:'+esc(n)+'">'+esc(n)+(i&&i.cs?' · '+esc(i.cs):'')+'</option>'}).join('')+'</optgroup>':'')}
+function shdInfo(n){try{const L=JSON.parse(localStorage.getItem('stow_ships')||'{}')||{};const k=Object.keys(L).find(x=>up(x)===up(n));const i=k&&L[k]&&L[k].info;return i&&typeof i==='object'?i:null}catch(e){return null}}
+function shdFill(n,force){const i=shdInfo(n);if(!i)return 0;let c=0;[['cs','cs'],['vcode','vcode'],['opr','oprDef']].forEach(([a,b])=>{if(i[a]&&(force||!String(C[b]||'').trim())){C[b]=i[a];c++}});return c}
 function pickShip(v){OUT={};if(!v){C.ship='';PF.forEach(k=>{if(k!='port'&&k!='rot'&&k!='snd'&&k!='rcv')C[k]=''})}
  else if(v.startsWith('s:')){const k=v.slice(2),p=SHIPS[k];if(p){C.ship=k;PF.forEach(f=>{C[f]=p[f]==null?'':p[f]})}}
- else if(v.startsWith('b:')){C.ship='';PF.forEach(k=>{if(k!='port'&&k!='rot'&&k!='snd'&&k!='rcv')C[k]=''});C.vsl=up(v.slice(2))}
+ else if(v.startsWith('b:')){C.ship='';PF.forEach(k=>{if(k!='port'&&k!='rot'&&k!='snd'&&k!='rcv')C[k]=''});C.vsl=up(v.slice(2));shdFill(v.slice(2),true)}
+ if(v&&v.startsWith('s:')&&C.vsl)shdFill(C.vsl,false);
  save();refill();msg(C.vsl?'เลือกเรือ '+C.vsl+(C.ship?'':' · กรอก Call sign / Voyage แล้วกด "บันทึกเรือนี้"'):'กรอกข้อมูลเรือใหม่ แล้วกด "บันทึกเรือนี้"','mu')}
 function saveShip(){const k=up(C.vsl);if(!k){msg('ใส่ชื่อเรือก่อน','E');return}const p={};PF.forEach(f=>p[f]=C[f]);SHIPS[k]=p;C.ship=k;save();shipList();msg('💾 บันทึกเรือ '+k+' แล้ว · มีเรือที่ตั้งค่าไว้ '+Object.keys(SHIPS).length+' ลำ','ok')}
 function delShip(){const k=C.ship;if(!k||!SHIPS[k]){msg('เลือกเรือที่บันทึกไว้ก่อน','E');return}if(!confirm('ลบการตั้งค่า EDI ของเรือ '+k+'?'))return;delete SHIPS[k];C.ship='';save();shipList();msg('ลบเรือ '+k+' แล้ว','ok')}
